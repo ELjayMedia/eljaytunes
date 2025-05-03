@@ -14,7 +14,7 @@ import {
   FileUploadProvider,
   useFileUploadStore,
 } from '@common/uploads/uploader/file-upload-provider';
-import {Navigate} from 'react-router-dom';
+import {Navigate} from 'react-router';
 import {useAlbumPermissions} from '@app/web-player/albums/use-album-permissions';
 import {BackstageLayout} from '@app/web-player/backstage/backstage-layout';
 

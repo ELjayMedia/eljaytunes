@@ -21,6 +21,7 @@ use App\Http\Controllers\TrackController as TrackControllerAlias;
 use App\Http\Controllers\UserProfileController;
 use Common\Channels\ChannelController;
 use Common\Core\Controllers\HomeController;
+use Illuminate\Support\Facades\Route;
 
 //FRONT-END ROUTES THAT NEED TO BE PRE-RENDERED
 Route::get('/', AppHomeController::class);
@@ -47,3 +48,7 @@ Route::get('pricing', '\Common\Billing\PricingPageController');
 
 // CHANNELS and fallback to client rendering if no channel matches
 Route::fallback(FallbackRouteController::class);
+
+Route::get('/{any}', function () {
+    return view('app'); // or 'index' if your main file is index.blade.php
+})->where('any', '.*');

@@ -5,7 +5,7 @@ import {DeleteSelectedItemsAction} from '@common/datatable/page/delete-selected-
 import {DataTableEmptyStateMessage} from '@common/datatable/page/data-table-emty-state-message';
 import musicImage from './../tracks-datatable-page/music.svg';
 import {DataTableAddItemButton} from '@common/datatable/data-table-add-item-button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {ArtistDatatableColumns} from '@app/admin/artist-datatable-page/artist-datatable-columns';
 import {ArtistDatatableFilters} from '@app/admin/artist-datatable-page/artist-datatable-filters';
 import {useSettings} from '@ui/settings/use-settings';

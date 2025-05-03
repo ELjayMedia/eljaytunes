@@ -12,7 +12,7 @@ import {FormSlider} from '@ui/forms/slider/slider';
 import {DialogTrigger} from '@ui/overlays/dialog/dialog-trigger';
 import {AppearanceButton} from '@common/admin/appearance/appearance-button';
 import {ColorIcon} from '@common/admin/appearance/sections/themes/color-icon';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {FormSwitch} from '@ui/forms/toggle/switch';
 import {LandingPageContent} from '@app/landing-page/landing-page-content';
 import {ColorPickerDialog} from '@ui/color-picker/color-picker-dialog';

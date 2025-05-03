@@ -13,7 +13,7 @@ import {
 } from '@app/admin/artist-datatable-page/requests/use-update-artist';
 import {CrupdateArtistForm} from '@app/admin/artist-datatable-page/artist-form/crupdate-artist-form';
 import {useArtistPermissions} from '@app/web-player/artists/use-artist-permissions';
-import {Navigate} from 'react-router-dom';
+import {Navigate} from 'react-router';
 import {BackstageLayout} from '@app/web-player/backstage/backstage-layout';
 
 interface Props {

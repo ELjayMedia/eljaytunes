@@ -1,41 +1,41 @@
 {
-  "_CalendarToday-df018057.js": {
-    "file": "assets/CalendarToday-df018057.js",
+  "_CalendarToday-be88c87d.js": {
+    "file": "assets/CalendarToday-be88c87d.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_Edit-616d521f.js": {
-    "file": "assets/Edit-616d521f.js",
+  "_Edit-c859bb2c.js": {
+    "file": "assets/Edit-c859bb2c.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_History-1296a380.js": {
-    "file": "assets/History-1296a380.js",
+  "_History-e063f58f.js": {
+    "file": "assets/History-e063f58f.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_MoreHoriz-7fb31b31.js": {
-    "file": "assets/MoreHoriz-7fb31b31.js",
+  "_MoreHoriz-ce427370.js": {
+    "file": "assets/MoreHoriz-ce427370.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_TaskAlt-f002cc6b.js": {
-    "file": "assets/TaskAlt-f002cc6b.js",
+  "_TaskAlt-48a4f2b3.js": {
+    "file": "assets/TaskAlt-48a4f2b3.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_TrendingUp-fc461085.js": {
-    "file": "assets/TrendingUp-fc461085.js",
+  "_TrendingUp-3a0460e6.js": {
+    "file": "assets/TrendingUp-3a0460e6.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_app-admin-routes.lazy-a8c8ed30.js": {
+  "_app-admin-routes.lazy-8c4a8951.js": {
     "assets": [
       "assets/team-de984127.svg",
       "assets/dropdown-menu-c9b3bd6a.svg",
@@ -59,61 +59,45 @@
       "common/foundation/resources/client/article-editor/article-body-editor.tsx",
       "common/foundation/resources/client/article-editor/article-body-editor.tsx"
     ],
-    "file": "assets/app-admin-routes.lazy-a8c8ed30.js",
+    "file": "assets/app-admin-routes.lazy-8c4a8951.js",
     "imports": [
       "resources/client/main.tsx",
-      "_slider-de6a277e.js",
-      "_use-resume-subscription-3c70ef99.js",
-      "_geo-chart-b14eeb9e.js",
-      "_backstage-track-insights-d605e39f.js",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_theme-value-to-hex-ac711881.js",
-      "_Edit-616d521f.js",
-      "_use-admin-report-dcc8abb1.js"
+      "_use-delete-comments-d8cb9bb8.js",
+      "_theme-value-to-hex-3be344f1.js",
+      "_use-resume-subscription-15733939.js",
+      "_geo-chart-dd0fea1d.js",
+      "_update-artist-page-ad1dc7e9.js",
+      "_use-artist-permissions-2bfa1a86.js",
+      "_Edit-c859bb2c.js",
+      "_visitors-report-charts-65ad76da.js"
     ],
     "isDynamicEntry": true
   },
-  "_backstage-track-insights-d605e39f.js": {
-    "assets": [
-      "assets/music-7a11c2fe.svg",
-      "assets/light-bg-8c37cb47.svg",
-      "assets/dark-bg-38ecc414.svg",
-      "assets/album-border-b5dd7d9f.png"
-    ],
-    "file": "assets/backstage-track-insights-d605e39f.js",
+  "_billing-redirect-message-62342ce0.js": {
+    "file": "assets/billing-redirect-message-62342ce0.js",
     "imports": [
       "resources/client/main.tsx",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_theme-value-to-hex-ac711881.js",
-      "_geo-chart-b14eeb9e.js",
-      "_Edit-616d521f.js"
+      "_TaskAlt-48a4f2b3.js"
     ]
   },
-  "_billing-redirect-message-8ece49c0.js": {
-    "file": "assets/billing-redirect-message-8ece49c0.js",
-    "imports": [
-      "resources/client/main.tsx",
-      "_TaskAlt-f002cc6b.js"
-    ]
-  },
-  "_c-4d83fdf9.js": {
-    "file": "assets/c-4d83fdf9.js",
+  "_c-0aba1e39.js": {
+    "file": "assets/c-0aba1e39.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_geo-chart-b14eeb9e.js": {
+  "_geo-chart-dd0fea1d.js": {
     "dynamicImports": [
       "common/foundation/resources/client/charts/lazy-chart.tsx"
     ],
-    "file": "assets/geo-chart-b14eeb9e.js",
+    "file": "assets/geo-chart-dd0fea1d.js",
     "imports": [
       "resources/client/main.tsx",
-      "_theme-value-to-hex-ac711881.js"
+      "_theme-value-to-hex-3be344f1.js"
     ]
   },
-  "_index-9bec6c52.js": {
-    "file": "assets/index-9bec6c52.js",
+  "_index-2d117b90.js": {
+    "file": "assets/index-2d117b90.js",
     "imports": [
       "resources/client/main.tsx"
     ]
@@ -121,44 +105,59 @@
   "_linkify.es-7225a065.js": {
     "file": "assets/linkify.es-7225a065.js"
   },
-  "_play-arrow-filled-9ff9ef62.js": {
-    "file": "assets/play-arrow-filled-9ff9ef62.js",
-    "imports": [
-      "resources/client/main.tsx",
-      "_theme-value-to-hex-ac711881.js"
-    ]
-  },
-  "_slider-de6a277e.js": {
-    "file": "assets/slider-de6a277e.js",
-    "imports": [
-      "resources/client/main.tsx",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_theme-value-to-hex-ac711881.js"
-    ]
-  },
-  "_theme-value-to-hex-ac711881.js": {
-    "file": "assets/theme-value-to-hex-ac711881.js",
+  "_theme-value-to-hex-3be344f1.js": {
+    "file": "assets/theme-value-to-hex-3be344f1.js",
     "imports": [
       "resources/client/main.tsx"
     ]
   },
-  "_use-admin-report-dcc8abb1.js": {
-    "file": "assets/use-admin-report-dcc8abb1.js",
+  "_update-artist-page-ad1dc7e9.js": {
+    "assets": [
+      "assets/light-bg-8c37cb47.svg",
+      "assets/dark-bg-38ecc414.svg",
+      "assets/music-7a11c2fe.svg",
+      "assets/album-border-b5dd7d9f.png"
+    ],
+    "file": "assets/update-artist-page-ad1dc7e9.js",
     "imports": [
       "resources/client/main.tsx",
-      "_TrendingUp-fc461085.js",
-      "_geo-chart-b14eeb9e.js",
-      "_theme-value-to-hex-ac711881.js"
+      "_theme-value-to-hex-3be344f1.js",
+      "_use-artist-permissions-2bfa1a86.js",
+      "_geo-chart-dd0fea1d.js",
+      "_Edit-c859bb2c.js"
     ]
   },
-  "_use-resume-subscription-3c70ef99.js": {
-    "file": "assets/use-resume-subscription-3c70ef99.js",
+  "_use-artist-permissions-2bfa1a86.js": {
+    "file": "assets/use-artist-permissions-2bfa1a86.js",
+    "imports": [
+      "resources/client/main.tsx"
+    ]
+  },
+  "_use-delete-comments-d8cb9bb8.js": {
+    "file": "assets/use-delete-comments-d8cb9bb8.js",
     "imports": [
       "resources/client/main.tsx",
-      "_MoreHoriz-7fb31b31.js"
+      "_theme-value-to-hex-3be344f1.js",
+      "_use-artist-permissions-2bfa1a86.js"
     ]
   },
-  "_web-player-routes.lazy-cc6289ac.js": {
+  "_use-resume-subscription-15733939.js": {
+    "file": "assets/use-resume-subscription-15733939.js",
+    "imports": [
+      "resources/client/main.tsx",
+      "_MoreHoriz-ce427370.js"
+    ]
+  },
+  "_visitors-report-charts-65ad76da.js": {
+    "file": "assets/visitors-report-charts-65ad76da.js",
+    "imports": [
+      "resources/client/main.tsx",
+      "_TrendingUp-3a0460e6.js",
+      "_theme-value-to-hex-3be344f1.js",
+      "_geo-chart-dd0fea1d.js"
+    ]
+  },
+  "_web-player-routes.lazy-ccdcda01.js": {
     "assets": [
       "assets/equalizer-white-29f31645.gif",
       "assets/equalizer-black-498817c4.gif",
@@ -168,17 +167,17 @@
       "common/foundation/resources/client/player/providers/hls-provider.tsx",
       "common/foundation/resources/client/player/providers/dash-provider.tsx"
     ],
-    "file": "assets/web-player-routes.lazy-cc6289ac.js",
+    "file": "assets/web-player-routes.lazy-ccdcda01.js",
     "imports": [
       "resources/client/main.tsx",
-      "_slider-de6a277e.js",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_MoreHoriz-7fb31b31.js",
-      "_History-1296a380.js",
-      "_theme-value-to-hex-ac711881.js",
-      "_TrendingUp-fc461085.js",
+      "_use-delete-comments-d8cb9bb8.js",
+      "_use-artist-permissions-2bfa1a86.js",
+      "_MoreHoriz-ce427370.js",
+      "_History-e063f58f.js",
+      "_theme-value-to-hex-3be344f1.js",
+      "_TrendingUp-3a0460e6.js",
       "_linkify.es-7225a065.js",
-      "_Edit-616d521f.js"
+      "_Edit-c859bb2c.js"
     ],
     "isDynamicEntry": true
   },
@@ -189,22 +188,22 @@
       "assets/worker-php-47e5dfe7.js",
       "assets/worker-javascript-c4599136.js"
     ],
-    "file": "assets/ace-editor-16bc51a3.js",
+    "file": "assets/ace-editor-ce17e8c1.js",
     "imports": [
       "resources/client/main.tsx",
-      "_index-9bec6c52.js"
+      "_index-2d117b90.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/ace-editor/ace-editor.tsx"
   },
   "common/foundation/resources/client/admin/analytics/admin-report-page.tsx": {
-    "file": "assets/admin-report-page-f8b22e95.js",
+    "file": "assets/admin-report-page-b3f6b317.js",
     "imports": [
       "resources/client/main.tsx",
-      "_use-admin-report-dcc8abb1.js",
-      "_geo-chart-b14eeb9e.js",
-      "_TrendingUp-fc461085.js",
-      "_theme-value-to-hex-ac711881.js"
+      "_visitors-report-charts-65ad76da.js",
+      "_geo-chart-dd0fea1d.js",
+      "_TrendingUp-3a0460e6.js",
+      "_theme-value-to-hex-3be344f1.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/admin/analytics/admin-report-page.tsx"
@@ -261,11 +260,11 @@
     "css": [
       "assets/article-body-editor-c0ff5600.css"
     ],
-    "file": "assets/article-body-editor-1b905695.js",
+    "file": "assets/article-body-editor-0b1e6fb6.js",
     "imports": [
       "resources/client/main.tsx",
       "_linkify.es-7225a065.js",
-      "_c-4d83fdf9.js"
+      "_c-0aba1e39.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/article-editor/article-body-editor.tsx"
@@ -286,31 +285,31 @@
     "assets": [
       "assets/paypal-c2a77c63.svg"
     ],
-    "file": "assets/billing-page-routes.lazy-eb7ad6bd.js",
+    "file": "assets/billing-page-routes.lazy-011f2b18.js",
     "imports": [
       "resources/client/main.tsx",
-      "_CalendarToday-df018057.js",
-      "_use-resume-subscription-3c70ef99.js",
-      "_Edit-616d521f.js",
-      "_billing-redirect-message-8ece49c0.js",
-      "_MoreHoriz-7fb31b31.js",
-      "_TaskAlt-f002cc6b.js"
+      "_CalendarToday-be88c87d.js",
+      "_use-resume-subscription-15733939.js",
+      "_Edit-c859bb2c.js",
+      "_billing-redirect-message-62342ce0.js",
+      "_MoreHoriz-ce427370.js",
+      "_TaskAlt-48a4f2b3.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/billing/billing-page/routes/billing-page-routes.lazy.tsx"
   },
   "common/foundation/resources/client/billing/checkout/routes/checkout-routes.lazy.tsx": {
-    "file": "assets/checkout-routes.lazy-d7065dff.js",
+    "file": "assets/checkout-routes.lazy-41847781.js",
     "imports": [
       "resources/client/main.tsx",
-      "_billing-redirect-message-8ece49c0.js",
-      "_TaskAlt-f002cc6b.js"
+      "_billing-redirect-message-62342ce0.js",
+      "_TaskAlt-48a4f2b3.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/billing/checkout/routes/checkout-routes.lazy.tsx"
   },
   "common/foundation/resources/client/charts/lazy-chart.tsx": {
-    "file": "assets/lazy-chart-3e7d47f5.js",
+    "file": "assets/lazy-chart-5313f4e9.js",
     "imports": [
       "resources/client/main.tsx"
     ],
@@ -326,35 +325,35 @@
     "src": "common/foundation/resources/client/notifications/empty-state/notify.svg"
   },
   "common/foundation/resources/client/player/providers/dash-provider.tsx": {
-    "file": "assets/dash-provider-e271e478.js",
+    "file": "assets/dash-provider-c10ff889.js",
     "imports": [
       "resources/client/main.tsx",
-      "_web-player-routes.lazy-cc6289ac.js",
-      "_slider-de6a277e.js",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_theme-value-to-hex-ac711881.js",
-      "_MoreHoriz-7fb31b31.js",
-      "_History-1296a380.js",
-      "_TrendingUp-fc461085.js",
+      "_web-player-routes.lazy-ccdcda01.js",
+      "_use-delete-comments-d8cb9bb8.js",
+      "_theme-value-to-hex-3be344f1.js",
+      "_use-artist-permissions-2bfa1a86.js",
+      "_MoreHoriz-ce427370.js",
+      "_History-e063f58f.js",
+      "_TrendingUp-3a0460e6.js",
       "_linkify.es-7225a065.js",
-      "_Edit-616d521f.js"
+      "_Edit-c859bb2c.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/player/providers/dash-provider.tsx"
   },
   "common/foundation/resources/client/player/providers/hls-provider.tsx": {
-    "file": "assets/hls-provider-da24b0cf.js",
+    "file": "assets/hls-provider-0f206f60.js",
     "imports": [
       "resources/client/main.tsx",
-      "_web-player-routes.lazy-cc6289ac.js",
-      "_slider-de6a277e.js",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_theme-value-to-hex-ac711881.js",
-      "_MoreHoriz-7fb31b31.js",
-      "_History-1296a380.js",
-      "_TrendingUp-fc461085.js",
+      "_web-player-routes.lazy-ccdcda01.js",
+      "_use-delete-comments-d8cb9bb8.js",
+      "_theme-value-to-hex-3be344f1.js",
+      "_use-artist-permissions-2bfa1a86.js",
+      "_MoreHoriz-ce427370.js",
+      "_History-e063f58f.js",
+      "_TrendingUp-3a0460e6.js",
       "_linkify.es-7225a065.js",
-      "_Edit-616d521f.js"
+      "_Edit-c859bb2c.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/player/providers/hls-provider.tsx"
@@ -367,10 +366,10 @@
     "css": [
       "assets/swagger-api-docs-page-34ffaf07.css"
     ],
-    "file": "assets/swagger-api-docs-page-32f6cc10.js",
+    "file": "assets/swagger-api-docs-page-4e2c84ef.js",
     "imports": [
       "resources/client/main.tsx",
-      "_index-9bec6c52.js"
+      "_index-2d117b90.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/swagger/swagger-api-docs-page.tsx"
@@ -383,9 +382,9 @@
     "css": [
       "assets/highlight-b5e2c008.css"
     ],
-    "file": "assets/highlight-54ba18b0.js",
+    "file": "assets/highlight-6035046a.js",
     "imports": [
-      "_c-4d83fdf9.js",
+      "_c-0aba1e39.js",
       "resources/client/main.tsx"
     ],
     "isDynamicEntry": true,
@@ -396,23 +395,23 @@
     "src": "common/foundation/resources/client/ui/font-selector/font.svg"
   },
   "common/foundation/resources/client/ui/icon-picker/icon-list.tsx": {
-    "file": "assets/icon-list-3fe0edc3.js",
+    "file": "assets/icon-list-617af580.js",
     "imports": [
       "resources/client/main.tsx",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_geo-chart-b14eeb9e.js",
-      "_History-1296a380.js",
-      "_app-admin-routes.lazy-a8c8ed30.js",
-      "_CalendarToday-df018057.js",
-      "_use-resume-subscription-3c70ef99.js",
-      "_backstage-track-insights-d605e39f.js",
-      "_slider-de6a277e.js",
-      "_Edit-616d521f.js",
-      "_theme-value-to-hex-ac711881.js",
-      "_MoreHoriz-7fb31b31.js",
-      "_TaskAlt-f002cc6b.js",
-      "_use-admin-report-dcc8abb1.js",
-      "_TrendingUp-fc461085.js"
+      "_use-artist-permissions-2bfa1a86.js",
+      "_geo-chart-dd0fea1d.js",
+      "_History-e063f58f.js",
+      "_app-admin-routes.lazy-8c4a8951.js",
+      "_CalendarToday-be88c87d.js",
+      "_use-resume-subscription-15733939.js",
+      "_update-artist-page-ad1dc7e9.js",
+      "_use-delete-comments-d8cb9bb8.js",
+      "_Edit-c859bb2c.js",
+      "_theme-value-to-hex-3be344f1.js",
+      "_MoreHoriz-ce427370.js",
+      "_TaskAlt-48a4f2b3.js",
+      "_visitors-report-charts-65ad76da.js",
+      "_TrendingUp-3a0460e6.js"
     ],
     "isDynamicEntry": true,
     "src": "common/foundation/resources/client/ui/icon-picker/icon-list.tsx"
@@ -478,7 +477,7 @@
     "src": "resources/client/admin/verts/general_top.jpg"
   },
   "resources/client/main.css": {
-    "file": "assets/main-d756ff4d.css",
+    "file": "assets/main-f8a48734.css",
     "src": "resources/client/main.css"
   },
   "resources/client/main.tsx": {
@@ -495,19 +494,19 @@
       "assets/secure-files-17b4728d.svg"
     ],
     "css": [
-      "assets/main-d756ff4d.css"
+      "assets/main-f8a48734.css"
     ],
     "dynamicImports": [
       "common/foundation/resources/client/text-editor/highlight/highlight.ts",
-      "_app-admin-routes.lazy-a8c8ed30.js",
-      "common/foundation/resources/client/admin/analytics/admin-report-page.tsx",
-      "common/foundation/resources/client/billing/checkout/routes/checkout-routes.lazy.tsx",
-      "common/foundation/resources/client/billing/billing-page/routes/billing-page-routes.lazy.tsx",
       "resources/client/web-player/backstage/routes/backstage-routes.lazy.ts",
-      "_web-player-routes.lazy-cc6289ac.js",
+      "_web-player-routes.lazy-ccdcda01.js",
+      "_app-admin-routes.lazy-8c4a8951.js",
+      "common/foundation/resources/client/admin/analytics/admin-report-page.tsx",
+      "common/foundation/resources/client/billing/billing-page/routes/billing-page-routes.lazy.tsx",
+      "common/foundation/resources/client/billing/checkout/routes/checkout-routes.lazy.tsx",
       "common/foundation/resources/client/swagger/swagger-api-docs-page.tsx"
     ],
-    "file": "assets/main-f50bda44.js",
+    "file": "assets/main-41809f72.js",
     "isEntry": true,
     "src": "resources/client/main.tsx"
   },
@@ -532,14 +531,14 @@
       "assets/claim-label-9a476d72.jpg",
       "assets/claim-artist-c781927a.jpg"
     ],
-    "file": "assets/backstage-routes.lazy-a3d1ea13.js",
+    "file": "assets/backstage-routes.lazy-0e7b7132.js",
     "imports": [
       "resources/client/main.tsx",
-      "_play-arrow-filled-9ff9ef62.js",
-      "_backstage-track-insights-d605e39f.js",
-      "_theme-value-to-hex-ac711881.js",
-      "_geo-chart-b14eeb9e.js",
-      "_Edit-616d521f.js"
+      "_use-artist-permissions-2bfa1a86.js",
+      "_update-artist-page-ad1dc7e9.js",
+      "_theme-value-to-hex-3be344f1.js",
+      "_geo-chart-dd0fea1d.js",
+      "_Edit-c859bb2c.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/client/web-player/backstage/routes/backstage-routes.lazy.ts"

@@ -8,7 +8,7 @@ import {
   useCreateAlbum,
 } from '@app/admin/albums-datatable-page/requests/use-create-album';
 import {useNavigate} from '@common/ui/navigation/use-navigate';
-import {useLocation, useSearchParams} from 'react-router-dom';
+import {useLocation, useSearchParams} from 'react-router';
 import {useCurrentDateTime} from '@ui/i18n/use-current-date-time';
 import {getAlbumLink} from '@app/web-player/albums/album-link';
 import {

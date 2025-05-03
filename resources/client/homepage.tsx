@@ -4,7 +4,7 @@ import React from 'react';
 import {useSettings} from '@ui/settings/use-settings';
 import {useAuth} from '@common/auth/use-auth';
 import {WebPlayerLayout} from '@app/web-player/layout/web-player-layout';
-import {useMatches} from 'react-router-dom';
+import {useMatches} from 'react-router';
 import {AuthRoute} from '@common/auth/guards/auth-route';
 
 export function Homepage() {
