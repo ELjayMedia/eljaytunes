@@ -1,7 +1,7 @@
+---
 deployment:
   tasks:
-    # 1. set the destination path
+    # target directory for your live site
     - export DEPLOYPATH=/home/eljaymed/app.eljaytunes.com
-    # 2. synchronize everything _except_ the .git folder
+    # sync everything except the .git folder
     - /usr/bin/rsync -av --delete --exclude='.git' ./ $DEPLOYPATH
-
