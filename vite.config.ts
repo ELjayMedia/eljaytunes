@@ -30,6 +30,7 @@ export default defineConfig({
   },
   build: {
     sourcemap: true,
+    outDir: 'public/build', // Or whatever your vite config specifies
     rollupOptions: {
       external: ['puppeteer', 'ioredis'],
     },
