@@ -120,5 +120,10 @@
       "@php artisan horizon:publish --ansi",
       "Illuminate\\Foundation\\ComposerScripts::postUpdate"
     ]
+  },
+  "extensions": {
+    "gd": true,
+    "zip": true,
+    "pcntl": true
   }
 }
