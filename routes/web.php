@@ -21,6 +21,7 @@ use App\Http\Controllers\TrackController as TrackControllerAlias;
 use App\Http\Controllers\UserProfileController;
 use Common\Channels\ChannelController;
 use Common\Core\Controllers\HomeController;
+use Illuminate\Support\Facades\Route;
 
 //FRONT-END ROUTES THAT NEED TO BE PRE-RENDERED
 Route::get('/', AppHomeController::class);
