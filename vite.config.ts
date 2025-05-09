@@ -32,8 +32,35 @@ export default defineConfig({
     sourcemap: true,
     outDir: 'public/build', // Or whatever your vite config specifies
     rollupOptions: {
-      external: ['puppeteer', 'ioredis'],
+      external: [
+        'puppeteer',
+        'ioredis',
+        '@tiptap/pm/state',
+        '@tiptap/pm/view',
+        '@tiptap/pm/model',
+        '@tiptap/pm/transform',
+        '@tiptap/pm/commands',
+        '@tiptap/pm/keymap',
+        '@tiptap/pm/schema-list',
+        '@tiptap/pm/history',
+        '@tiptap/pm/dropcursor',
+        '@tiptap/pm/gapcursor',
+      ],
     },
+  },
+  optimizeDeps: {
+    exclude: [
+      '@tiptap/pm/state',
+      '@tiptap/pm/view',
+      '@tiptap/pm/model',
+      '@tiptap/pm/transform',
+      '@tiptap/pm/commands',
+      '@tiptap/pm/keymap',
+      '@tiptap/pm/schema-list',
+      '@tiptap/pm/history',
+      '@tiptap/pm/dropcursor',
+      '@tiptap/pm/gapcursor',
+    ],
   },
   plugins: [
     tsconfigPaths(),
