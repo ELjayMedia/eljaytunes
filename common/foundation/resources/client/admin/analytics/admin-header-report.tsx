@@ -1,4 +1,4 @@
-import {HeaderDatum} from '@common/admin/analytics/use-admin-report';
+import {HeaderCardData} from '@common/admin/analytics/use-admin-report';
 import React, {
   cloneElement,
   Fragment,
@@ -17,7 +17,7 @@ import {opacityAnimation} from '@ui/animation/opacity-animation';
 import {Skeleton} from '@ui/skeleton/skeleton';
 
 interface AdminHeaderReportProps {
-  report?: HeaderDatum[];
+  report?: HeaderCardData[];
   isLoading?: boolean;
 }
 export function AdminHeaderReport({report, isLoading}: AdminHeaderReportProps) {
@@ -33,7 +33,7 @@ export function AdminHeaderReport({report, isLoading}: AdminHeaderReportProps) {
 }
 
 interface ValueMetricItemProps {
-  datum: HeaderDatum;
+  datum: HeaderCardData;
   isLoading?: boolean;
 }
 function ReportItem({datum, isLoading = false}: ValueMetricItemProps) {
@@ -83,7 +83,7 @@ function ReportItem({datum, isLoading = false}: ValueMetricItemProps) {
 }
 
 interface FormattedValueProps {
-  datum: HeaderDatum;
+  datum: HeaderCardData;
 }
 function FormattedValue({datum}: FormattedValueProps) {
   switch (datum.type) {
@@ -103,7 +103,7 @@ function FormattedValue({datum}: FormattedValueProps) {
 }
 
 interface TrendingIndicatorProps {
-  datum: HeaderDatum;
+  datum: HeaderCardData;
 }
 function TrendingIndicator({datum}: TrendingIndicatorProps) {
   const percentage = calculatePercentage(datum);
@@ -128,7 +128,7 @@ function calculatePercentage({
   percentageChange,
   previousValue,
   currentValue,
-}: HeaderDatum) {
+}: HeaderCardData) {
   if (
     percentageChange != null ||
     previousValue == null ||
