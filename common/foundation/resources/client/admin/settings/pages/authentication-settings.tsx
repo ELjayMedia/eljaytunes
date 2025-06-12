@@ -124,7 +124,7 @@ function Form({data}: FormProps) {
         name="client.auth.domain_blacklist"
         label={<Trans message="Domain blacklist" />}
         description={
-          <Trans message="Comma separated list of domains. Users will not be able to register or login using any email adress from specified domains." />
+          <Trans message="Comma separated list of domains. Users will not be able to register or login using any email address from specified domains." />
         }
       />
     </AdminSettingsForm>
