@@ -7,6 +7,8 @@ import {VisitorsReportData} from '@common/admin/analytics/visitors-report-data';
 import {FormattedNumber} from '@ui/i18n/formatted-number';
 import {GeoChart} from '@common/admin/analytics/geo-chart/geo-chart';
 
+export const AdminReportPageColGap = 'gap-12 md:gap-24 mb-12 md:mb-24';
+
 interface AdminReportChartsProps {
   report?: VisitorsReportData;
   isLoading: boolean;
