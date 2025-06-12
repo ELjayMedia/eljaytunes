@@ -25,14 +25,10 @@ class CleanDatabaseCommand extends Command
         try {
             DB::table('artists')
                 ->whereNull('image_small')
-                ->chunkById(100, function (Collection $artists) use (
-                    $total,
-                    $max,
-                    $progress,
-                ) {
+                ->chunkById(100, function (Collection $artists) use (&$total, $max, $progress) {
                     (new DeleteArtists())->execute($artists);
                     $progress->advance($artists->count());
-                    $total += 100;
+                    $total += $artists->count();
                     if ($total >= $max) {
                         $progress->finish();
                         throw new Exception('Max artists deleted');
