@@ -1,5 +1,5 @@
 import React, {useMemo, useRef, useState} from 'react';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {useLocaleWithLines} from './use-locale-with-lines';
 import {Trans} from '@ui/i18n/trans';
 import {IconButton} from '@ui/buttons/icon-button';

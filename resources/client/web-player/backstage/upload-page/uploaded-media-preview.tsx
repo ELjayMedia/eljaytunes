@@ -6,7 +6,7 @@ import {ArtistLinks} from '@app/web-player/artists/artist-links';
 import {ChipList} from '@ui/forms/input-field/chip-field/chip-list';
 import {Chip} from '@ui/forms/input-field/chip-field/chip';
 import {Trans} from '@ui/i18n/trans';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {getTrackLink} from '@app/web-player/tracks/track-link';
 import {getAlbumLink} from '@app/web-player/albums/album-link';
 import {LinkStyle} from '@ui/buttons/external-link';

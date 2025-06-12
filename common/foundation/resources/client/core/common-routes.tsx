@@ -1,4 +1,4 @@
-import {RouteObject} from 'react-router-dom';
+import {RouteObject} from 'react-router';
 import {ContactUsPage} from '@common/contact/contact-us-page';
 import {CustomPageLayout} from '@common/custom-page/custom-page-layout';
 import {NotFoundPage} from '@common/ui/not-found-page/not-found-page';

@@ -5,7 +5,7 @@ import {GuestRoute} from './guards/guest-route';
 import {ForgotPasswordPage} from './ui/forgot-password-page';
 import {ResetPasswordPage} from './ui/reset-password-page';
 import React from 'react';
-import {RouteObject} from 'react-router-dom';
+import {RouteObject} from 'react-router';
 import {LoginPageWrapper} from '@common/auth/ui/login-page-wrapper';
 
 export const authRoutes: RouteObject[] = [

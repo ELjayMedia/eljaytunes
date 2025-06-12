@@ -51,7 +51,7 @@ const columnConfig: ColumnConfig<Subscription>[] = [
     body: subscription => (
       <Chip
         size="xs"
-        color={subscription.valid ? 'positive' : undefined}
+        color={subscription.valid ? 'positive' : 'danger'}
         radius="rounded"
         className="w-max"
       >

@@ -13,7 +13,7 @@ import {
   prepareAlbumPayload,
 } from '@app/admin/albums-datatable-page/requests/use-create-album';
 import {Album} from '@app/web-player/albums/album';
-import {useLocation} from 'react-router-dom';
+import {useLocation} from 'react-router';
 import {getAlbumLink} from '@app/web-player/albums/album-link';
 
 interface Response extends BackendResponse {

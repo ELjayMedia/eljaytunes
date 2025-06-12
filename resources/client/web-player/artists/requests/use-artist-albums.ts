@@ -1,4 +1,4 @@
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {PaginationResponse} from '@common/http/backend-response/pagination-response';
 import {Album} from '@app/web-player/albums/album';
 import {assignAlbumToTracks} from '@app/web-player/albums/assign-album-to-tracks';
@@ -11,7 +11,7 @@ export const albumGridViewPerPage = 25;
 
 export function useArtistAlbums(
   initialPage: PaginationResponse<Album> | null,
-  viewMode: AlbumViewMode
+  viewMode: AlbumViewMode,
 ) {
   const {artistId} = useParams();
 
@@ -22,7 +22,7 @@ export function useArtistAlbums(
     initialPage,
     transformResponse: response => {
       response.pagination.data = response.pagination.data.map(album =>
-        assignAlbumToTracks(album)
+        assignAlbumToTracks(album),
       );
       return response;
     },

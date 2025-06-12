@@ -122,7 +122,7 @@ export function CrupdateResourceHeader({
         )}
       >
         {startActions}
-        <div className="overflow-hidden overflow-ellipsis md:mr-64">
+        <div className="flex-auto overflow-hidden overflow-ellipsis md:mr-64">
           <h1 className="overflow-hidden overflow-ellipsis whitespace-nowrap text-xl md:text-3xl">
             {children}
           </h1>

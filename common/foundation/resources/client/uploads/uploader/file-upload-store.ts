@@ -31,33 +31,45 @@ export interface FileUpload {
 }
 
 interface State {
+  // If false, then we are showing file selection list UI where user can manage selected files.
+  uploadStarted: boolean;
   concurrency: number;
   fileUploads: Map<string, FileUpload>;
   // uploads with pending and inProgress status
   activeUploadsCount: number;
+  // uploads with inProgress status
+  inProgressUploadsCount: number;
+  pendingUploadsCount: number;
   completedUploadsCount: number;
 }
 
 const initialState: State = {
+  uploadStarted: false,
   concurrency: 3,
   fileUploads: new Map(),
   activeUploadsCount: 0,
+  inProgressUploadsCount: 0,
+  pendingUploadsCount: 0,
   completedUploadsCount: 0,
 };
 
 interface Actions {
   uploadMultiple: (
     files: (File | UploadedFile)[] | FileList,
-    options?: Omit<
+    strategyConfig?: Omit<
       UploadStrategyConfig,
       // progress would be called for each upload simultaneously
-      'onProgress' | 'showToastOnRestrictionFail'
+      'onProgress'
     >,
+    options?: {
+      startUpload?: boolean;
+    },
   ) => string[];
   uploadSingle: (
     file: File | UploadedFile,
     options?: UploadStrategyConfig,
   ) => string;
+  startUpload: () => void;
   removeUpload: (id: string) => void;
   clearInactive: () => void;
   abortUpload: (id: string) => void;
@@ -113,8 +125,12 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
           const upload = get().fileUploads.get(id);
           if (upload) {
             upload.request?.abort();
-            get().updateFileUpload(id, {status: 'aborted', percentage: 0});
-            get().runQueue();
+            if (!get().uploadStarted) {
+              get().removeUpload(id);
+            } else {
+              get().updateFileUpload(id, {status: 'aborted', percentage: 0});
+              get().runQueue();
+            }
           }
         },
 
@@ -157,6 +173,7 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
           set(state => {
             updateTotals(state);
             state.fileUploads = fileUploads;
+            state.uploadStarted = true;
           });
 
           get().runQueue();
@@ -171,7 +188,7 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
           });
         },
 
-        uploadMultiple: (files, strategyConfig) => {
+        uploadMultiple: (files, strategyConfig, {startUpload = true} = {}) => {
           // create file upload items from specified files
           const uploads = new Map<string, FileUpload>(get().fileUploads);
           [...files].forEach(file => {
@@ -181,15 +198,27 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
 
           // set state only once, there might be thousands of files, don't want to trigger a rerender for each one
           set(state => {
-            updateTotals(state);
+            state.uploadStarted = startUpload;
             state.fileUploads = uploads;
+            updateTotals(state);
           });
 
-          get().runQueue();
+          if (startUpload) {
+            get().runQueue();
+          }
+
           return [...uploads.keys()];
         },
 
+        startUpload: () => {
+          set(state => {
+            state.uploadStarted = true;
+          });
+          get().runQueue();
+        },
+
         runQueue: async () => {
+          if (get().uploadStarted === false) return;
           const uploads = [...get().fileUploads.values()];
           const activeUploads = uploads.filter(u => u.status === 'inProgress');
 
@@ -216,6 +245,10 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
             const next = uploads.find(u => u.status === 'pending');
             if (next) {
               await startUploading(next, get());
+            } else {
+              set(state => {
+                state.uploadStarted = false;
+              });
             }
           }
         },
@@ -224,10 +257,17 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
   );
 
 const updateTotals = (state: Draft<FileUploadState>) => {
-  state.completedUploadsCount = [...state.fileUploads.values()].filter(
+  const uploads = [...state.fileUploads.values()];
+  state.completedUploadsCount = uploads.filter(
     u => u.status === 'completed',
   ).length;
-  state.activeUploadsCount = [...state.fileUploads.values()].filter(
+  state.inProgressUploadsCount = uploads.filter(
+    u => u.status === 'inProgress',
+  ).length;
+  state.pendingUploadsCount = uploads.filter(
+    u => u.status === 'pending',
+  ).length;
+  state.activeUploadsCount = uploads.filter(
     u => u.status === 'inProgress' || u.status === 'pending',
   ).length;
 };

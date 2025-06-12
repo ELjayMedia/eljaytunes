@@ -3,7 +3,7 @@ import {Button} from '@ui/buttons/button';
 import React, {ReactElement, ReactNode} from 'react';
 import {useIsMobileMediaQuery} from '@ui/utils/hooks/is-mobile-media-query';
 import {IconButton} from '@ui/buttons/icon-button';
-import {To} from 'react-router-dom';
+import {To} from 'react-router';
 import {ButtonBaseProps} from '@ui/buttons/button-base';
 
 export interface DataTableAddItemButtonProps {

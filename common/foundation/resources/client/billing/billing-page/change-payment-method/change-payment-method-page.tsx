@@ -1,6 +1,6 @@
 import {Trans} from '@ui/i18n/trans';
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {StripeElementsForm} from '../../checkout/stripe/stripe-elements-form';
 import {useSettings} from '@ui/settings/use-settings';
 

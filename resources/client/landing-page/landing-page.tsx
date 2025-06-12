@@ -4,7 +4,7 @@ import {Navbar} from '@common/ui/navigation/navbar/navbar';
 import {Button, ButtonProps} from '@ui/buttons/button';
 import {Footer} from '@common/ui/footer/footer';
 import {Trans} from '@ui/i18n/trans';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {createSvgIconFromTree} from '@ui/icons/create-svg-icon';
 import {MenuItemConfig} from '@common/menus/menu-config';
 import {Fragment, useState} from 'react';

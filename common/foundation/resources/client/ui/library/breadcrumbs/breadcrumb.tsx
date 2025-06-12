@@ -28,7 +28,7 @@ const MAX_VISIBLE_ITEMS = 10;
 export interface BreadcrumbsProps {
   children?: ReactNode;
   isDisabled?: boolean;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
   currentIsClickable?: boolean;
   isNavigation?: boolean;
@@ -214,6 +214,8 @@ export function Breadcrumb(props: BreadcrumbsProps) {
 
 function sizeStyle(size: BreadcrumbsProps['size']): BreadcrumbSizeStyle {
   switch (size) {
+    case 'xs':
+      return {font: 'text-xs', icon: 'xs', btn: 'xs', minHeight: 'min-h-20'};
     case 'sm':
       return {font: 'text-sm', icon: 'sm', btn: 'sm', minHeight: 'min-h-36'};
     case 'lg':

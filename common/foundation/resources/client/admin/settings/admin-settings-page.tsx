@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import {NavLink, Outlet, useLocation, useNavigate} from 'react-router-dom';
+import {NavLink, Outlet, useLocation, useNavigate} from 'react-router';
 import {SettingsNavConfig, SettingsNavItem} from './settings-nav-config';
 import {useIsMobileMediaQuery} from '@ui/utils/hooks/is-mobile-media-query';
 import {Option, Select} from '@ui/forms/select/select';

@@ -147,7 +147,7 @@ class Tag extends BaseModel
                 $this->name !== $this->display_name
                     ? $this->display_name
                     : null,
-            'model_type' => self::MODEL_TYPE,
+            'model_type' => static::MODEL_TYPE,
         ];
     }
 

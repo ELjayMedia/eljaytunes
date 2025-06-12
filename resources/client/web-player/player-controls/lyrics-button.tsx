@@ -4,7 +4,7 @@ import {IconButton} from '@ui/buttons/icon-button';
 import {MediaMicrophoneIcon} from '@ui/icons/media/media-microphone';
 import {Tooltip} from '@ui/tooltip/tooltip';
 import {Trans} from '@ui/i18n/trans';
-import {useLocation, useMatch} from 'react-router-dom';
+import {useLocation, useMatch} from 'react-router';
 import {useNavigate} from '@common/ui/navigation/use-navigate';
 
 export function LyricsButton() {

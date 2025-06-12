@@ -18,7 +18,7 @@ class DeleteExpiredBansCommand extends Command
             ->get();
 
         $bans->each(function ($ban) {
-            $ban->created_by->fill(['banned_at' => null])->save();
+            $ban->bannable?->fill(['banned_at' => null])->save();
             $ban->delete();
         });
 

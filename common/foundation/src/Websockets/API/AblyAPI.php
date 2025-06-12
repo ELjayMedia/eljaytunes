@@ -20,8 +20,8 @@ class AblyAPI extends WebsocketProviderAPI
         );
 
         return collect($response ?? [])
-            ->map(fn($item) => json_decode($item['data'], true)['id'])
-            ->unique();
+            ->map(fn($item) => json_decode($item['data'], true))
+            ->unique('id');
     }
 
     protected function makeAblyRequest(string $path)

@@ -7,7 +7,7 @@ import {TopModelDatasetItem} from '@app/admin/reports/requests/use-insights-repo
 import {PlayArrowFilledIcon} from '@app/web-player/tracks/play-arrow-filled';
 import {InfoIcon} from '@ui/icons/material/Info';
 import {FormattedNumber} from '@ui/i18n/formatted-number';
-import {Link, useLocation} from 'react-router-dom';
+import {Link, useLocation} from 'react-router';
 import {SmallArtistImage} from '@app/web-player/artists/artist-image/small-artist-image';
 import {ArtistLink} from '@app/web-player/artists/artist-link';
 import {AlbumImage} from '@app/web-player/albums/album-image/album-image';
@@ -28,9 +28,8 @@ export function TopModelsChartLayout({data, isLoading, ...layoutProps}: Props) {
   return (
     <ChartLayout
       {...layoutProps}
-      className="w-1/2 min-w-500 md:min-w-0"
       contentIsFlex={isLoading}
-      contentClassName="max-h-[370px] overflow-y-auto compact-scrollbar"
+      className="col-span-6 row-span-11 overflow-y-auto overflow-x-hidden"
     >
       {isLoading && <ChartLoadingIndicator />}
       {dataItems.map(item => (

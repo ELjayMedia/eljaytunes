@@ -2,7 +2,7 @@ import {useSettings} from '@ui/settings/use-settings';
 import {useAuth} from '@common/auth/use-auth';
 import React, {Fragment, useMemo} from 'react';
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Trans} from '@ui/i18n/trans';
 import {useNavigate} from '@common/ui/navigation/use-navigate';
 import {usePrimaryArtistForCurrentUser} from '@app/web-player/backstage/use-primary-artist-for-current-user';

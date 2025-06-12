@@ -1,4 +1,4 @@
-import {useNavigate, useSearchParams} from 'react-router-dom';
+import {useNavigate, useSearchParams} from 'react-router';
 import {Key, useCallback, useMemo} from 'react';
 import {BackendFilter} from './backend-filter';
 import {BackendFiltersUrlKey} from './backend-filters-url-key';
@@ -12,7 +12,7 @@ export function useBackendFilterUrlParams(
   filters?: BackendFilter[],
   pinnedFilters?: string[],
 ) {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const encodedFilters = searchParams.get(BackendFiltersUrlKey);
@@ -63,13 +63,17 @@ export function useBackendFilterUrlParams(
     (filterValues: FilterListValue[]) => {
       const encodedFilters = encodeBackendFilters(filterValues, filters);
       if (encodedFilters) {
-        searchParams.set(BackendFiltersUrlKey, encodedFilters);
+        setSearchParams(prev => {
+          prev.delete('page');
+          prev.set(BackendFiltersUrlKey, encodedFilters);
+          return prev;
+        });
       } else {
         searchParams.delete(BackendFiltersUrlKey);
       }
       navigate({search: `?${searchParams}`}, {replace: true});
     },
-    [filters, navigate, searchParams],
+    [filters, navigate, searchParams, setSearchParams],
   );
 
   const add = useCallback(

@@ -1,4 +1,4 @@
-import {RouteObject, To} from 'react-router-dom';
+import {RouteObject, To} from 'react-router';
 import {MessageDescriptor} from '@ui/i18n/message-descriptor';
 
 export interface AppearanceEditorBreadcrumbItem {

@@ -1,4 +1,4 @@
-import {Link, useParams} from 'react-router-dom';
+import {Link, useParams} from 'react-router';
 import {useForm} from 'react-hook-form';
 import {FormTextField} from '@ui/forms/input-field/text-field/text-field';
 import {Button} from '@ui/buttons/button';

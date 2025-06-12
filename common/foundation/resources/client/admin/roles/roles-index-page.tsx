@@ -1,5 +1,5 @@
 import React, {Fragment} from 'react';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {DataTablePage} from '../../datatable/page/data-table-page';
 import {IconButton} from '@ui/buttons/icon-button';
 import {EditIcon} from '@ui/icons/material/Edit';

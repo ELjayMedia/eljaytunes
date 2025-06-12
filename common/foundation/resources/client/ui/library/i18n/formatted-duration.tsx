@@ -41,8 +41,10 @@ export const FormattedDuration = memo(
     const {trans} = useTrans();
 
     const initialMs = useMemo(() => {
-      if (propsStartDate) {
-        const startDate = parseAbsoluteToLocal(propsStartDate);
+      if (propsStartDate || propsEndDate) {
+        const startDate = propsStartDate
+          ? parseAbsoluteToLocal(propsStartDate)
+          : getCurrentDateTime();
         const endDate = propsEndDate
           ? parseAbsoluteToLocal(propsEndDate)
           : getCurrentDateTime();

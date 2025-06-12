@@ -18,7 +18,7 @@ import {useSettings} from '@ui/settings/use-settings';
 import {getTrackLink, TrackLink} from '@app/web-player/tracks/track-link';
 import {DialogTrigger} from '@ui/overlays/dialog/dialog-trigger';
 import {TrackContextDialog} from '@app/web-player/tracks/context-dialog/track-context-dialog';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {ArtistContextDialog} from '@app/web-player/artists/artist-context-dialog';
 import {MediaQueueListIcon} from '@ui/icons/media/media-queue-list';
 import {VolumeControls} from '@common/player/ui/controls/volume-controls';

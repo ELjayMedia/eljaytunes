@@ -1,4 +1,4 @@
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import clsx from 'clsx';
 import React, {useMemo} from 'react';
 import {slugifyString} from '@ui/utils/string/slugify-string';

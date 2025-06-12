@@ -38,7 +38,7 @@ import {PlaylistImage} from '@app/web-player/playlists/playlist-image';
 import {PlaylistOwnerName} from '@app/web-player/playlists/playlist-grid-item';
 import {useListboxContext} from '@ui/forms/listbox/listbox-context';
 import {AnimatePresence, m} from 'framer-motion';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {DialogTrigger} from '@ui/overlays/dialog/dialog-trigger';
 import {ArtistContextDialog} from '@app/web-player/artists/artist-context-dialog';
 import {AlbumContextDialog} from '@app/web-player/albums/album-context-dialog';

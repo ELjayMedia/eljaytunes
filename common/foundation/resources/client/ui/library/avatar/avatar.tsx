@@ -4,7 +4,7 @@ import React, {
   ComponentPropsWithoutRef,
   forwardRef,
 } from 'react';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Tooltip} from '@ui/tooltip/tooltip';
 import {AvatarPlaceholderIcon} from '@ui/avatar/avatar-placeholder-icon';
 import {AvatarInitialsFallback} from '@ui/avatar/avatar-initials-fallback';

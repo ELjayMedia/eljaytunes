@@ -31,6 +31,7 @@ export type SelectProps<T extends object> = Omit<
     searchPlaceholder?: string;
     showSearchField?: boolean;
     valueClassName?: string;
+    radius?: string;
   };
 function Select<T extends object>(
   props: SelectProps<T>,
@@ -57,6 +58,7 @@ function Select<T extends object>(
     isAsync,
     valueClassName,
     floatingWidth = isMobile ? 'auto' : 'matchTrigger',
+    radius,
     ...inputFieldProps
   } = props;
 

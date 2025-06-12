@@ -29,6 +29,7 @@ export function getInputFieldClassNames(
     className,
     labelPosition,
     labelDisplay = 'block',
+    wrapLabel = false,
     inputClassName,
     inputWrapperClassName,
     unstyled,
@@ -77,7 +78,8 @@ export function getInputFieldClassNames(
   return {
     label: clsx(
       labelDisplay,
-      'first-letter:capitalize text-left whitespace-nowrap',
+      !wrapLabel && 'whitespace-nowrap',
+      'first-letter:capitalize text-left',
       disabled && 'text-disabled',
       sizeClass.font,
       labelSuffix ? '' : labelPosition === 'side' ? 'mr-16' : 'mb-4',

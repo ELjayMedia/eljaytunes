@@ -16,8 +16,8 @@ export interface InfiniteScrollSentinelProps {
   className?: string;
   variant?: 'infiniteScroll' | 'loadMore';
   size?: 'sm' | 'md';
+  onMoreLoaded?: () => void;
 }
-
 export function InfiniteScrollSentinel({
   query: {isInitialLoading, fetchNextPage, isFetchingNextPage, hasNextPage},
   children,
@@ -27,6 +27,7 @@ export function InfiniteScrollSentinel({
   variant: _variant = 'infiniteScroll',
   loadMoreExtraContent,
   size = 'sm',
+  onMoreLoaded,
 }: InfiniteScrollSentinelProps) {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const isLoading = isFetchingNextPage || isInitialLoading;
@@ -51,7 +52,11 @@ export function InfiniteScrollSentinel({
 
         if (hasNextPage && !isLoading) {
           leftViewAfterLoading.current = false;
-          fetchNextPage();
+          fetchNextPage().then(e => {
+            if (e.isSuccess && e.data) {
+              onMoreLoaded?.();
+            }
+          });
         }
       } else {
         leftViewAfterLoading.current = true;
@@ -62,7 +67,7 @@ export function InfiniteScrollSentinel({
     return () => {
       observer.unobserve(sentinelEl);
     };
-  }, [fetchNextPage, hasNextPage, isLoading, innerVariant]);
+  }, [fetchNextPage, hasNextPage, isLoading, innerVariant, onMoreLoaded]);
 
   let content: ReactNode;
 

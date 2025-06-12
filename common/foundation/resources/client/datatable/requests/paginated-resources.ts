@@ -13,7 +13,7 @@ export interface GetDatatableDataParams {
   query?: string;
   with?: string;
   perPage?: number | string | null;
-  page?: number | string;
+  page?: number | string | null;
   paginate?: 'simple' | 'lengthAware' | 'preferLengthAware' | 'cursor';
   [key: string]: string | number | boolean | undefined | null;
 }
@@ -21,10 +21,13 @@ export interface GetDatatableDataParams {
 export const DatatableDataQueryKey = (
   endpoint: string,
   params?: GetDatatableDataParams | Record<string, string | number | boolean>,
+  baseQueryKey?: string[],
 ) => {
   // split endpoint by slash, so we can clear cache from the root later,
   // for example, 'link-group' will clear 'link-group/1/links' endpoint
-  const key: (string | GetDatatableDataParams)[] = endpoint.split('/');
+  const key: (string | GetDatatableDataParams)[] = baseQueryKey
+    ? [...baseQueryKey]
+    : endpoint.split('/');
   if (params) {
     key.push(params);
   }
@@ -42,17 +45,20 @@ export function useDatatableData<T = object>(
       any[]
     >,
     'queryKey' | 'queryFn'
-  >,
+  > & {baseQueryKey?: string[]},
   onLoad?: (data: PaginatedBackendResponse<T>) => void,
 ) {
   if (!params.paginate) {
     params.paginate = 'preferLengthAware';
   }
+  // having queryKey in option will cause unnecessary re-fetching
+  const optionsQueryKey = options?.baseQueryKey;
+  delete options?.baseQueryKey;
   return useQuery({
-    queryKey: DatatableDataQueryKey(endpoint, params),
+    ...options,
+    queryKey: DatatableDataQueryKey(endpoint, params, optionsQueryKey),
     queryFn: ({signal}) => paginate<T>(endpoint, params, onLoad, signal),
     placeholderData: keepPreviousData,
-    ...options,
   });
 }
 

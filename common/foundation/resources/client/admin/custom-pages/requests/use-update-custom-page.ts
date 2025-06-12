@@ -6,7 +6,7 @@ import {showHttpErrorToast} from '@common/http/show-http-error-toast';
 import {DatatableDataQueryKey} from '@common/datatable/requests/paginated-resources';
 import {toast} from '@ui/toast/toast';
 import {message} from '@ui/i18n/message';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {CreateCustomPagePayload} from '@common/admin/custom-pages/requests/use-create-custom-page';
 
 interface Response extends BackendResponse {

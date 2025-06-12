@@ -1,4 +1,4 @@
-import {Link, useParams} from 'react-router-dom';
+import {Link, useParams} from 'react-router';
 import React, {Fragment} from 'react';
 import {useUser} from '@common/auth/ui/use-user';
 import {User} from '@ui/types/user';

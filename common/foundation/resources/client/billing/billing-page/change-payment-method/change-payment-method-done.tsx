@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {useSearchParams} from 'react-router-dom';
+import {useSearchParams} from 'react-router';
 import {loadStripe, SetupIntent} from '@stripe/stripe-js';
 import {message} from '@ui/i18n/message';
 import {apiClient} from '@common/http/query-client';

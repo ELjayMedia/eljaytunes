@@ -23,7 +23,7 @@ class GetUserSpaceUsage
         ];
     }
 
-    private function getSpaceUsed(): int|float
+    public function getSpaceUsed(): int|float
     {
         return (int) $this->user
             ->entries(['owner' => true])

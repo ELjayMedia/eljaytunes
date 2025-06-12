@@ -10,12 +10,13 @@ import {Trans} from '@ui/i18n/trans';
 import {useUpdateComment} from '@common/comments/requests/use-update-comment';
 import {TextField} from '@ui/forms/input-field/text-field/text-field';
 import {SiteConfigContext} from '@common/core/settings/site-config-context';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {LinkStyle} from '@ui/buttons/external-link';
 import clsx from 'clsx';
 import {RestoreCommentsButton} from '@common/comments/comments-datatable-page/restore-comments-button';
 import {NormalizedModel} from '@ui/types/normalized-model';
 import {UserAvatar} from '@common/auth/user-avatar';
+import {Avatar} from '@ui/avatar/avatar';
 
 interface Props {
   comment: Comment;
@@ -34,7 +35,11 @@ export function CommentDatatableItem({comment, isSelected, onToggle}: Props) {
         />
       )}
       <div className="flex items-start gap-10 pt-14 md:pl-20">
-        <UserAvatar className="flex-shrink-0" user={comment.user} size="md" />
+        {comment.user ? (
+          <UserAvatar className="flex-shrink-0" user={comment.user} size="md" />
+        ) : (
+          <Avatar className="flex-shrink-0" label="User" />
+        )}
         <div className="flex-auto">
           <CommentHeader comment={comment} />
           {isEditing ? (

@@ -6,7 +6,7 @@ import {showHttpErrorToast} from '@common/http/show-http-error-toast';
 export function onFormQueryError(r: unknown, form: UseFormReturn<any>) {
   if (form && axios.isAxiosError(r) && r.response) {
     const response = r.response.data as BackendErrorResponse;
-    if (!response.errors) {
+    if (errorsAreEmpty(response.errors)) {
       showHttpErrorToast(r);
     } else {
       Object.entries(response.errors || {}).forEach(([key, errors], index) => {
@@ -24,4 +24,12 @@ export function onFormQueryError(r: unknown, form: UseFormReturn<any>) {
       });
     }
   }
+}
+
+function errorsAreEmpty(errors: any): boolean {
+  return (
+    !errors ||
+    (Array.isArray(errors) && errors.length === 0) ||
+    Object.keys(errors).length === 0
+  );
 }

@@ -1,6 +1,6 @@
 import {FieldArrayWithId, useFormContext, useWatch} from 'react-hook-form';
 import {Fragment, useEffect, useMemo, useRef} from 'react';
-import {Link, useNavigate, useParams} from 'react-router-dom';
+import {Link, useNavigate, useParams} from 'react-router';
 import {MenuSectionConfig} from '@common/admin/appearance/types/appearance-editor-config';
 import {
   AppearanceEditorValues,

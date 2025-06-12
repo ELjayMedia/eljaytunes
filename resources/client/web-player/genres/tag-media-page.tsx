@@ -5,7 +5,7 @@ import {IllustratedMessage} from '@ui/images/illustrated-message';
 import {AudiotrackIcon} from '@ui/icons/material/Audiotrack';
 import {Trans} from '@ui/i18n/trans';
 import React, {useState} from 'react';
-import {Link, useParams} from 'react-router-dom';
+import {Link, useParams} from 'react-router';
 import {Album} from '@app/web-player/albums/album';
 import {AlbumIcon} from '@ui/icons/material/Album';
 import {Tabs} from '@ui/tabs/tabs';

@@ -27,7 +27,7 @@ import {LyricsButton} from '@app/web-player/player-controls/lyrics-button';
 import {useMediaQuery} from '@ui/utils/hooks/use-media-query';
 import {DownloadTrackButton} from '@app/web-player/player-controls/download-track-button';
 import {TrackLink} from '@app/web-player/tracks/track-link';
-import {useLocation} from 'react-router-dom';
+import {useLocation} from 'react-router';
 import {usePrevious} from '@ui/utils/hooks/use-previous';
 import {PlayerOutlet} from '@common/player/ui/player-outlet';
 import {PlayerPoster} from '@common/player/ui/controls/player-poster';

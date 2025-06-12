@@ -1,4 +1,4 @@
-import {Link, useNavigate, useParams} from 'react-router-dom';
+import {Link, useNavigate, useParams} from 'react-router';
 import {Fragment, ReactNode, useEffect, useState} from 'react';
 import {
   AppearanceEditorValues,

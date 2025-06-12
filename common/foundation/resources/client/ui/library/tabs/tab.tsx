@@ -1,7 +1,7 @@
 import React, {JSXElementConstructor, ReactNode, useContext} from 'react';
 import clsx from 'clsx';
 import {useFocusManager} from '@react-aria/focus';
-import {LinkProps} from 'react-router-dom';
+import {LinkProps} from 'react-router';
 import {TabContext} from '@ui/tabs/tabs-context';
 
 export interface TabProps {

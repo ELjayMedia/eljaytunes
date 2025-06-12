@@ -2,7 +2,7 @@ import {Tabs} from '@ui/tabs/tabs';
 import {Tab} from '@ui/tabs/tab';
 import {Trans} from '@ui/i18n/trans';
 import {TabList} from '@ui/tabs/tab-list';
-import {Link, Outlet, useLocation} from 'react-router-dom';
+import {Link, Outlet, useLocation} from 'react-router';
 
 const tabs = ['schedule', 'error', 'outgoing-email'];
 

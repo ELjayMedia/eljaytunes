@@ -1,4 +1,4 @@
-import {useLocation} from 'react-router-dom';
+import {useLocation} from 'react-router';
 import {useState} from 'react';
 import {MessageDescriptor} from '@ui/i18n/message-descriptor';
 

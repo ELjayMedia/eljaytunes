@@ -7,7 +7,6 @@ import {Button} from '@ui/buttons/button';
 import {useValueLists} from '@common/http/value-lists';
 import {FormSelect} from '@ui/forms/select/select';
 import {useChangeLocale} from '@common/locale-switcher/change-locale';
-import {getLocalTimeZone} from '@internationalized/date';
 import {AccountSettingsId} from '@common/auth/ui/account-settings/account-settings-sidenav';
 import {TimezoneSelect} from '@common/auth/ui/account-settings/timezone-select';
 import {Trans} from '@ui/i18n/trans';
@@ -26,7 +25,7 @@ export function LocalizationPanel({user}: Props) {
     defaultValues: {
       language: user.language || '',
       country: user.country || '',
-      timezone: user.timezone || getLocalTimeZone(),
+      timezone: user.timezone || 'UTC',
     },
   });
   const updateDetails = useUpdateAccountDetails(user.id, form);

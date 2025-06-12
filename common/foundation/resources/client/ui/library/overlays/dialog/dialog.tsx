@@ -46,7 +46,7 @@ export function Dialog(props: DialogProps) {
     className,
     size = 'md',
     background,
-    radius = 'rounded',
+    radius = 'rounded-lg',
     maxWidth = 'max-w-dialog',
     maxHeight = 'max-h-dialog',
     shadow = 'shadow-2xl',

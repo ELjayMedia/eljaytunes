@@ -20,11 +20,7 @@ class ReverbAPI extends WebsocketProviderAPI
             "apps/$appId/channels/presence-$channel/users",
         );
 
-        return collect($response['users'] ?? [])->map(
-            fn($user) => ctype_digit($user['id'])
-                ? (int) $user['id']
-                : $user['id'],
-        );
+        return collect($response['users'] ?? []);
     }
 
     protected function makeReverbRequest(string $path)

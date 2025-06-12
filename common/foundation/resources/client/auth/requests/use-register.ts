@@ -6,7 +6,7 @@ import {useNavigate} from '../../ui/navigation/use-navigate';
 import {apiClient} from '../../http/query-client';
 import {useAuth} from '../use-auth';
 import {setBootstrapData} from '@ui/bootstrap-data/bootstrap-data-store';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 interface Response extends BackendResponse {
   bootstrapData?: string;

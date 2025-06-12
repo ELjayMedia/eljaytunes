@@ -1,5 +1,5 @@
 import React, {useContext, useMemo} from 'react';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {DataTablePage} from '../../datatable/page/data-table-page';
 import {Trans} from '@ui/i18n/trans';
 import {DataTableEmptyStateMessage} from '../../datatable/page/data-table-emty-state-message';

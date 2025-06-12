@@ -1,5 +1,5 @@
 import {Trans} from '@ui/i18n/trans';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {LinkStyle} from '@ui/buttons/external-link';
 import {ReactElement, ReactNode} from 'react';
 import {

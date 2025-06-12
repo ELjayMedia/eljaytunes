@@ -35,7 +35,7 @@ export function AccountSettingsSidenav() {
   const allSocialsDisabled = useAllSocialLoginsDisabled();
 
   return (
-    <aside className="sticky top-10 hidden flex-shrink-0 lg:block">
+    <aside className="sticky top-[74px] hidden flex-shrink-0 lg:block">
       <List padding="p-0">
         {auth.accountSettingsPanels?.map(panel => (
           <Item

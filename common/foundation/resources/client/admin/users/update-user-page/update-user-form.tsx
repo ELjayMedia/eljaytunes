@@ -6,7 +6,7 @@ import {
   UpdateUserPayload,
   useUpdateUser,
 } from '@common/admin/users/requests/user-update-user';
-import {useOutletContext} from 'react-router-dom';
+import {useOutletContext} from 'react-router';
 import {User} from '@ui/types/user';
 
 interface Props {

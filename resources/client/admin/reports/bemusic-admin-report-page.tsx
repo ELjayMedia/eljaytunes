@@ -1,14 +1,14 @@
 import {Trans} from '@ui/i18n/trans';
-import {Link, Outlet, useParams} from 'react-router-dom';
+import {Link, Outlet, useLocation} from 'react-router';
 import React, {useState} from 'react';
 import {DateRangeValue} from '@ui/forms/input-field/date/date-range-picker/date-range-value';
 import {DateRangePresets} from '@ui/forms/input-field/date/date-range-picker/dialog/date-range-presets';
 import {ReportDateSelector} from '@common/admin/analytics/report-date-selector';
 import {Button} from '@ui/buttons/button';
 import {ButtonGroup} from '@ui/buttons/button-group';
-import {AdminHeaderReport} from '@common/admin/analytics/admin-header-report';
 import {useAdminReport} from '@common/admin/analytics/use-admin-report';
 import {StaticPageTitle} from '@common/seo/static-page-title';
+import {AdminReportCardRow} from '@common/admin/analytics/admin-report-card-row';
 
 export interface AdminReportOutletContext {
   dateRange: DateRangeValue;
@@ -20,8 +20,8 @@ export function BemusicAdminReportPage() {
     // This week
     return DateRangePresets[2].getRangeValue();
   });
-  const params = useParams();
-  const channel = params['*'] || 'plays';
+  const {pathname} = useLocation();
+  const channel = pathname.endsWith('visitors') ? 'visitors' : 'plays';
 
   const title =
     channel === 'visitors' ? (
@@ -58,5 +58,9 @@ interface HeaderProps {
 }
 function Header({dateRange}: HeaderProps) {
   const {data} = useAdminReport({types: ['header'], dateRange});
-  return <AdminHeaderReport report={data?.headerReport} />;
+  return (
+    <div className="chart-grid mb-20">
+      <AdminReportCardRow report={data?.headerReport} />
+    </div>
+  );
 }

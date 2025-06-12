@@ -13,9 +13,22 @@ class WebsocketAPI
     {
     }
 
+    /**
+     * @return Collection<int, array>
+     */
     public function getActiveUsersInChannel(string $channel): Collection
     {
-        return $this->resolveProvider()->getActiveUsersInChannel($channel);
+        return $this->resolveProvider()
+            ->getActiveUsersInChannel($channel)
+            ->map(function (array $item) {
+                $maybeEncodedId = (string) $item['id'];
+                [$modelType, $id] = explode('.', $maybeEncodedId, 2);
+                return [
+                    'id' => (int) $id,
+                    'modelType' => $modelType,
+                ];
+            })
+            ->unique('id');
     }
 
     public function getAllChannels(): Collection

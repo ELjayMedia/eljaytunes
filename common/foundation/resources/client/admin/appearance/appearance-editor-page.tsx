@@ -1,4 +1,4 @@
-import {Navigate, Outlet, useLocation, useMatches} from 'react-router-dom';
+import {Navigate, Outlet, useLocation, useMatches} from 'react-router';
 import {useEffect, useRef} from 'react';
 import {AppearanceEditorValues, appearanceState} from './appearance-store';
 import {useAppearanceEditorValuesQuery} from './requests/use-appearance-editor-values';
@@ -51,6 +51,15 @@ export function AppearanceEditorPage() {
     return <Navigate to="/admin" />;
   }
 
+  // iframeRoute might contain search params, so we need to parse
+  // it and construct new url with appearanceEditor appended
+  const url = new URL(
+    iframeRoute && iframeRoute !== '/'
+      ? `${base_url}/${iframeRoute}`
+      : `${base_url}`,
+  );
+  url.searchParams.append('appearanceEditor', 'true');
+
   // set key so iframe is recreated on route change and there's no entry pushed into history stack
   return (
     <div className="h-screen items-center md:flex">
@@ -63,11 +72,7 @@ export function AppearanceEditorPage() {
           key={iframeRoute}
           ref={iframeRef}
           className="h-full w-full max-md:hidden"
-          src={
-            iframeRoute && iframeRoute !== '/'
-              ? `${base_url}/${iframeRoute}?appearanceEditor=true`
-              : `${base_url}?appearanceEditor=true`
-          }
+          src={url.toString()}
         />
       </div>
     </div>

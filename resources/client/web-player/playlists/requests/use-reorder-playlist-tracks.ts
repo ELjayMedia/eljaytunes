@@ -3,7 +3,7 @@ import {useMutation} from '@tanstack/react-query';
 import {apiClient, queryClient} from '@common/http/query-client';
 import {Track} from '@app/web-player/tracks/track';
 import {showHttpErrorToast} from '@common/http/show-http-error-toast';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {moveMultipleItemsInArray} from '@ui/utils/array/move-multiple-items-in-array';
 
 interface Response extends BackendResponse {

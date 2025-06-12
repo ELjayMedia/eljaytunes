@@ -1,6 +1,6 @@
 import React, {Fragment, memo, useContext, useState} from 'react';
 import {SiteConfigContext} from '@common/core/settings/site-config-context';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Comment} from '@common/comments/comment';
 import {useAuth} from '@common/auth/use-auth';
 import {Button} from '@ui/buttons/button';
@@ -22,6 +22,7 @@ import {FormattedRelativeTime} from '@ui/i18n/formatted-relative-time';
 import {useSubmitReport} from '@common/reports/requests/use-submit-report';
 import {IconButton} from '@ui/buttons/icon-button';
 import {UserAvatar} from '@common/auth/user-avatar';
+import {Avatar} from '@ui/avatar/avatar';
 
 interface CommentListItemProps {
   comment: Comment;
@@ -46,7 +47,15 @@ export function CommentListItem({
   return (
     <div style={{paddingLeft: `${comment.depth * 20}px`}}>
       <div className="group flex min-h-70 items-start gap-24 py-18">
-        <UserAvatar user={comment.user} size={isMobile ? 'lg' : 'xl'} circle />
+        {comment.user ? (
+          <UserAvatar
+            user={comment.user}
+            size={isMobile ? 'lg' : 'xl'}
+            circle
+          />
+        ) : (
+          <Avatar label="User" />
+        )}
         <div className="flex-auto text-sm">
           <div className="mb-4 flex items-center gap-8">
             {comment.user && <UserDisplayName user={comment.user} />}

@@ -4,7 +4,7 @@ import {FormTextField} from '@ui/forms/input-field/text-field/text-field';
 import {FormImageSelector} from '@common/uploads/components/image-selector';
 import {FileUploadProvider} from '@common/uploads/uploader/file-upload-provider';
 import React from 'react';
-import {Link, useLocation} from 'react-router-dom';
+import {Link, useLocation} from 'react-router';
 import {Button} from '@ui/buttons/button';
 import {
   CreateBackstageRequestPayload,

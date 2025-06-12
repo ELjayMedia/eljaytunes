@@ -1,7 +1,7 @@
 import {useAppearanceEditorValues} from '@common/admin/appearance/requests/use-appearance-editor-values';
 import {useForm, UseFormReturn, useWatch} from 'react-hook-form';
 import {AppearanceEditorForm} from '@common/admin/appearance/appearance-editor-form';
-import {Outlet, useParams} from 'react-router-dom';
+import {Outlet, useParams} from 'react-router';
 import {AppearanceEditorBreadcrumb} from '@common/admin/appearance/appearance-editor-breadcrumb';
 import {Trans} from '@ui/i18n/trans';
 import {MenuConfig} from '@common/menus/menu-config';

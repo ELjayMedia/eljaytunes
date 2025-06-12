@@ -12,6 +12,7 @@ export interface BaseFieldProps {
   label?: ReactNode;
   labelPosition?: 'top' | 'side';
   labelDisplay?: string;
+  wrapLabel?: boolean;
   size?: InputSize;
   inputRadius?: 'rounded-full' | 'rounded' | 'rounded-none' | string;
   inputRing?: string;

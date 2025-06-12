@@ -3,7 +3,7 @@ import {useSettings} from '@ui/settings/use-settings';
 import claimLabelImage from './images/claim-label.jpg';
 import claimArtistImage from './images/claim-artist.jpg';
 import {ReactNode} from 'react';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {usePrimaryArtistForCurrentUser} from '@app/web-player/backstage/use-primary-artist-for-current-user';
 import clsx from 'clsx';
 import {BackstageLayout} from '@app/web-player/backstage/backstage-layout';

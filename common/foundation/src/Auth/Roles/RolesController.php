@@ -1,8 +1,6 @@
 <?php namespace Common\Auth\Roles;
 
 use App\Models\User;
-use Common\Auth\Roles\CrupdateRole;
-use Common\Auth\Roles\Role;
 use Common\Core\BaseController;
 use Common\Database\Datasource\Datasource;
 use Illuminate\Http\Request;
@@ -89,6 +87,14 @@ class RolesController extends BaseController
     public function destroy(int $id)
     {
         $role = $this->role->findOrFail($id);
+
+        if ($role->internal) {
+            return $this->error(
+                __("System role ':name' cannot be deleted.", [
+                    'name' => $role->name,
+                ]),
+            );
+        }
 
         $this->authorize('destroy', $role);
 

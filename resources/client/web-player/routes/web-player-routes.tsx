@@ -1,4 +1,4 @@
-import {RouteObject} from 'react-router-dom';
+import {RouteObject} from 'react-router';
 import {authGuard} from '@common/auth/guards/auth-route';
 
 const lazyRoute = async (

@@ -4,7 +4,7 @@ import {BillingPlanPanel} from '@common/billing/billing-page/billing-plan-panel'
 import {Trans} from '@ui/i18n/trans';
 import {FormattedPrice} from '@common/billing/formatted-price';
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Fragment} from 'react';
 import {SectionHelper} from '@common/ui/other/section-helper';
 

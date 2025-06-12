@@ -1,4 +1,4 @@
-import {RouteObject} from 'react-router-dom';
+import {RouteObject} from 'react-router';
 import {lazyAdminRoute} from '@common/admin/routes/lazy-admin-route';
 
 export const appAdminRoutes: RouteObject[] = [

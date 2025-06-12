@@ -21,6 +21,9 @@ class AppBootstrapData extends BaseBootstrapData
         $this->data['settings']['spotify_is_setup'] =
             config('common.site.spotify.id') &&
             config('common.site.spotify.secret');
+        $this->data['settings']['spotify_use_deprecated_api'] = config(
+            'common.site.spotify.use_deprecated_api',
+        );
         $this->data['settings']['lastfm_is_setup'] = !!config(
             'common.site.lastfm.key',
         );

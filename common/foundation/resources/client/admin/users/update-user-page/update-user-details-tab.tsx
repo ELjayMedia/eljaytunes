@@ -3,7 +3,7 @@ import {FormTextField} from '@ui/forms/input-field/text-field/text-field';
 import React from 'react';
 import {UserRoleSection} from '@common/admin/users/update-user-page/user-role-section';
 import {useForm} from 'react-hook-form';
-import {Link, useOutletContext} from 'react-router-dom';
+import {Link, useOutletContext} from 'react-router';
 import {User} from '@ui/types/user';
 import {UpdateUserPayload} from '@common/admin/users/requests/user-update-user';
 import {UpdateUserForm} from '@common/admin/users/update-user-page/update-user-form';

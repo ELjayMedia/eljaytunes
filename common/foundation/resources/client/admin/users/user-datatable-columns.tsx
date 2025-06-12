@@ -6,7 +6,7 @@ import {CheckIcon} from '@ui/icons/material/Check';
 import {CloseIcon} from '@ui/icons/material/Close';
 import {ChipList} from '@ui/forms/input-field/chip-field/chip-list';
 import {Chip} from '@ui/forms/input-field/chip-field/chip';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import clsx from 'clsx';
 import {FormattedDate} from '@ui/i18n/formatted-date';
 import {Tooltip} from '@ui/tooltip/tooltip';
@@ -63,7 +63,7 @@ export const userDatatableColumns: ColumnConfig<User>[] = [
     header: () => <Trans message="Subscribed" />,
     width: 'w-96',
     body: user =>
-      user.subscriptions?.length ? (
+      user.subscriptions?.filter(s => s.valid).length ? (
         <CheckIcon className="text-positive icon-md" />
       ) : (
         <CloseIcon className="text-danger icon-md" />

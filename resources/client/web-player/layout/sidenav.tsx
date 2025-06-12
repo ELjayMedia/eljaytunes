@@ -1,5 +1,5 @@
 import {useSettings} from '@ui/settings/use-settings';
-import {Link, NavLink} from 'react-router-dom';
+import {Link, NavLink} from 'react-router';
 import {useTrans} from '@ui/i18n/use-trans';
 import {useIsDarkMode} from '@ui/themes/use-is-dark-mode';
 import {CustomMenu} from '@common/menus/custom-menu';

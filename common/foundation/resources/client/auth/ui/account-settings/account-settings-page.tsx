@@ -25,7 +25,10 @@ export function AccountSettingsPage() {
       <StaticPageTitle>
         <Trans message="Account Settings" />
       </StaticPageTitle>
-      <Navbar menuPosition="account-settings-page" />
+      <Navbar
+        menuPosition="account-settings-page"
+        className="sticky top-0 z-10"
+      />
       <div>
         <div className="container mx-auto px-24 py-24">
           <h1 className="text-3xl">

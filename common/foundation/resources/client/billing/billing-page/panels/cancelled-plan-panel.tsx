@@ -6,7 +6,7 @@ import {Chip} from '@ui/forms/input-field/chip-field/chip';
 import {FormattedPrice} from '@common/billing/formatted-price';
 import {CalendarTodayIcon} from '@ui/icons/material/CalendarToday';
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 
 export function CancelledPlanPanel() {
   const {subscription} = useBillingUser();

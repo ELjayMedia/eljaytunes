@@ -1,5 +1,5 @@
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Trans} from '@ui/i18n/trans';
 import {DialogTrigger} from '@ui/overlays/dialog/dialog-trigger';
 import {ApproveBackstageRequestDialog} from '@app/admin/backstage-requests-datatable-page/viewer/approve-backstage-request-dialog';

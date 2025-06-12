@@ -1,6 +1,6 @@
 import {Navbar} from '../../ui/navigation/navbar/navbar';
 import {ProgressCircle} from '@ui/progress/progress-circle';
-import {Outlet} from 'react-router-dom';
+import {Outlet} from 'react-router';
 import {Footer} from '../../ui/footer/footer';
 import {StaticPageTitle} from '../../seo/static-page-title';
 import {Trans} from '@ui/i18n/trans';

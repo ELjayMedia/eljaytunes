@@ -37,7 +37,7 @@ class SpotifyCredentialsValidator implements SettingsValidator
                 ];
             } else {
                 return [
-                    'server.spotify_id' => 'This Spotify ID is not valid.',
+                    'server.spotify_id' => 'This Spotify ID is not invalid.',
                 ];
             }
         } else {

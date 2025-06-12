@@ -1,4 +1,4 @@
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {getUserProfileLink} from '@app/web-player/users/user-profile-link';
 import {UserImage} from '@app/web-player/users/user-image';
 import {User} from '@ui/types/user';

@@ -1,7 +1,6 @@
 import {auth, useAuth} from '../use-auth';
 import {ReactElement} from 'react';
-import {Navigate, Outlet} from 'react-router-dom';
-import {replace} from '@remix-run/router/utils';
+import {Navigate, Outlet, replace} from 'react-router';
 
 interface GuestRouteProps {
   children: ReactElement;

@@ -5,6 +5,7 @@ return [
     'spotify' => [
         'id' => env('SPOTIFY_ID'),
         'secret' => env('SPOTIFY_SECRET'),
+        'use_deprecated_api' => env('SPOTIFY_USE_DEPRECATED_API', false),
     ],
 
     'lastfm' => [

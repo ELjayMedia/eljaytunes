@@ -23,6 +23,10 @@ class MysqlFullTextIndexer
 
         $this->searchableFields = $model->getSearchableKeys(true);
 
+        if (empty($this->searchableFields)) {
+            return;
+        }
+
         $this->indexAlreadyExists = $this->indexExists();
 
         if (!$this->indexAlreadyExists || $this->indexNeedsUpdate()) {

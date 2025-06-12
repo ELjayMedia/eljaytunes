@@ -8,7 +8,7 @@ import {
 import {PaginatedBackendResponse} from '@common/http/backend-response/pagination-response';
 import {useRef} from 'react';
 import {useChannelQueryParams} from '@common/channels/use-channel-query-params';
-import {useSearchParams} from 'react-router-dom';
+import {useSearchParams} from 'react-router';
 
 interface Response<T extends ChannelContentItem = ChannelContentItem>
   extends PaginatedBackendResponse<T> {}

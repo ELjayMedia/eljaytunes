@@ -2,6 +2,7 @@
 
 use App\Models\Channel;
 use App\Models\User;
+use Common\Core\Exceptions\AccessResponseWithPermission;
 use Common\Core\Policies\BasePolicy;
 
 class ChannelPolicy extends BasePolicy
@@ -14,9 +15,20 @@ class ChannelPolicy extends BasePolicy
 
     public function show(?User $user, ?Channel $channel = null)
     {
-        return $user->hasPermission('channels.view') ||
+        if (
+            $user->hasPermission('channels.view') ||
             $user->hasPermission('music.view') ||
-            $channel?->user_id === $user->id;
+            $channel?->user_id === $user->id
+        ) {
+            return true;
+        } else {
+            return new AccessResponseWithPermission(
+                false,
+                'music.view',
+                '',
+                403,
+            );
+        }
     }
 
     public function store(User $user)

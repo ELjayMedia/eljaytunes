@@ -8,12 +8,13 @@ import {
   useCallback,
   useId,
   useRef,
-} from "react";
-import clsx from "clsx";
-import { useControlledState } from "@react-stately/utils";
-import { Orientation } from "../orientation";
-import { CheckboxProps } from "./checkbox";
-import { getInputFieldClassNames } from "../input-field/get-input-field-class-names";
+} from 'react';
+import clsx from 'clsx';
+import {useControlledState} from '@react-stately/utils';
+import {Orientation} from '../orientation';
+import {CheckboxProps} from './checkbox';
+import {getInputFieldClassNames} from '../input-field/get-input-field-class-names';
+import {useFormContext, useWatch} from 'react-hook-form';
 
 interface CheckboxGroupProps {
   children: ReactElement<CheckboxProps> | ReactElement<CheckboxProps>[];
@@ -27,12 +28,11 @@ interface CheckboxGroupProps {
   readOnly?: boolean;
   invalid?: boolean;
 }
-
 export function CheckboxGroup(props: CheckboxGroupProps) {
   const {
     label,
     children,
-    orientation = "vertical",
+    orientation = 'vertical',
     value,
     defaultValue,
     onChange,
@@ -47,14 +47,14 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   const [selectedValues, setSelectedValues] = useControlledState(
     value,
     defaultValue || [],
-    onChange
+    onChange,
   );
 
   const style = getInputFieldClassNames(props);
 
   const handleCheckboxToggle: ChangeEventHandler<HTMLInputElement> =
     useCallback(
-      (e) => {
+      e => {
         const c = e.currentTarget.value;
         const i = selectedValues.indexOf(c);
         if (i > -1) {
@@ -64,7 +64,7 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
         }
         setSelectedValues([...selectedValues]);
       },
-      [selectedValues, setSelectedValues]
+      [selectedValues, setSelectedValues],
     );
 
   return (
@@ -77,11 +77,11 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
       <div
         role="presentation"
         className={clsx(
-          "flex gap-6",
-          orientation === "vertical" ? "flex-col" : "flow-row"
+          'flex gap-6',
+          orientation === 'vertical' ? 'flex-col' : 'flow-row',
         )}
       >
-        {Children.map(children, (child) => {
+        {Children.map(children, child => {
           if (isValidElement(child)) {
             return cloneElement<CheckboxProps>(child, {
               disabled: child.props.disabled || disabled,
@@ -94,5 +94,29 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
         })}
       </div>
     </div>
+  );
+}
+
+interface FormCheckboxGroupProps extends CheckboxGroupProps {
+  name: string;
+}
+export function FormCheckboxGroup({
+  children,
+  ...props
+}: FormCheckboxGroupProps) {
+  const value = useWatch({
+    name: props.name,
+  });
+  const {setValue} = useFormContext();
+  return (
+    <CheckboxGroup
+      value={value || []}
+      onChange={newValue => {
+        setValue(props.name, newValue, {shouldDirty: true});
+      }}
+      {...props}
+    >
+      {children}
+    </CheckboxGroup>
   );
 }

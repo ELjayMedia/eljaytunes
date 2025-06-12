@@ -1,4 +1,4 @@
-import {Navigate, useParams} from 'react-router-dom';
+import {Navigate, useParams} from 'react-router';
 import {Trans} from '@ui/i18n/trans';
 import {CheckoutLayout} from './checkout-layout';
 import {CheckoutProductSummary} from './checkout-product-summary';

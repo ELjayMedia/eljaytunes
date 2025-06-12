@@ -97,10 +97,7 @@ class ImportRecordsIntoScout
             $model = new $modelName();
             $indexName = $model->searchableAs();
             $index = $client->index($indexName);
-
-            if ($modelConfig = config("search.meilisearch.$modelName")) {
-                $index->updateSettings($modelConfig);
-            }
+            $modelConfig = config("search.meilisearch.$modelName") ?? [];
 
             $searchableFields = array_merge(
                 ['id'],
@@ -121,6 +118,19 @@ class ImportRecordsIntoScout
             $client
                 ->index($indexName)
                 ->updateDisplayedAttributes($displayedFields);
+
+            if ($model instanceof SupportsVectorSearch) {
+                $modelConfig['embedders'] = [
+                    $model::MODEL_TYPE => [
+                        'source' => 'userProvided',
+                        'dimensions' => $model->getVectorDimensions(),
+                    ],
+                ];
+            }
+
+            if (!empty($modelConfig)) {
+                $index->updateSettings($modelConfig);
+            }
         }
     }
 }

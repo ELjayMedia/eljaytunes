@@ -10,7 +10,7 @@ import {
   useSaveAppearanceChanges,
 } from '@common/admin/appearance/requests/use-save-appearance-editor-changes';
 import {FileUploadProvider} from '@common/uploads/uploader/file-upload-provider';
-import {Link, useLocation} from 'react-router-dom';
+import {Link, useLocation} from 'react-router';
 import {IconButton} from '@ui/buttons/icon-button';
 import {CloseIcon} from '@ui/icons/material/Close';
 import {Trans} from '@ui/i18n/trans';

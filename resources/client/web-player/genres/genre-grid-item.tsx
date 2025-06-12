@@ -1,5 +1,5 @@
 import {Genre} from '@app/web-player/genres/genre';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {getGenreLink} from '@app/web-player/genres/genre-link';
 import {useMemo} from 'react';
 

@@ -1,4 +1,4 @@
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {BackstageInsightsLayout} from '@app/web-player/backstage/insights/backstage-insights-layout';
 import {InsightsReportCharts} from '@app/admin/reports/insights-report-charts';
 import React from 'react';

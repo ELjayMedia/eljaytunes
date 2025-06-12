@@ -5,7 +5,7 @@ import {FormTextField} from '@ui/forms/input-field/text-field/text-field';
 import {SettingsErrorGroup} from '@common/admin/settings/form/settings-error-group';
 import {Trans} from '@ui/i18n/trans';
 import React, {Fragment} from 'react';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {useSettings} from '@ui/settings/use-settings';
 import {Button} from '@ui/buttons/button';
 import {
@@ -70,6 +70,7 @@ function Form({data}: FormProps) {
         facebook_secret: data.server?.facebook_secret ?? '',
         twitter_id: data.server?.twitter_id ?? '',
         twitter_secret: data.server?.twitter_secret ?? '',
+        mail_setup: data.server?.mail_setup ?? false,
       },
     },
   });
@@ -124,7 +125,7 @@ function Form({data}: FormProps) {
         name="client.auth.domain_blacklist"
         label={<Trans message="Domain blacklist" />}
         description={
-          <Trans message="Comma separated list of domains. Users will not be able to register or login using any email address from specified domains." />
+          <Trans message="Comma separated list of domains. Users will not be able to register or login using any email adress from specified domains." />
         }
       />
     </AdminSettingsForm>

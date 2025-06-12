@@ -1,7 +1,7 @@
 import {useQuery} from '@tanstack/react-query';
 import {apiClient} from '@common/http/query-client';
 import {BackendResponse} from '@common/http/backend-response/backend-response';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {User} from '@ui/types/user';
 import {getBootstrapData} from '@ui/bootstrap-data/bootstrap-data-store';
 

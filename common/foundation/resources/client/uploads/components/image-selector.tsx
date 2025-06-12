@@ -55,6 +55,7 @@ interface ImageSelectorProps {
   previewSize?: string;
   previewRadius?: string;
   stretchPreview?: boolean;
+  onFileSelected?: (file: File) => void;
 }
 export function ImageSelector({
   className,
@@ -76,6 +77,7 @@ export function ImageSelector({
   stretchPreview = false,
   previewRadius,
   disabled,
+  onFileSelected,
 }: ImageSelectorProps) {
   const {
     uploadFile,
@@ -210,6 +212,7 @@ export function ImageSelector({
               onChange={e => {
                 if (e.target.files?.length) {
                   uploadFile(e.target.files[0], uploadOptions);
+                  onFileSelected?.(e.target.files[0]);
                 }
               }}
             />

@@ -1,5 +1,5 @@
 import {Artist} from '@app/web-player/artists/artist';
-import {useSearchParams} from 'react-router-dom';
+import {useSearchParams} from 'react-router';
 import {useSettings} from '@ui/settings/use-settings';
 import {useMemo} from 'react';
 import {artistPageTabs} from '@app/web-player/artists/artist-page-tabs';

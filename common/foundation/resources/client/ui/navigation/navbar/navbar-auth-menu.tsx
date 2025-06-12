@@ -16,12 +16,14 @@ import {AccountCircleIcon} from '@ui/icons/material/AccountCircle';
 import {DarkModeIcon} from '@ui/icons/material/DarkMode';
 import {LightModeIcon} from '@ui/icons/material/LightMode';
 import {ExitToAppIcon} from '@ui/icons/material/ExitToApp';
+import {Placement} from '@floating-ui/react-dom';
 
 interface Props {
   children: ReactElement;
   items?: ReactElement<ListboxItemProps>[];
+  placement?: Placement;
 }
-export function NavbarAuthMenu({children, items}: Props) {
+export function NavbarAuthMenu({children, items, placement}: Props) {
   const {auth} = useContext(SiteConfigContext);
   const logout = useLogout();
   const menu = useCustomMenu('auth-dropdown');
@@ -59,7 +61,7 @@ export function NavbarAuthMenu({children, items}: Props) {
   );
 
   return (
-    <MenuTrigger>
+    <MenuTrigger placement={placement}>
       {children}
       <Menu>
         {menu &&

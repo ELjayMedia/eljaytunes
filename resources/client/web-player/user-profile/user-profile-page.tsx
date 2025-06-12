@@ -7,7 +7,7 @@ import {TabList} from '@ui/tabs/tab-list';
 import {Tab} from '@ui/tabs/tab';
 import {Trans} from '@ui/i18n/trans';
 import {TabPanel, TabPanels} from '@ui/tabs/tab-panels';
-import {Link, useParams} from 'react-router-dom';
+import {Link, useParams} from 'react-router';
 import {useSettings} from '@ui/settings/use-settings';
 import {ProfileRepostsPanel} from '@app/web-player/user-profile/panels/profile-reposts-panel';
 import {ProfileTracksPanel} from '@app/web-player/user-profile/panels/profile-tracks-panel';

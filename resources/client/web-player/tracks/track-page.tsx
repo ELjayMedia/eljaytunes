@@ -34,7 +34,7 @@ import {PageStatus} from '@common/http/page-status';
 import {TrackActionsBar} from '@app/web-player/tracks/track-actions-bar';
 import {Chip} from '@ui/forms/input-field/chip-field/chip';
 import {ChipList} from '@ui/forms/input-field/chip-field/chip-list';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {FocusScope} from '@react-aria/focus';
 import {trackIsLocallyUploaded} from '@app/web-player/tracks/utils/track-is-locally-uploaded';
 import {AdHost} from '@common/admin/ads/ad-host';

@@ -12,7 +12,7 @@ import {message} from '@ui/i18n/message';
 import {Trans} from '@ui/i18n/trans';
 import {useNavigate} from '@common/ui/navigation/use-navigate';
 import {useFormContext} from 'react-hook-form';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 export function ThemeMoreOptionsButton() {
   const navigate = useNavigate();

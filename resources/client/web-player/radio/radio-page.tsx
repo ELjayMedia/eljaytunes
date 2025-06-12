@@ -19,7 +19,7 @@ import {PlaybackToggleButton} from '@app/web-player/playable-item/playback-toggl
 import {queueGroupId} from '@app/web-player/queue-group-id';
 import {SmallArtistImage} from '@app/web-player/artists/artist-image/small-artist-image';
 import {GenreImage} from '@app/web-player/genres/genre-image';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {NotFoundPage} from '@common/ui/not-found-page/not-found-page';
 import {AdHost} from '@common/admin/ads/ad-host';
 

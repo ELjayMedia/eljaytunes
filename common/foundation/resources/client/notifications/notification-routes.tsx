@@ -1,5 +1,5 @@
 import React from 'react';
-import {RouteObject} from 'react-router-dom';
+import {RouteObject} from 'react-router';
 import {AuthRoute} from '../auth/guards/auth-route';
 import {NotificationsPage} from './notifications-page';
 import {NotificationSettingsPage} from './subscriptions/notification-settings-page';

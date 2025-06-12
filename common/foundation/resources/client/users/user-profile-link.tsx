@@ -1,4 +1,4 @@
-import {Link, LinkProps} from 'react-router-dom';
+import {Link, LinkProps} from 'react-router';
 import clsx from 'clsx';
 import React, {useContext, useMemo} from 'react';
 import {User} from '@ui/types/user';

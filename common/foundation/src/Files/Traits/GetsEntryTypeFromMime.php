@@ -25,6 +25,7 @@ trait GetsEntryTypeFromMime
             case 'image/svg':
                 return 'image/svg+xml';
             case 'image/vnd.dwg':
+            case 'image/tiff':
                 return 'file';
             case 'vnd.android.package-archive':
                 return 'android package';

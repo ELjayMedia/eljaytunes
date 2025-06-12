@@ -6,7 +6,7 @@ import {CloseIcon} from '@ui/icons/material/Close';
 import {MixedText} from '@ui/i18n/mixed-text';
 import {Button} from '@ui/buttons/button';
 import {toastState, useToastStore} from './toast-store';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {ErrorOutlineIcon} from '@ui/icons/material/ErrorOutline';
 import {CheckCircleIcon} from '@ui/icons/material/CheckCircle';
 import {ProgressCircle} from '@ui/progress/progress-circle';

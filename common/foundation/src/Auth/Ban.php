@@ -29,4 +29,9 @@ class Ban extends Model
     {
         return $this->morphTo('created_by');
     }
+
+    public function bannable(): MorphTo
+    {
+        return $this->morphTo();
+    }
 }

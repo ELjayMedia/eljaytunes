@@ -10,7 +10,7 @@ import {UseFormReturn} from 'react-hook-form';
 import {BackendResponse} from '@common/http/backend-response/backend-response';
 import {Artist} from '@app/web-player/artists/artist';
 import {CreateArtistPayload} from '@app/admin/artist-datatable-page/requests/use-create-artist';
-import {useLocation} from 'react-router-dom';
+import {useLocation} from 'react-router';
 import {getArtistLink} from '@app/web-player/artists/artist-link';
 
 interface Response extends BackendResponse {

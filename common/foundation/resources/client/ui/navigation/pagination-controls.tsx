@@ -7,7 +7,7 @@ import {
 } from '@common/http/backend-response/pagination-response';
 import {Button, ButtonProps} from '@ui/buttons/button';
 import memoize from 'nano-memoize';
-import {Link, useSearchParams} from 'react-router-dom';
+import {Link, useSearchParams} from 'react-router';
 import clsx from 'clsx';
 import {Trans} from '@ui/i18n/trans';
 import {KeyboardArrowRightIcon} from '@ui/icons/material/KeyboardArrowRight';

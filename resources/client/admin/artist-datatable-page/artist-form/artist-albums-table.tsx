@@ -7,7 +7,7 @@ import {AddIcon} from '@ui/icons/material/Add';
 import {EditIcon} from '@ui/icons/material/Edit';
 import musicImage from '@app/admin/tracks-datatable-page/music.svg';
 import {IllustratedMessage} from '@ui/images/illustrated-message';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {ColumnConfig} from '@common/datatable/column-config';
 import {Album} from '@app/web-player/albums/album';
 import {AlbumImage} from '@app/web-player/albums/album-image/album-image';

@@ -19,5 +19,5 @@ export function useUnbanUser(userId: number) {
 }
 
 function unbanUser(userId: number): Promise<Response> {
-  return apiClient.delete(`users/${userId}/unban`).then(r => r.data);
+  return apiClient.delete(`users/unban/${userId}`).then(r => r.data);
 }

@@ -1,7 +1,7 @@
 import {useAppearanceEditorValues} from '@common/admin/appearance/requests/use-appearance-editor-values';
 import {useForm} from 'react-hook-form';
 import {AppearanceEditorForm} from '@common/admin/appearance/appearance-editor-form';
-import {Outlet, useLocation} from 'react-router-dom';
+import {Outlet, useLocation} from 'react-router';
 import {AppearanceEditorBreadcrumb} from '@common/admin/appearance/appearance-editor-breadcrumb';
 import {Trans} from '@ui/i18n/trans';
 import {LandingPageContent} from '@app/landing-page/landing-page-content';

@@ -5,7 +5,7 @@ import React, {
   ReactNode,
 } from 'react';
 import {CheckIcon} from '@ui/icons/material/Check';
-import {To} from 'react-router-dom';
+import {To} from 'react-router';
 
 export interface ListItemBaseProps extends ComponentPropsWithRef<'div'> {
   startIcon?: ReactNode;

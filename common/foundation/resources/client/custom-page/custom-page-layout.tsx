@@ -1,4 +1,4 @@
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {useCustomPage} from './use-custom-page';
 import {Navbar} from '../ui/navigation/navbar/navbar';
 import {Footer} from '../ui/footer/footer';

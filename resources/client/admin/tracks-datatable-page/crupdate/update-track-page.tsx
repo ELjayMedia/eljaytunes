@@ -8,7 +8,7 @@ import {useUpdateTrackForm} from '@app/admin/tracks-datatable-page/crupdate/use-
 import {useNavigate} from '@common/ui/navigation/use-navigate';
 import {FileUploadProvider} from '@common/uploads/uploader/file-upload-provider';
 import {PageStatus} from '@common/http/page-status';
-import {Navigate, useLocation} from 'react-router-dom';
+import {Navigate, useLocation} from 'react-router';
 import {getTrackLink} from '@app/web-player/tracks/track-link';
 import {useTrackPermissions} from '@app/web-player/tracks/hooks/use-track-permissions';
 import {BackstageLayout} from '@app/web-player/backstage/backstage-layout';

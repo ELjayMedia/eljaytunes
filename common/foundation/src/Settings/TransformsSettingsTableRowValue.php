@@ -2,7 +2,6 @@
 
 namespace Common\Settings;
 
-use Common\Settings\Settings;
 use Exception;
 
 trait TransformsSettingsTableRowValue
@@ -30,6 +29,10 @@ trait TransformsSettingsTableRowValue
 
         if ($value === 'true') {
             return true;
+        }
+
+        if (is_array($value)) {
+            return $value;
         }
 
         if (ctype_digit($value)) {

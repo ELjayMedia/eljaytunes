@@ -4,7 +4,7 @@ import React, {
   JSXElementConstructor,
 } from 'react';
 import clsx from 'clsx';
-import type {RelativeRoutingType, To} from 'react-router-dom';
+import type {RelativeRoutingType, To} from 'react-router';
 import {
   ButtonColor,
   ButtonVariant,
@@ -25,6 +25,7 @@ export interface ButtonBaseProps
   whitespace?: string;
   form?: string;
   to?: To;
+  state?: any;
   relative?: RelativeRoutingType;
   href?: string;
   target?: '_blank';
@@ -53,6 +54,7 @@ export const ButtonBase = forwardRef<
     border,
     elementType,
     to,
+    state,
     relative,
     replace,
     end,
@@ -73,6 +75,7 @@ export const ButtonBase = forwardRef<
       form={isLink ? undefined : form}
       href={href}
       to={to}
+      state={state}
       relative={relative}
       type={isLink ? undefined : type}
       replace={replace}

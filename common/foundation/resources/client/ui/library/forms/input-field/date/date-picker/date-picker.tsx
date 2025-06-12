@@ -4,7 +4,7 @@ import React, {
   MouseEvent,
   useRef,
 } from 'react';
-import {parseAbsoluteToLocal, ZonedDateTime} from '@internationalized/date';
+import {parseAbsolute, ZonedDateTime} from '@internationalized/date';
 import {useController} from 'react-hook-form';
 import {mergeProps} from '@react-aria/utils';
 import {
@@ -28,6 +28,7 @@ import {DialogFooter} from '@ui/overlays/dialog/dialog-footer';
 import {Button} from '@ui/buttons/button';
 import {Trans} from '@ui/i18n/trans';
 import {useCurrentDateTime} from '@ui/i18n/use-current-date-time';
+import {useUserTimezone} from '@ui/i18n/use-user-timezone';
 
 export interface DatePickerProps
   extends Omit<DatePickerFieldProps, 'children'>,
@@ -129,8 +130,10 @@ interface FormDatePickerProps extends DatePickerProps {
 }
 export function FormDatePicker(props: FormDatePickerProps) {
   const {min, max} = props;
+  const userTimezone = useUserTimezone();
+  const timezone = props.timezone || userTimezone;
   const {trans} = useTrans();
-  const {format} = useDateFormatter();
+  const {format} = useDateFormatter({timeZone: timezone});
   const {
     field: {onChange, onBlur, value = null, ref},
     fieldState: {invalid, error},
@@ -139,7 +142,7 @@ export function FormDatePicker(props: FormDatePickerProps) {
     rules: {
       validate: v => {
         if (!v) return;
-        const date = parseAbsoluteToLocal(v);
+        const date = parseAbsolute(v, timezone);
         if (min && date.compare(min) < 0) {
           return trans({
             message: 'Enter a date after :date',
@@ -157,7 +160,7 @@ export function FormDatePicker(props: FormDatePickerProps) {
   });
 
   const parsedValue: null | ZonedDateTime = value
-    ? parseAbsoluteToLocal(value)
+    ? parseAbsolute(value, timezone)
     : null;
 
   const formProps: Partial<DatePickerProps> = {

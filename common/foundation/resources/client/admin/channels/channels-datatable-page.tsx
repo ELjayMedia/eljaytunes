@@ -3,7 +3,7 @@ import {DataTableEmptyStateMessage} from '@common/datatable/page/data-table-emty
 import playlist from './playlist.svg';
 import {DataTableAddItemButton} from '@common/datatable/data-table-add-item-button';
 import {InfoDialogTrigger} from '@ui/overlays/dialog/info-dialog-trigger/info-dialog-trigger';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {ChannelsDatatableColumns} from '@common/admin/channels/channels-datatable-columns';
 import {ConfirmationDialog} from '@ui/overlays/dialog/confirmation-dialog';
 import {useApplyChannelPreset} from '@common/admin/channels/requests/use-apply-channel-preset';

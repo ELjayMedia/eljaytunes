@@ -11,7 +11,7 @@ import {ButtonBase} from '@ui/buttons/button-base';
 import {CancelFilledIcon} from './cancel-filled-icon';
 import {WarningIcon} from '@ui/icons/material/Warning';
 import {Tooltip} from '@ui/tooltip/tooltip';
-import {To} from 'react-router-dom';
+import {To} from 'react-router';
 
 export interface ChipProps {
   onRemove?: () => void;
@@ -116,7 +116,7 @@ export function Chip(props: ChipProps) {
       onClick={selectable ? handleClick : undefined}
       className={clsx(
         'relative flex flex-shrink-0 items-center justify-center gap-10 overflow-hidden whitespace-nowrap outline-none transition-opacity',
-        'min-w-0 max-w-full after:pointer-events-none after:absolute after:inset-0',
+        'w-max min-w-0 after:pointer-events-none after:absolute after:inset-0',
         onClick && 'cursor-pointer',
         radius,
         colorClassName(props),

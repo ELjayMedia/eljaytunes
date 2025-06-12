@@ -8,6 +8,7 @@ import clsx from 'clsx';
 
 interface Props<T extends TableDataItem> extends DataTableProps<T> {
   title?: ReactElement<MessageDescriptor>;
+  setPageTitle?: boolean;
   headerContent?: ReactNode;
   headerItemsAlign?: string;
   enableSelection?: boolean;
@@ -18,6 +19,7 @@ interface Props<T extends TableDataItem> extends DataTableProps<T> {
 }
 export function DataTablePage<T extends TableDataItem>({
   title,
+  setPageTitle = true,
   headerContent,
   headerItemsAlign = 'items-end',
   className,
@@ -37,12 +39,22 @@ export function DataTablePage<T extends TableDataItem>({
       {title && (
         <div
           className={clsx(
-            variant === 'fullPage' ? 'mb-6 border-b px-24 py-12' : 'mb-16',
+            variant === 'fullPage'
+              ? 'min-h-[55px] border-b px-24 py-12'
+              : 'mb-16',
             headerContent && `flex ${headerItemsAlign} gap-4`,
           )}
         >
-          <StaticPageTitle>{title}</StaticPageTitle>
-          <h1 className="text-3xl font-light first:capitalize" id={titleId}>
+          {setPageTitle && <StaticPageTitle>{title}</StaticPageTitle>}
+          <h1
+            className={clsx(
+              'first:capitalize',
+              variant === 'fullPage'
+                ? 'text-xl font-medium'
+                : 'text-3xl font-light first:capitalize',
+            )}
+            id={titleId}
+          >
             {title}
           </h1>
           {headerContent}

@@ -1,4 +1,4 @@
-import {NavLink} from 'react-router-dom';
+import {NavLink} from 'react-router';
 import {AppearanceButton} from './appearance-button';
 import {useAppearanceStore} from './appearance-store';
 import {Trans} from '@ui/i18n/trans';

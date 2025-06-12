@@ -2,7 +2,7 @@ import {Trans} from '@ui/i18n/trans';
 import {AudiotrackIcon} from '@ui/icons/material/Audiotrack';
 import {StaticPageTitle} from '@common/seo/static-page-title';
 import React, {ReactElement, ReactNode} from 'react';
-import {Link, Navigate} from 'react-router-dom';
+import {Link, Navigate} from 'react-router';
 import {AlbumIcon} from '@ui/icons/material/Album';
 import {MicIcon} from '@ui/icons/material/Mic';
 import {PlaylistPlayIcon} from '@ui/icons/material/PlaylistPlay';

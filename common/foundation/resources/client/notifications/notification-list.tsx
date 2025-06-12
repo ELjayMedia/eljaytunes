@@ -14,7 +14,7 @@ import clsx from 'clsx';
 import {useMarkNotificationsAsRead} from '@common/notifications/requests/use-mark-notifications-as-read';
 import {useNavigate} from '@common/ui/navigation/use-navigate';
 import {isAbsoluteUrl} from '@ui/utils/urls/is-absolute-url';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {useSettings} from '@ui/settings/use-settings';
 import {SvgIconProps} from '@ui/icons/svg-icon';
 

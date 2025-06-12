@@ -24,6 +24,7 @@ import {Logo} from '@common/ui/navigation/navbar/logo';
 import {useLightThemeVariables} from '@ui/themes/use-light-theme-variables';
 import {isAbsoluteUrl} from '@ui/utils/urls/is-absolute-url';
 import {MenuItemConfig} from '@common/menus/menu-config';
+import {useIsMobileMediaQuery} from '@ui/utils/hooks/is-mobile-media-query';
 
 type NavbarColor = 'primary' | 'bg' | 'bg-alt' | 'transparent' | string;
 
@@ -59,13 +60,14 @@ export function Navbar(props: NavbarProps) {
     darkModeColor,
     rightChildren,
     menuPosition,
-    logoColor,
     primaryButtonColor,
     authMenuItems,
+    logoColor,
     alwaysDarkMode = false,
     wrapInContainer = false,
   } = props;
   const isDarkMode = useIsDarkMode() || alwaysDarkMode;
+  const isMobile = useIsMobileMediaQuery();
   const {notifications} = useSettings();
   const {isLoggedIn} = useAuth();
   const darkThemeVars = useDarkThemeVariables();
@@ -98,7 +100,15 @@ export function Navbar(props: NavbarProps) {
         )}
       >
         {!hideLogo && (
-          <Logo isDarkMode={isDarkMode} color={color} logoColor={logoColor} />
+          <Logo
+            size="h-full max-h-26 md:max-h-36"
+            className="mr-4 md:mr-24"
+            color={resolveLogoColor({
+              navbarColor: color,
+              logoColor,
+              isDarkMode,
+            })}
+          />
         )}
         {toggleButton}
         {children}
@@ -108,7 +118,10 @@ export function Navbar(props: NavbarProps) {
           {rightChildren}
           {showNotifButton && <NotificationDialogTrigger />}
           {isLoggedIn ? (
-            <NavbarAuthUser items={authMenuItems} />
+            <NavbarAuthUser
+              variant={isMobile ? 'compact' : 'wide'}
+              items={authMenuItems}
+            />
           ) : (
             <NavbarAuthButtons
               navbarColor={color}
@@ -195,4 +208,28 @@ function getColorStyle(color: string, textColor?: string): string {
     default:
       return `${color} ${textColor}`;
   }
+}
+
+function resolveLogoColor({
+  logoColor,
+  navbarColor,
+  isDarkMode,
+}: {
+  logoColor?: 'light' | 'dark';
+  navbarColor: NavbarColor;
+  isDarkMode: boolean;
+}): 'dark' | 'light' {
+  if (logoColor != null) {
+    return logoColor;
+  }
+
+  if (isDarkMode) {
+    return 'light';
+  }
+
+  if (navbarColor === 'bg' || navbarColor === 'bg-alt') {
+    return 'dark';
+  }
+
+  return 'light';
 }

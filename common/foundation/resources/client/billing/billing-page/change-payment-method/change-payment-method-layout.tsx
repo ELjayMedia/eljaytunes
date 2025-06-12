@@ -3,7 +3,7 @@ import {Breadcrumb} from '@ui/breadcrumbs/breadcrumb';
 import {useNavigate} from '@common/ui/navigation/use-navigate';
 import {BreadcrumbItem} from '@ui/breadcrumbs/breadcrumb-item';
 import {Trans} from '@ui/i18n/trans';
-import {Outlet} from 'react-router-dom';
+import {Outlet} from 'react-router';
 
 const previousUrl = '/billing';
 

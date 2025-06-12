@@ -9,7 +9,7 @@ export function useStickySentinel() {
     if (sentinel) {
       const observer = new IntersectionObserver(
         ([e]) => setIsSticky(e.intersectionRatio < 1),
-        {threshold: [1]}
+        {threshold: [1]},
       );
       observerRef.current = observer;
       observer.observe(sentinel);

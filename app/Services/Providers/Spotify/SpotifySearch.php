@@ -73,7 +73,7 @@ class SpotifySearch extends LocalSearch implements SearchInterface
         ];
         $tracks = [
             'items' => collect(Arr::get($response, 'tracks.items', []))
-                ->filter()
+                ->filter(fn($t) => $t && $t['album']['id'])
                 ->map(
                     fn($spotifyTrack) => $this->normalizer->track(
                         $spotifyTrack,

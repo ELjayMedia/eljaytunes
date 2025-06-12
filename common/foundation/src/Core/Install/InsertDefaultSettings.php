@@ -4,14 +4,13 @@ namespace Common\Core\Install;
 
 use Carbon\Carbon;
 use Common\Settings\Setting;
-use Exception;
 
 class InsertDefaultSettings
 {
     public function execute(): void
     {
         if (Setting::count() > 0) {
-            throw new Exception('Settings already inserted');
+            return;
         }
 
         $defaultSettings = config('common.default-settings');

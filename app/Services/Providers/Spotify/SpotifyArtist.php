@@ -44,7 +44,10 @@ class SpotifyArtist
             );
             $response['albums'] = $this->getFullAlbums($partialAlbums);
         }
-        if (Arr::get($options, 'importSimilarArtists', true)) {
+        if (
+            Arr::get($options, 'importSimilarArtists', true) &&
+            config('common.site.spotify.use_deprecated_api')
+        ) {
             $response['similar'] = $this->getSimilar($spotifyArtist['id']);
         }
         return $response;

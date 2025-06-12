@@ -1,5 +1,5 @@
 import {CheckoutLayout} from '../checkout-layout';
-import {useParams, useSearchParams} from 'react-router-dom';
+import {useParams, useSearchParams} from 'react-router';
 import {loadStripe, PaymentIntent} from '@stripe/stripe-js';
 import {useEffect, useRef, useState} from 'react';
 import {message} from '@ui/i18n/message';

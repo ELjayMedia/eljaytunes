@@ -11,12 +11,14 @@ interface UnderlayProps
   position?: 'fixed' | 'absolute';
   className?: string;
   isTransparent?: boolean;
+  isBlurred?: boolean;
   disableInitialTransition?: boolean;
 }
 export function Underlay({
   position = 'absolute',
   className,
   isTransparent = false,
+  isBlurred = true,
   disableInitialTransition,
   ...domProps
 }: UnderlayProps) {
@@ -28,7 +30,7 @@ export function Underlay({
         !isTransparent && 'bg-background/80',
         'inset-0 z-10 h-full w-full',
         position,
-        'backdrop-blur-sm',
+        isBlurred && 'backdrop-blur-sm',
       )}
       aria-hidden
       initial={disableInitialTransition ? undefined : {opacity: 0}}

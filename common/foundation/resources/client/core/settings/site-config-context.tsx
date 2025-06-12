@@ -1,6 +1,6 @@
 import React, {ComponentType} from 'react';
 import type {NotificationListItemProps} from '@common/notifications/notification-list';
-import {CompactUser, User} from '@ui/types/user';
+import {User} from '@ui/types/user';
 import {SvgIconProps} from '@ui/icons/svg-icon';
 import {MessageDescriptor} from '@ui/i18n/message-descriptor';
 
@@ -31,7 +31,7 @@ export interface SiteConfigContextValue {
     // redirect uri to use when homepage is set to login page, to avoid infinite loop
     secondaryRedirectUri?: string;
     adminRedirectUri: string;
-    getUserProfileLink?: (user: CompactUser) => string;
+    getUserProfileLink?: (user: {id: number | string; name: string}) => string;
     registerFields?: ComponentType;
     accountSettingsPanels?: {
       icon: ComponentType<SvgIconProps>;

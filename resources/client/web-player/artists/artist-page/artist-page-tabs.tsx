@@ -1,4 +1,4 @@
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {artistPageTabs} from '@app/web-player/artists/artist-page-tabs';
 import {Tabs} from '@ui/tabs/tabs';
 import {TabList} from '@ui/tabs/tab-list';

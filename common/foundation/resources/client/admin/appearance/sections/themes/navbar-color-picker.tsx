@@ -1,5 +1,5 @@
 import {message} from '@ui/i18n/message';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {useFormContext} from 'react-hook-form';
 import {AppearanceEditorValues} from '@common/admin/appearance/appearance-store';
 import {Menu, MenuTrigger} from '@ui/menu/menu-trigger';

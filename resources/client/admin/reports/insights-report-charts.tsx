@@ -28,53 +28,49 @@ export interface InsightsReportChartsProps {
   model?: string;
 }
 export function InsightsReportCharts(props: InsightsReportChartsProps) {
-  const colGap = 'gap-12 md:gap-24 mb-12 md:mb-24';
-  const rowClassName = `flex flex-col lg:flex-row lg:items-center overflow-x-auto ${colGap}`;
-
   // will be set via "cloneElement"
   const model = props.model as string;
   const dateRange = props.dateRange as DateRangeValue;
 
   return (
-    <Fragment>
-      <div className={rowClassName}>
-        <AsyncChart metric="plays" model={model} dateRange={dateRange}>
-          {({data}) => (
-            <LineChart
-              className="flex-auto"
-              title={<Trans message="Plays" />}
-              hideLegend
-              description={
-                <Trans
-                  message=":count total plays"
-                  values={{
-                    count: (
-                      <FormattedNumber value={data?.report.plays.total || 0} />
-                    ),
-                  }}
-                />
-              }
-            />
-          )}
-        </AsyncChart>
-        <AsyncChart metric="devices" model={model} dateRange={dateRange}>
-          <PolarAreaChart title={<Trans message="Top devices" />} />
-        </AsyncChart>
-      </div>
-      <div className={rowClassName}>
-        {props.showTracks && (
-          <AsyncChart metric="tracks" model={model} dateRange={dateRange}>
-            <TopModelsChartLayout
-              title={<Trans message="Most played tracks" />}
-            />
-          </AsyncChart>
+    <div className="chart-grid">
+      <AsyncChart metric="plays" model={model} dateRange={dateRange}>
+        {({data}) => (
+          <LineChart
+            colSpan="col-span-8"
+            title={<Trans message="Plays" />}
+            hideLegend
+            description={
+              <Trans
+                message=":count total plays"
+                values={{
+                  count: (
+                    <FormattedNumber value={data?.report.plays.total || 0} />
+                  ),
+                }}
+              />
+            }
+          />
         )}
-        <AsyncChart metric="users" model={model} dateRange={dateRange}>
-          <TopModelsChartLayout title={<Trans message="Top listeners" />} />
+      </AsyncChart>
+      <AsyncChart metric="devices" model={model} dateRange={dateRange}>
+        <PolarAreaChart
+          colSpan="col-span-4"
+          title={<Trans message="Top devices" />}
+        />
+      </AsyncChart>
+      {props.showTracks && (
+        <AsyncChart metric="tracks" model={model} dateRange={dateRange}>
+          <TopModelsChartLayout
+            title={<Trans message="Most played tracks" />}
+          />
         </AsyncChart>
-      </div>
+      )}
+      <AsyncChart metric="users" model={model} dateRange={dateRange}>
+        <TopModelsChartLayout title={<Trans message="Top listeners" />} />
+      </AsyncChart>
       {props.showArtistsAndAlbums && (
-        <div className={rowClassName}>
+        <Fragment>
           <AsyncChart metric="artists" model={model} dateRange={dateRange}>
             <TopModelsChartLayout
               title={<Trans message="Most played artists" />}
@@ -85,20 +81,18 @@ export function InsightsReportCharts(props: InsightsReportChartsProps) {
               title={<Trans message="Most played albums" />}
             />
           </AsyncChart>
-        </div>
+        </Fragment>
       )}
-      <div className={rowClassName}>
-        <AsyncChart metric="locations" model={model} dateRange={dateRange}>
-          <GeoChart className="w-1/2 flex-auto lg:max-w-[740px]" />
-        </AsyncChart>
-        <AsyncChart metric="platforms" model={model} dateRange={dateRange}>
-          <PolarAreaChart
-            className="max-w-500"
-            title={<Trans message="Top platforms" />}
-          />
-        </AsyncChart>
-      </div>
-    </Fragment>
+      <AsyncChart metric="locations" model={model} dateRange={dateRange}>
+        <GeoChart />
+      </AsyncChart>
+      <AsyncChart metric="platforms" model={model} dateRange={dateRange}>
+        <PolarAreaChart
+          colSpan="col-span-5"
+          title={<Trans message="Top platforms" />}
+        />
+      </AsyncChart>
+    </div>
   );
 }
 

@@ -1,6 +1,6 @@
 import {CheckIcon} from '@ui/icons/material/Check';
 import {Trans} from '@ui/i18n/trans';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Button} from '@ui/buttons/button';
 import {useBackstageRequest} from '@app/web-player/backstage/requests/use-backstage-request';
 import {FullPageLoader} from '@ui/progress/full-page-loader';

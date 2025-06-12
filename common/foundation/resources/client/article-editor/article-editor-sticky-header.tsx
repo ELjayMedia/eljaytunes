@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import {useStickySentinel} from '@ui/utils/hooks/sticky-sentinel';
 import {useIsMobileMediaQuery} from '@ui/utils/hooks/is-mobile-media-query';
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {ArrowBackIcon} from '@ui/icons/material/ArrowBack';
 import {Trans} from '@ui/i18n/trans';
 import {HistoryButtons} from '@common/text-editor/menubar/history-buttons';

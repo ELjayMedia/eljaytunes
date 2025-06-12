@@ -3,7 +3,7 @@ import {Button} from '@ui/buttons/button';
 import {Trans} from '@ui/i18n/trans';
 import {ForumIcon} from '@ui/icons/material/Forum';
 import {Navbar} from '../../ui/navigation/navbar/navbar';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Footer} from '../../ui/footer/footer';
 import {Fragment, useState} from 'react';
 import {UpsellBillingCycle} from './find-best-price';

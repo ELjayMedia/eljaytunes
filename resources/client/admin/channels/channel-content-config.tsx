@@ -28,6 +28,8 @@ export enum Layout {
 enum Auto {
   topTracks = 'topTracks',
   newAlbums = 'newAlbums',
+  topAlbums = 'topAlbums',
+  topArtists = 'topArtists',
   playlistTracks = 'playlistTracks',
   topGenres = 'topGenres',
   nonEmptyGenres = 'nonEmptyGenres',
@@ -42,14 +44,14 @@ const contentModels: ChannelContentConfig['models'] = {
     label: message('Artists'),
     sortMethods: [Sort.popular, Sort.recent],
     layoutMethods: [Layout.grid, Layout.carousel],
-    autoUpdateMethods: [],
+    autoUpdateMethods: [Auto.topArtists],
     restrictions: [Restrictions.genre],
   },
   [ALBUM_MODEL]: {
     label: message('Albums'),
     sortMethods: [Sort.popular, Sort.recent, Sort.releaseDate],
     layoutMethods: [Layout.grid, Layout.carousel],
-    autoUpdateMethods: [Auto.newAlbums],
+    autoUpdateMethods: [Auto.newAlbums, Auto.topAlbums],
     restrictions: [Restrictions.genre],
   },
   [TRACK_MODEL]: {
@@ -136,6 +138,14 @@ const contentAutoUpdateMethods: Record<
   },
   [Auto.newAlbums]: {
     label: message('New releases'),
+    providers: ['spotify', 'local'],
+  },
+  [Auto.topAlbums]: {
+    label: message('Popular albums'),
+    providers: ['spotify', 'local'],
+  },
+  [Auto.topArtists]: {
+    label: message('Popular artists'),
     providers: ['spotify', 'local'],
   },
   [Auto.playlistTracks]: {

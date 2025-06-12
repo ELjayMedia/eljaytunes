@@ -1,5 +1,5 @@
 import {Channel} from '@common/channels/channel';
-import {useParams, useSearchParams} from 'react-router-dom';
+import {useParams, useSearchParams} from 'react-router';
 import {useBackendFilterUrlParams} from '@common/datatable/filters/backend-filter-url-params';
 import {BackendFiltersUrlKey} from '@common/datatable/filters/backend-filters-url-key';
 

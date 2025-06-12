@@ -32,6 +32,6 @@ export function useTableRowStyle({index, isSelected, isHeader}: Props) {
     !isSelected &&
       !isHeader &&
       (enableSelection || onAction) &&
-      'focus-visible:bg-focus hover:bg-hover'
+      'focus-visible:bg-focus hover:bg-hover',
   );
 }

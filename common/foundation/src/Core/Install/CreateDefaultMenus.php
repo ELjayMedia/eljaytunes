@@ -11,7 +11,7 @@ class CreateDefaultMenus
     public function execute(): void
     {
         if (Setting::where('name', 'menus')->exists()) {
-            throw new \Exception('Menus already exist');
+            return;
         }
 
         $menus = json_decode(

@@ -1,4 +1,4 @@
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {ReactNode} from 'react';
 import {AuthLayoutFooter} from './auth-layout-footer';
 import {useIsDarkMode} from '@ui/themes/use-is-dark-mode';

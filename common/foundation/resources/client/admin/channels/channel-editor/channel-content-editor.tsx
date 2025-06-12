@@ -30,7 +30,7 @@ import {WarningIcon} from '@ui/icons/material/Warning';
 import {IllustratedMessage} from '@ui/images/illustrated-message';
 import playlist from '../playlist.svg';
 import {SvgImage} from '@ui/images/svg-image';
-import {Link, useParams} from 'react-router-dom';
+import {Link, useParams} from 'react-router';
 import {Button} from '@ui/buttons/button';
 import {RefreshIcon} from '@ui/icons/material/Refresh';
 import {UpdateChannelPayload} from '@common/admin/channels/requests/use-update-channel';

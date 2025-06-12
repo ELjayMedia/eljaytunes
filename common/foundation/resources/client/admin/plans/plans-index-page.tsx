@@ -10,7 +10,7 @@ import softwareEngineerSvg from './../tags/software-engineer.svg';
 import {DataTableAddItemButton} from '../../datatable/data-table-add-item-button';
 import {Product} from '../../billing/product';
 import {NameWithAvatar} from '../../datatable/column-templates/name-with-avatar';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {FormattedPrice} from '../../billing/formatted-price';
 import {SyncIcon} from '@ui/icons/material/Sync';
 import {useSyncProducts} from './requests/use-sync-products';

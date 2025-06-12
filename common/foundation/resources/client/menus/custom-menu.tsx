@@ -1,5 +1,5 @@
-import React, {forwardRef, Fragment, ReactElement} from 'react';
-import {NavLink} from 'react-router-dom';
+import React, {forwardRef, Fragment, ReactElement, ReactNode} from 'react';
+import {NavLink} from 'react-router';
 import clsx from 'clsx';
 import {Orientation} from '@ui/forms/orientation';
 import {useCustomMenu} from './use-custom-menu';
@@ -11,7 +11,7 @@ import {Tooltip} from '@ui/tooltip/tooltip';
 
 type MatchDescendants = undefined | boolean | ((to: string) => boolean);
 
-interface CustomMenuProps {
+export interface CustomMenuProps {
   className?: string;
   matchDescendants?: MatchDescendants;
   iconClassName?: string;
@@ -24,7 +24,10 @@ interface CustomMenuProps {
       }) => string | undefined);
   gap?: string;
   menu?: string | MenuConfig;
-  children?: (menuItem: MenuItemConfig) => ReactElement;
+  children?: (
+    menuItem: MenuItemConfig,
+    menuItemProps: MenuItemProps,
+  ) => ReactElement;
   orientation?: Orientation;
   onlyShowIcons?: boolean;
   unstyled?: boolean;
@@ -56,31 +59,30 @@ export function CustomMenu({
       data-menu-id={menu.id}
     >
       {menu.items.map(item => {
+        const menuItemProps: MenuItemProps = {
+          item,
+          unstyled,
+          onlyShowIcon: onlyShowIcons,
+          matchDescendants,
+          iconClassName,
+          iconSize,
+          className: props => {
+            return typeof itemClassName === 'function'
+              ? itemClassName({...props, item})
+              : itemClassName;
+          },
+        };
+
         if (children) {
-          return children(item);
+          return children(item, menuItemProps);
         }
-        return (
-          <CustomMenuItem
-            unstyled={unstyled}
-            onlyShowIcon={onlyShowIcons}
-            matchDescendants={matchDescendants}
-            iconClassName={iconClassName}
-            iconSize={iconSize}
-            className={props => {
-              return typeof itemClassName === 'function'
-                ? itemClassName({...props, item})
-                : itemClassName;
-            }}
-            key={item.id}
-            item={item}
-          />
-        );
+        return <CustomMenuItem key={item.id} {...menuItemProps} />;
       })}
     </div>
   );
 }
 
-interface MenuItemProps extends React.RefAttributes<HTMLAnchorElement> {
+export interface MenuItemProps extends React.RefAttributes<HTMLAnchorElement> {
   item: MenuItemConfig;
   iconClassName?: string;
   className?: (props: {isActive: boolean}) => string | undefined;
@@ -88,6 +90,8 @@ interface MenuItemProps extends React.RefAttributes<HTMLAnchorElement> {
   onlyShowIcon?: boolean;
   iconSize?: IconSize;
   unstyled?: boolean;
+  extraContent?: ReactNode;
+  position?: string;
 }
 export const CustomMenuItem = forwardRef<HTMLAnchorElement, MenuItemProps>(
   (
@@ -99,6 +103,8 @@ export const CustomMenuItem = forwardRef<HTMLAnchorElement, MenuItemProps>(
       onlyShowIcon,
       iconClassName,
       iconSize = 'sm',
+      extraContent,
+      position = 'relative',
       ...linkProps
     },
     ref,
@@ -124,7 +130,6 @@ export const CustomMenuItem = forwardRef<HTMLAnchorElement, MenuItemProps>(
 
     const baseClassName =
       !unstyled && 'whitespace-nowrap flex items-center justify-start gap-10';
-
     const focusClassNames = !unstyled && 'outline-none focus-visible:ring-2';
 
     if (item.type === 'link') {
@@ -134,6 +139,7 @@ export const CustomMenuItem = forwardRef<HTMLAnchorElement, MenuItemProps>(
             baseClassName,
             className?.({isActive: false}),
             focusClassNames,
+            position,
           )}
           href={item.action}
           target={item.target}
@@ -141,6 +147,7 @@ export const CustomMenuItem = forwardRef<HTMLAnchorElement, MenuItemProps>(
           ref={ref}
           {...linkProps}
         >
+          {extraContent}
           {content}
         </a>
       );
@@ -153,7 +160,7 @@ export const CustomMenuItem = forwardRef<HTMLAnchorElement, MenuItemProps>(
             : matchDescendants
         }
         className={props =>
-          clsx(baseClassName, className?.(props), focusClassNames)
+          clsx(baseClassName, className?.(props), focusClassNames, position)
         }
         to={item.action}
         target={item.target}
@@ -161,6 +168,7 @@ export const CustomMenuItem = forwardRef<HTMLAnchorElement, MenuItemProps>(
         ref={ref}
         {...linkProps}
       >
+        {extraContent}
         {content}
       </NavLink>
     );

@@ -6,7 +6,6 @@ use App\Models\Channel;
 use App\Models\User;
 use App\Policies\ChannelPolicy;
 use Clockwork\Support\Laravel\ClockworkServiceProvider;
-use Common\Admin\Analytics\AnalyticsServiceProvider;
 use Common\Admin\Appearance\Themes\CssTheme;
 use Common\Admin\Appearance\Themes\CssThemePolicy;
 use Common\Auth\BaseUser;
@@ -184,6 +183,11 @@ class CommonServiceProvider extends ServiceProvider
                 ];
             })
             ->toArray();
+        $this->mergeConfigFrom(
+            app('path.common') .
+                '/resources/config/common-upload-middleware.php',
+            'upload-middleware',
+        );
 
         $this->publishes($configs);
 
@@ -221,7 +225,6 @@ class CommonServiceProvider extends ServiceProvider
 
         // register socialite service provider and alias
         $this->app->register(SocialiteServiceProvider::class);
-        $this->app->register(AnalyticsServiceProvider::class);
         $loader->alias('Socialite', Socialite::class);
 
         $this->app->register(TusServiceProvider::class);
@@ -683,6 +686,7 @@ class CommonServiceProvider extends ServiceProvider
             'post' => 'App\Models\Post',
             'video' => 'App\Models\Video',
             'workspace' => Workspace::class,
+            'user' => User::class,
         ]);
     }
 }

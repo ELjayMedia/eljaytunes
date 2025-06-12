@@ -108,13 +108,13 @@ class RestrictDemoSiteFunctionality
             'spotify_secret',
             'lastfm_api_key',
             'soundcloud_api_key',
-            'sentry_dns',
             'mailgun_secret',
             'sentry_dsn',
             'paypal_client_id',
+            'paypal_secret',
+            'redis_password',
             'pusher_key',
             'pusher_secret',
-            'paypal_secret',
             'stripe_key',
             'stripe_secret',
             'mail_password',
@@ -123,6 +123,10 @@ class RestrictDemoSiteFunctionality
             'storage_digitalocean_secret',
             'stripe_webhook_secret',
             'openai_api_key',
+            'demo_admin_password',
+            'db_password',
+            'envato_personal_token',
+            'envato_secret',
         ];
 
         $clientKeys = [

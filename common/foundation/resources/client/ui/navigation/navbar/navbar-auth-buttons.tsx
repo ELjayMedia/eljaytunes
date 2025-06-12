@@ -6,7 +6,7 @@ import {IconButton} from '@ui/buttons/icon-button';
 import {PersonIcon} from '@ui/icons/material/Person';
 import {Item} from '@ui/forms/listbox/item';
 import {Trans} from '@ui/i18n/trans';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Button} from '@ui/buttons/button';
 import {NavbarProps} from '@common/ui/navigation/navbar/navbar';
 import {Fragment} from 'react';

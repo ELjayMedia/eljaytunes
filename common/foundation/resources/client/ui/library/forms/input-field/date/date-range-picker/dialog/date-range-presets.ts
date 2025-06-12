@@ -73,55 +73,55 @@ export const DateRangePresets: DateRangePreset[] = [
     }),
   },
   {
-    key: 6,
+    key: 5,
     label: message('Last 30 days'),
     getRangeValue: () => ({
-      preset: 6,
+      preset: 5,
       start: Now.subtract({days: 30}),
       end: endOfDay(Now),
     }),
   },
   {
-    key: 7,
+    key: 6,
     label: message('Last 3 months'),
     getRangeValue: () => ({
-      preset: 7,
+      preset: 6,
       start: Now.subtract({months: 3}),
       end: endOfDay(Now),
     }),
   },
   {
-    key: 8,
+    key: 7,
     label: message('Last 12 months'),
     getRangeValue: () => ({
-      preset: 8,
+      preset: 7,
       start: Now.subtract({months: 12}),
       end: endOfDay(Now),
     }),
   },
   {
-    key: 9,
+    key: 8,
     label: message('This month'),
     getRangeValue: () => ({
-      preset: 9,
+      preset: 8,
       start: startOfMonth(Now),
       end: endOfMonth(endOfDay(Now)),
     }),
   },
   {
-    key: 10,
+    key: 9,
     label: message('This year'),
     getRangeValue: () => ({
-      preset: 10,
+      preset: 9,
       start: startOfYear(Now),
       end: endOfYear(endOfDay(Now)),
     }),
   },
   {
-    key: 11,
+    key: 10,
     label: message('Last year'),
     getRangeValue: () => ({
-      preset: 11,
+      preset: 10,
       start: startOfYear(Now).subtract({years: 1}),
       end: endOfYear(endOfDay(Now)).subtract({years: 1}),
     }),

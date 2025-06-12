@@ -12,6 +12,7 @@ interface DialogHeaderProps {
   color?: string | null;
   onDismiss?: () => void;
   hideDismissButton?: boolean;
+  disableDismissButton?: boolean;
   leftAdornment?: ReactNode;
   // Will hide default close button visually, but still accessible by screen readers
   rightAdornment?: ReactNode;
@@ -35,6 +36,7 @@ export function DialogHeader(props: DialogHeaderProps) {
     leftAdornment,
     rightAdornment,
     hideDismissButton = false,
+    disableDismissButton = false,
     size,
     showDivider,
     justify = 'justify-between',
@@ -70,6 +72,7 @@ export function DialogHeader(props: DialogHeaderProps) {
       {isDismissable && !hideDismissButton && (
         <IconButton
           aria-label="Dismiss"
+          disabled={disableDismissButton}
           onClick={() => {
             if (onDismiss) {
               onDismiss();

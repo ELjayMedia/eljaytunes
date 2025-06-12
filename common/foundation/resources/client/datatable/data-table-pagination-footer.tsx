@@ -45,7 +45,9 @@ export function DataTablePaginationFooter({
       labelPosition="side"
       size="xs"
       label={<Trans message="Items per page" />}
-      selectedValue={pagination.per_page || defaultPerPage}
+      selectedValue={
+        pagination.per_page ? +pagination.per_page : defaultPerPage
+      }
       onSelectionChange={value => onPerPageChange(value as number)}
     >
       {perPageOptions.map(option => (

@@ -16,7 +16,7 @@ import {PlaylistPanel} from '@app/web-player/context-dialog/playlist-panel';
 import {Track} from '@app/web-player/tracks/track';
 import {Dialog} from '@ui/overlays/dialog/dialog';
 import {DialogBody} from '@ui/overlays/dialog/dialog-body';
-import {Link, To, useLocation} from 'react-router-dom';
+import {Link, To, useLocation} from 'react-router';
 import {usePrevious} from '@ui/utils/hooks/use-previous';
 import {useDialogContext} from '@ui/overlays/dialog/dialog-context';
 

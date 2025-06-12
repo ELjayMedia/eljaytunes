@@ -1,4 +1,4 @@
-import {Outlet} from 'react-router-dom';
+import {Outlet} from 'react-router';
 import {PlayerContext} from '@common/player/player-context';
 import {playerStoreOptions} from '@app/web-player/state/player-store-options';
 import React, {Fragment} from 'react';

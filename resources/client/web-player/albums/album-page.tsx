@@ -27,7 +27,7 @@ import {TrackActionsBar} from '@app/web-player/tracks/track-actions-bar';
 import {FocusScope} from '@react-aria/focus';
 import {ChipList} from '@ui/forms/input-field/chip-field/chip-list';
 import {Chip} from '@ui/forms/input-field/chip-field/chip';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {CommentBarContextProvider} from '@app/web-player/tracks/waveform/comment-bar-context';
 import {CommentBarNewCommentForm} from '@app/web-player/tracks/waveform/comment-bar-new-comment-form';
 import {AdHost} from '@common/admin/ads/ad-host';

@@ -1,6 +1,6 @@
 import {useAuth} from '../use-auth';
 import {ReactElement, useContext} from 'react';
-import {Navigate, Outlet, useLocation} from 'react-router-dom';
+import {Navigate, Outlet, useLocation} from 'react-router';
 import {useAppearanceEditorMode} from '../../admin/appearance/commands/use-appearance-editor-mode';
 import {SiteConfigContext} from '@common/core/settings/site-config-context';
 

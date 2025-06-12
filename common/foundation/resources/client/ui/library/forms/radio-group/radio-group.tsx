@@ -18,6 +18,7 @@ export interface RadioGroupProps {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
   label?: ReactNode;
+  wrapLabel?: boolean;
   disabled?: boolean;
   name?: string;
   errorMessage?: ReactNode;

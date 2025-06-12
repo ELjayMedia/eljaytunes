@@ -49,6 +49,19 @@ class SearchController extends BaseController
                 ->search($query, request('page') ?? 1, $perPage, $modelTypes);
         }
 
+        // sort data['results'], by key, tracks first, then albums, then artists, playlists, users
+        $data['results'] = collect($data['results'])
+            ->sortBy(function ($value, $key) {
+                return array_search($key, [
+                    'tracks',
+                    'artists',
+                    'albums',
+                    'playlists',
+                    'users',
+                ]);
+            })
+            ->toArray();
+
         return $this->renderClientOrApi([
             'pageName' => $loader === 'searchPage' ? 'search-page' : null,
             'data' => $data,

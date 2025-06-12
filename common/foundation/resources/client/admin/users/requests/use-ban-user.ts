@@ -1,6 +1,5 @@
 import {useMutation} from '@tanstack/react-query';
 import {UseFormReturn} from 'react-hook-form';
-import {User} from '@ui/types/user';
 import {BackendResponse} from '@common/http/backend-response/backend-response';
 import {toast} from '@ui/toast/toast';
 import {apiClient, queryClient} from '@common/http/query-client';
@@ -8,21 +7,21 @@ import {onFormQueryError} from '@common/errors/on-form-query-error';
 import {message} from '@ui/i18n/message';
 
 interface Response extends BackendResponse {
-  user: User;
+  bannable: unknown;
 }
 
-export interface BanUserPayload {
+export interface CreateBanPayload {
   ban_until?: string;
   permanent?: boolean;
   comment?: string;
 }
 
 export function useBanUser(
-  form: UseFormReturn<BanUserPayload>,
-  userId: number,
+  form: UseFormReturn<CreateBanPayload>,
+  userId: number | string,
 ) {
   return useMutation({
-    mutationFn: (payload: BanUserPayload) => banUser(userId, payload),
+    mutationFn: (payload: CreateBanPayload) => banUser(userId, payload),
     onSuccess: async () => {
       toast(message('User suspended'));
       await queryClient.invalidateQueries({queryKey: ['users']});
@@ -31,6 +30,9 @@ export function useBanUser(
   });
 }
 
-function banUser(userId: number, payload: BanUserPayload): Promise<Response> {
-  return apiClient.post(`users/${userId}/ban`, payload).then(r => r.data);
+function banUser(
+  userId: number | string,
+  payload: CreateBanPayload,
+): Promise<Response> {
+  return apiClient.post(`users/ban/${userId}`, payload).then(r => r.data);
 }

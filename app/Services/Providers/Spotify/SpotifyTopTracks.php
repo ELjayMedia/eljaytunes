@@ -26,7 +26,7 @@ class SpotifyTopTracks implements ContentProvider
 
     public function getContent(): Collection
     {
-        $useTop50Playlist = true;
+        $useTop50Playlist = false;
         if ($useTop50Playlist) {
             $response = $this->httpClient->get(
                 'playlists/37i9dQZEVXbMDoHDwVN2tF',
@@ -36,8 +36,12 @@ class SpotifyTopTracks implements ContentProvider
             }, $response['tracks']['items']);
             return $this->saveAndLoad($tracks);
         } else {
-            $ids = $this->getTrackIdsViaCsvDownload();
-            $response = $this->httpClient->get('tracks?ids=' . $ids);
+            $ids = (new SpotifyCharts())->getTrackIds();
+            if (!$ids) {
+                return collect();
+            }
+            $idString = collect($ids)->implode(',');
+            $response = $this->httpClient->get("tracks?ids=$idString");
             return $this->saveAndLoad($response['tracks']);
         }
     }
@@ -200,35 +204,5 @@ class SpotifyTopTracks implements ContentProvider
             }
             return $originalAIndex < $originalBIndex ? -1 : 1;
         });
-    }
-
-    private function getTrackIdsViaCsvDownload(): string
-    {
-        $ch = curl_init(
-            'https://spotifycharts.com/regional/global/daily/latest/download',
-        );
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        $response = curl_exec($ch);
-        curl_close($ch);
-
-        $split = explode("\n", $response);
-        $ids = '';
-
-        foreach ($split as $k => $line) {
-            if ($k === 0) {
-                continue;
-            }
-            if ($k > 50) {
-                break;
-            }
-
-            preg_match('/.+?\/track\/(.+)/', $line, $matches);
-
-            if (isset($matches[1])) {
-                $ids .= $matches[1] . ',';
-            }
-        }
-
-        return trim($ids, ',');
     }
 }

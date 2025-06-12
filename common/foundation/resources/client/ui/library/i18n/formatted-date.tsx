@@ -38,12 +38,19 @@ export const FormattedDate = memo(
     const {dates} = useSettings();
     const userTimezone = useUserTimezone();
     const timezone = propsTimezone || options?.timeZone || userTimezone;
-    const formatter = useDateFormatter(
+
+    const formatterOptions: Intl.DateTimeFormatOptions =
       options ||
-        (DateFormatPresets as Record<string, Intl.DateTimeFormatOptions>)[
-          preset || dates?.format
-        ],
-    );
+      (DateFormatPresets as Record<string, Intl.DateTimeFormatOptions>)[
+        preset || dates?.format || 'short'
+      ] ||
+      {};
+
+    if (!formatterOptions.timeZone) {
+      formatterOptions.timeZone = timezone;
+    }
+
+    const formatter = useDateFormatter(formatterOptions);
 
     if (!date) {
       return null;

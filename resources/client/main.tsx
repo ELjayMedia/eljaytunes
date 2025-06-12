@@ -39,6 +39,7 @@ declare module '@ui/settings/settings' {
   interface Settings extends Omit<BaseBackendSettings, 'uploads'> {
     spotify_is_setup?: boolean;
     lastfm_is_setup?: boolean;
+    spotify_use_deprecated_api?: boolean;
     artist_provider?: string | false;
     album_provider?: string | false;
     search_provider?: string | false;

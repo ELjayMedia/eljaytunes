@@ -2,7 +2,7 @@ import {useQuery} from '@tanstack/react-query';
 import {BackendResponse} from '@common/http/backend-response/backend-response';
 import {apiClient} from '@common/http/query-client';
 import {Role} from '@common/auth/role';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 const Endpoint = (id: number | string) => `roles/${id}`;
 

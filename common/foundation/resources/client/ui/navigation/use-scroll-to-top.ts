@@ -1,4 +1,4 @@
-import {useLocation} from 'react-router-dom';
+import {useLocation} from 'react-router';
 import {RefObject, useEffect} from 'react';
 import {usePrevious} from '@ui/utils/hooks/use-previous';
 import {getScrollParent} from '@react-aria/utils';

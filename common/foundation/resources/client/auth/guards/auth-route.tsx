@@ -1,10 +1,9 @@
 import {ReactElement} from 'react';
-import {Navigate, Outlet} from 'react-router-dom';
+import {Navigate, Outlet, replace} from 'react-router';
 import {auth, useAuth} from '../use-auth';
 import {NotFoundPage} from '@common/ui/not-found-page/not-found-page';
 import {useSettings} from '@ui/settings/use-settings';
 import {getBootstrapData} from '@ui/bootstrap-data/bootstrap-data-store';
-import {replace} from '@remix-run/router/utils';
 
 interface Props {
   children?: ReactElement;

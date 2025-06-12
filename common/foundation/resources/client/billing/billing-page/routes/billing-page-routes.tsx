@@ -1,4 +1,4 @@
-import {RouteObject} from 'react-router-dom';
+import {RouteObject} from 'react-router';
 import {subscribedGuard} from '@common/auth/guards/subscribed-route';
 import {PricingPage} from '@common/billing/pricing-table/pricing-page';
 import React from 'react';

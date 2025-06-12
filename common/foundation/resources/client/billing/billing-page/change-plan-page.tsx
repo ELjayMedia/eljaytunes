@@ -11,7 +11,7 @@ import {
 import {Fragment, useState} from 'react';
 import {FormattedPrice} from '../formatted-price';
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {useProducts} from '../pricing-table/use-products';
 import {Price} from '../price';
 import {useBillingUser} from './use-billing-user';

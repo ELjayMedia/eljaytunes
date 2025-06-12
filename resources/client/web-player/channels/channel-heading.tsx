@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link, useParams} from 'react-router-dom';
+import {Link, useParams} from 'react-router';
 import {KeyboardArrowRightIcon} from '@ui/icons/material/KeyboardArrowRight';
 import clsx from 'clsx';
 import {IconButton} from '@ui/buttons/icon-button';

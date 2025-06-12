@@ -67,7 +67,7 @@ class AppUrl
             $this->getHostFrom(Arr::get($envParts, 'host'));
         $hostsWithWwwAreEqual = $requestHost === Arr::get($envParts, 'host');
         $customDomainsEnabled = config('common.site.enable_custom_domains');
-        $endsWithSlash = Str::endsWith(Arr::get($envParts, 'path'), '/');
+        $endsWithSlash = Str::endsWith(Arr::get($envParts, 'path', ''), '/');
 
         // update app.url if not installed yet, or if only scheme, slash or www is different
         if (
@@ -180,7 +180,7 @@ class AppUrl
         }
 
         $parts = parse_url($hostOrUrl);
-        if ( ! isset($parts['host'])) {
+        if (!isset($parts['host'])) {
             return '';
         }
         return preg_replace('/^www\./i', '', $parts['host']);

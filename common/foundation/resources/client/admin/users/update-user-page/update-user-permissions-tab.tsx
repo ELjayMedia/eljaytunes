@@ -3,7 +3,7 @@ import {Trans} from '@ui/i18n/trans';
 import {FormPermissionSelector} from '@common/auth/ui/permission-selector';
 import React from 'react';
 import {UserRoleSection} from '@common/admin/users/update-user-page/user-role-section';
-import {useOutletContext} from 'react-router-dom';
+import {useOutletContext} from 'react-router';
 import {useForm} from 'react-hook-form';
 import {User} from '@ui/types/user';
 import {UpdateUserPayload} from '@common/admin/users/requests/user-update-user';

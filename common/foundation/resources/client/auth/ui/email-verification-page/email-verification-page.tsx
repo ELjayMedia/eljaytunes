@@ -15,12 +15,15 @@ import {
   useValidateEmailVerificationOtp,
   ValidateEmailVerificationOtpPayload,
 } from '@common/auth/requests/use-validate-email-verification-otp';
-import {createBrowserRouter} from 'react-router-dom';
+import {createBrowserRouter} from 'react-router';
+import {FullPageLoader} from '@ui/progress/full-page-loader';
+import React from 'react';
 
 export const verifyEmailRouter = createBrowserRouter([
   {
     path: '*',
     element: <EmailVerificationPage />,
+    hydrateFallbackElement: <FullPageLoader screen />,
   },
 ]);
 

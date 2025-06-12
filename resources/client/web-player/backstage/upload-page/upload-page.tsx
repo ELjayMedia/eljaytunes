@@ -3,7 +3,7 @@ import {Button} from '@ui/buttons/button';
 import {Switch} from '@ui/forms/toggle/switch';
 import {ComponentPropsWithoutRef, ReactNode, useRef, useState} from 'react';
 import {FileUploadProvider} from '@common/uploads/uploader/file-upload-provider';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {LinkStyle} from '@ui/buttons/external-link';
 import {Track} from '@app/web-player/tracks/track';
 import {Album} from '@app/web-player/albums/album';

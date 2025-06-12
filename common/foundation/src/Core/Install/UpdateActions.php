@@ -18,7 +18,11 @@ class UpdateActions
         //fix "index is too long" issue on MariaDB and older mysql versions
         Schema::defaultStringLength(191);
 
-        app(MigrateAndSeed::class)->execute();
+        app(MigrateAndSeed::class)->execute(function () {
+            (new InsertDefaultSettings())->execute();
+            (new CreateDefaultMenus())->execute();
+            (new CreateDefaultCustomPages())->execute();
+        });
 
         if (
             file_exists(base_path('env.example')) &&

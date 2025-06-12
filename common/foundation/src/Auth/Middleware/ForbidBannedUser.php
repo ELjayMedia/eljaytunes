@@ -14,10 +14,11 @@ class ForbidBannedUser
 
     public function handle(Request $request, Closure $next)
     {
-        if ($request->user() && $request->user()->isBanned()) {
-            $this->guard->logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
+        if (
+            $request->user()?->isBanned() &&
+            $request->path() !== '/' &&
+            $request->path() !== 'auth/logout'
+        ) {
             abort(403);
         }
 

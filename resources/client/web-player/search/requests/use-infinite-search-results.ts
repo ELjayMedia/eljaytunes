@@ -2,7 +2,7 @@ import {
   useInfiniteData,
   UseInfiniteDataProps,
 } from '@common/ui/infinite-scroll/use-infinite-data';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 export function useInfiniteSearchResults<T>(
   modelType: string,

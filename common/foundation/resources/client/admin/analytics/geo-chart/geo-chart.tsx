@@ -17,12 +17,17 @@ interface GeoChartData extends Partial<ChartLayoutProps> {
   data?: ReportMetric<LocationDatasetItem>;
   onCountrySelected?: (countryCode: string | undefined) => void;
   country?: string;
+  colSpan?: string;
+  rowSpan?: string;
 }
 export function GeoChart({
   data: metricData,
   isLoading,
   onCountrySelected,
   country,
+  className,
+  colSpan = 'col-span-7',
+  rowSpan = 'row-span-11',
   ...layoutProps
 }: GeoChartData) {
   const placeholderRef = useRef<HTMLDivElement>(null);
@@ -38,7 +43,12 @@ export function GeoChart({
   return (
     <ChartLayout
       {...layoutProps}
-      className="min-w-500"
+      className={clsx(
+        className,
+        colSpan,
+        rowSpan,
+        'compact-scrollbar overflow-x-auto overflow-y-hidden',
+      )}
       title={
         <div className="flex items-center">
           <Trans message="Top Locations" />

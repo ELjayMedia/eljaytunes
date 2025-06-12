@@ -1,4 +1,4 @@
-import {Outlet} from 'react-router-dom';
+import {Outlet} from 'react-router';
 import {AdminSidebar} from './admin-sidebar';
 import {DashboardLayout} from '@common/ui/dashboard-layout/dashboard-layout';
 import {DashboardContent} from '@common/ui/dashboard-layout/dashboard-content';
@@ -14,16 +14,31 @@ import {
   setInLocalStorage,
   useLocalStorage,
 } from '@ui/utils/hooks/local-storage';
+import clsx from 'clsx';
+import {useIsMobileMediaQuery} from '@ui/utils/hooks/is-mobile-media-query';
+import {DashboardLeftSidebarVariant} from '@common/ui/dashboard-layout/dashboard-left-sidebar';
 
 export function AdminLayout() {
+  const isMobile = useIsMobileMediaQuery();
+  const variant: DashboardLeftSidebarVariant = isMobile
+    ? 'withNavbar'
+    : 'withoutNavbar';
   return (
-    <DashboardLayout name="admin" leftSidenavCanBeCompact>
-      <DashboardNavbar size="sm" menuPosition="admin-navbar" />
+    <DashboardLayout name="admin" leftSidenavCanBeCompact className="bg-alt">
+      {variant === 'withNavbar' && (
+        <DashboardNavbar size="sm" menuPosition="admin-navbar" />
+      )}
       <DashboardSidenav position="left" size="sm">
-        <AdminSidebar />
+        <AdminSidebar variant="withoutNavbar" />
       </DashboardSidenav>
       <DashboardContent>
-        <div className="bg dark:bg-alt">
+        <div
+          className={clsx(
+            variant === 'withoutNavbar'
+              ? 'relative bg ring-divider dark:bg-alt md:mt-6 md:rounded-tl-md md:shadow-sm md:ring md:ring-1'
+              : 'border-l bg dark:bg-alt',
+          )}
+        >
           <SetupAlertsList />
           <Outlet />
         </div>

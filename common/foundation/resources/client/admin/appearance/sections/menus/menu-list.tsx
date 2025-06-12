@@ -1,4 +1,4 @@
-import {Link, useNavigate} from 'react-router-dom';
+import {Link, useNavigate} from 'react-router';
 import {AppearanceEditorValues} from '../../appearance-store';
 import {Button} from '@ui/buttons/button';
 import {AddIcon} from '@ui/icons/material/Add';

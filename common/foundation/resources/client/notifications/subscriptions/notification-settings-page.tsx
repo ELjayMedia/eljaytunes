@@ -11,7 +11,7 @@ import {toast} from '@ui/toast/toast';
 import {Trans} from '@ui/i18n/trans';
 import {message} from '@ui/i18n/message';
 import {useSettings} from '@ui/settings/use-settings';
-import {Navigate} from 'react-router-dom';
+import {Navigate} from 'react-router';
 
 type Selection = Record<string, ChannelSelection>;
 

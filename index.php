@@ -37,7 +37,6 @@ if (
 
 <html lang="en">
 <head>
-    <meta name="algolia-site-verification"  content="CB5838D227CBFF21" />
     <title>.htaccess error</title>
     <style>
         html {
@@ -77,7 +76,6 @@ if (
             font-size: 20px;
         }
     </style>
-    
 </head>
 <body>
 <?php if (!$shouldReload): ?>

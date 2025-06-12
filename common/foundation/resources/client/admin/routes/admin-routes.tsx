@@ -1,4 +1,4 @@
-import {Navigate, RouteObject} from 'react-router-dom';
+import {Navigate, RouteObject} from 'react-router';
 import {authGuard} from '@common/auth/guards/auth-route';
 import {appAdminRoutes} from '@app/admin/routes/app-admin-routes';
 import {AppAppearanceConfig} from '@app/admin/appearance/app-appearance-config';

@@ -8,7 +8,7 @@ import {DialogTrigger} from '@ui/overlays/dialog/dialog-trigger';
 import {Trans} from '@ui/i18n/trans';
 import {useNavigate} from '@common/ui/navigation/use-navigate';
 import {MenuItemForm} from '@common/admin/menus/menu-item-form';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {MenuItemConfig} from '@common/menus/menu-config';
 
 export function AppearanceMenuItemEditor() {

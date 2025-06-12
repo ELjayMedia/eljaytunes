@@ -4,7 +4,7 @@ import {
   appearanceState,
   AppearanceEditorValues,
 } from '@common/admin/appearance/appearance-store';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 type Font = 'appearance.themes.1.font';
 

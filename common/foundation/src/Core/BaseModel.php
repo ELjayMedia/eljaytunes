@@ -5,6 +5,7 @@ namespace Common\Core;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 abstract class BaseModel extends Model
 {
@@ -27,11 +28,12 @@ abstract class BaseModel extends Model
         $searchableRelations = [];
         foreach ((new static())->toSearchableArray() as $field => $value) {
             if (!in_array($field, static::filterableFields())) {
+                $relationField = Str::camel($field);
                 if (
-                    method_exists(static::class, $field) &&
-                    !$this->$field() instanceof Attribute
+                    method_exists(static::class, $relationField) &&
+                    !$this->$relationField() instanceof Attribute
                 ) {
-                    $searchableRelations[] = $field;
+                    $searchableRelations[] = $relationField;
                 } else {
                     $searchableFields[] = $field;
                 }

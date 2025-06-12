@@ -8,7 +8,7 @@ import {
   AppearanceEditorValues,
 } from '@common/admin/appearance/appearance-store';
 import {message} from '@ui/i18n/message';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 const radiusMap = {
   'rounded-none': {

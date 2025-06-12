@@ -1,7 +1,7 @@
 import {Tabs} from '@ui/tabs/tabs';
 import {TabList} from '@ui/tabs/tab-list';
 import {Tab} from '@ui/tabs/tab';
-import {Link, Outlet} from 'react-router-dom';
+import {Link, Outlet} from 'react-router';
 import {Trans} from '@ui/i18n/trans';
 import React, {useMemo} from 'react';
 import {User} from '@ui/types/user';

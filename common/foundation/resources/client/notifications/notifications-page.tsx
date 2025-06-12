@@ -12,7 +12,7 @@ import {StaticPageTitle} from '../seo/static-page-title';
 import {Fragment} from 'react';
 import {Footer} from '@common/ui/footer/footer';
 import {IconButton} from '@ui/buttons/icon-button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {SettingsIcon} from '@ui/icons/material/Settings';
 import {useSettings} from '@ui/settings/use-settings';
 

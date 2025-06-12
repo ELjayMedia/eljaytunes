@@ -8,7 +8,7 @@ import {apiClient, queryClient} from '@common/http/query-client';
 import {onFormQueryError} from '@common/errors/on-form-query-error';
 import {CreatePlaylistPayload} from '@app/web-player/playlists/requests/use-create-playlist';
 import {showHttpErrorToast} from '@common/http/show-http-error-toast';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 interface Response extends BackendResponse {
   playlist: Playlist;

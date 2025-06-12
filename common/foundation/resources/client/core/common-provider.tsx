@@ -1,49 +1,50 @@
-import React, {Fragment, StrictMode, useEffect, useRef, useState} from 'react';
-import {QueryClientProvider} from '@tanstack/react-query';
-import {domAnimation, LazyMotion} from 'framer-motion';
-import {queryClient} from '@common/http/query-client';
-import {SiteConfigContext} from '@common/core/settings/site-config-context';
 import {SiteConfig} from '@app/site-config';
-import deepMerge from 'deepmerge';
-import {BaseSiteConfig} from '@common/core/settings/base-site-config';
-import {ThemeProvider} from '@common/core/theme-provider';
 import {AppearanceListener} from '@common/admin/appearance/commands/appearance-listener';
-import {CookieNotice} from '@common/ui/cookie-notice/cookie-notice';
-import {ToastContainer} from '@ui/toast/toast-container';
-import {DialogStoreOutlet} from '@ui/overlays/store/dialog-store-outlet';
-import type {Router} from '@remix-run/router/dist/router';
-import {useSettings} from '@ui/settings/use-settings';
-import {useAuth} from '@common/auth/use-auth';
 import {verifyEmailRouter} from '@common/auth/ui/email-verification-page/email-verification-page';
+import {userSuspendedRouter} from '@common/auth/ui/user-suspended-page/user-suspended-page';
+import {useAuth} from '@common/auth/use-auth';
+import {BaseSiteConfig} from '@common/core/settings/base-site-config';
+import {SiteConfigContext} from '@common/core/settings/site-config-context';
+import {ThemeProvider} from '@common/core/theme-provider';
+import {PageErrorMessage} from '@common/errors/page-error-message';
+import {queryClient} from '@common/http/query-client';
+import {CookieNotice} from '@common/ui/cookie-notice/cookie-notice';
+import {NotFoundPage} from '@common/ui/not-found-page/not-found-page';
+import {QueryClientProvider} from '@tanstack/react-query';
+import {DialogStoreOutlet} from '@ui/overlays/store/dialog-store-outlet';
+import {TopProgressBar} from '@ui/progress/top-progress-bar';
+import {useSettings} from '@ui/settings/use-settings';
+import {ToastContainer} from '@ui/toast/toast-container';
+import deepMerge from 'deepmerge';
+import {domAnimation, LazyMotion} from 'framer-motion';
+import {Fragment, useEffect, useRef, useState} from 'react';
 import {
+  createBrowserRouter,
   Outlet,
   RouterProvider,
   useNavigation,
   useRouteError,
-} from 'react-router-dom';
-import {FullPageLoader} from '@ui/progress/full-page-loader';
-import {TopProgressBar} from '@ui/progress/top-progress-bar';
-import {NotFoundPage} from '@common/ui/not-found-page/not-found-page';
-import {PageErrorMessage} from '@common/errors/page-error-message';
+} from 'react-router';
 
 const mergedConfig = deepMerge(BaseSiteConfig, SiteConfig);
+
+type Router = ReturnType<typeof createBrowserRouter>;
 
 interface Props {
   router: Router;
 }
+// todo: re-add strict
 export function CommonProvider({router}: Props) {
   return (
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <LazyMotion features={domAnimation}>
-          <SiteConfigContext.Provider value={mergedConfig}>
-            <ThemeProvider>
-              <CommonRouter router={router} />
-            </ThemeProvider>
-          </SiteConfigContext.Provider>
-        </LazyMotion>
-      </QueryClientProvider>
-    </StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <LazyMotion features={domAnimation}>
+        <SiteConfigContext.Provider value={mergedConfig}>
+          <ThemeProvider>
+            <CommonRouter router={router} />
+          </ThemeProvider>
+        </SiteConfigContext.Provider>
+      </LazyMotion>
+    </QueryClientProvider>
   );
 }
 
@@ -55,20 +56,14 @@ function CommonRouter({router}: CommonRouterProps) {
   const {user} = useAuth();
 
   if (user != null && require_email_confirmation && !user.email_verified_at) {
-    return (
-      <RouterProvider
-        router={verifyEmailRouter}
-        fallbackElement={<FullPageLoader screen />}
-      />
-    );
+    return <RouterProvider router={verifyEmailRouter} />;
   }
 
-  return (
-    <RouterProvider
-      router={router}
-      fallbackElement={<FullPageLoader screen />}
-    />
-  );
+  if (user != null && user.banned_at) {
+    return <RouterProvider router={userSuspendedRouter} />;
+  }
+
+  return <RouterProvider router={router} />;
 }
 
 export function RootRoute() {
@@ -89,6 +84,7 @@ export function RootErrorElement() {
   if ((error as any)?.status === 404) {
     return <NotFoundPage />;
   }
+  console.log(error);
   return <PageErrorMessage />;
 }
 

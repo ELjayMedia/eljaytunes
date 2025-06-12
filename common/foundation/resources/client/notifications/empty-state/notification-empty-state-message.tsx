@@ -3,7 +3,7 @@ import {SvgImage} from '@ui/images/svg-image';
 import notifySvg from './notify.svg';
 import {Trans} from '@ui/i18n/trans';
 import {Button} from '@ui/buttons/button';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {useSettings} from '@ui/settings/use-settings';
 
 export function NotificationEmptyStateMessage() {

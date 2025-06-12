@@ -6,10 +6,10 @@ use Common\Database\Datasource\Datasource;
 use Common\Files\Actions\CreateFileEntry;
 use Common\Files\Actions\Deletion\DeleteEntries;
 use Common\Files\Actions\StoreFile;
-use Common\Files\Actions\ValidateFileUpload;
 use Common\Files\Events\FileUploaded;
 use Common\Files\FileEntry;
 use Common\Files\FileEntryPayload;
+use Common\Files\Middleware\FileUploadMiddlewareResolver;
 use Common\Files\Response\FileResponseFactory;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\Request;
@@ -70,6 +70,9 @@ class FileEntriesController extends BaseController
 
         $file = $this->request->file('file');
         $payload = new FileEntryPayload($this->request->all());
+        $middleware = (new FileUploadMiddlewareResolver())->resolve(
+            request('middleware'),
+        );
 
         $this->validate($this->request, [
             'file' => [
@@ -77,8 +80,9 @@ class FileEntriesController extends BaseController
                 'file',
                 function ($attribute, UploadedFile $value, $fail) use (
                     $payload,
+                    $middleware,
                 ) {
-                    $errors = app(ValidateFileUpload::class)->execute([
+                    $errors = $middleware->validate([
                         'extension' => $payload->clientExtension,
                         'size' => $payload->size,
                     ]);
@@ -93,7 +97,8 @@ class FileEntriesController extends BaseController
 
         app(StoreFile::class)->execute($payload, ['file' => $file]);
 
-        $fileEntry = app(CreateFileEntry::class)->execute($payload);
+        $fileEntry = (new CreateFileEntry())->execute($payload);
+        $fileEntry = $middleware->handle($fileEntry, $this->request->all());
 
         event(new FileUploaded($fileEntry));
 

@@ -1,7 +1,7 @@
 import {useQuery} from '@tanstack/react-query';
 import {BackendResponse} from '@common/http/backend-response/backend-response';
 import {apiClient} from '@common/http/query-client';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 import {Product} from '@common/billing/product';
 
 const Endpoint = (id: number | string) => `billing/products/${id}`;

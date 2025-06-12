@@ -2,7 +2,7 @@ import React, {Children, ReactElement, ReactNode} from 'react';
 import {AvatarProps} from '@ui/avatar/avatar';
 import clsx from 'clsx';
 import {Trans} from '@ui/i18n/trans';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 
 interface AvatarGroupProps {
   children: ReactNode;

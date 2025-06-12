@@ -1,4 +1,4 @@
-import {To} from 'react-router-dom';
+import {To} from 'react-router';
 import {AppearanceEditorValues} from '../appearance-store';
 
 import {FontConfig} from '@ui/fonts/font-picker/font-config';

@@ -15,7 +15,7 @@ import {FormSwitch} from '@ui/forms/toggle/switch';
 import {FormSelect} from '@ui/forms/select/select';
 import {Item} from '@ui/forms/listbox/item';
 import {FormFileSizeField} from '@common/uploads/components/file-size-field';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {LinkStyle} from '@ui/buttons/external-link';
 
 export function CrupdatePlanForm() {

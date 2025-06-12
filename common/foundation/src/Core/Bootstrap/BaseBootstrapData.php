@@ -2,7 +2,7 @@
 
 use App\Models\User;
 use Common\Admin\Appearance\Themes\CssTheme;
-use Common\Auth\Jobs\LogActiveSessionJob;
+use Common\Auth\Actions\LogActiveSession;
 use Common\Auth\Roles\Role;
 use Common\Billing\Gateways\Stripe\FormatsMoney;
 use Common\Core\AppUrl;
@@ -15,7 +15,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\View;
 use Jenssegers\Agent\Agent;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class BaseBootstrapData implements BootstrapData
 {
@@ -199,17 +198,7 @@ class BaseBootstrapData implements BootstrapData
     protected function logActiveSession(): void
     {
         if ($this->data['user']) {
-            $token = $this->data['user']->currentAccessToken();
-            LogActiveSessionJob::dispatch([
-                'user_id' => $this->data['user']->id,
-                'ip_address' => getIp(),
-                'user_agent' => $this->request->userAgent(),
-                'session_id' => session()->getId(),
-                'token' =>
-                    $token instanceof PersonalAccessToken
-                        ? $token->token
-                        : null,
-            ]);
+            (new LogActiveSession())->execute();
         }
     }
 }

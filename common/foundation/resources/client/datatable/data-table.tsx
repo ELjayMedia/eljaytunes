@@ -3,6 +3,7 @@ import React, {
   ComponentProps,
   ReactElement,
   ReactNode,
+  useRef,
   useState,
 } from 'react';
 import {TableDataItem} from '../ui/tables/types/table-data-item';
@@ -29,6 +30,7 @@ import {BackendFiltersUrlKey} from '@common/datatable/filters/backend-filters-ur
 import {opacityAnimation} from '@ui/animation/opacity-animation';
 import {FilterListSkeleton} from '@common/datatable/filters/filter-list/filter-list-skeleton';
 import {nanoid} from 'nanoid';
+import {useSearchParams} from 'react-router';
 
 export interface DataTableProps<T extends TableDataItem> {
   filters?: BackendFilter[];
@@ -38,6 +40,7 @@ export interface DataTableProps<T extends TableDataItem> {
   searchPlaceholder?: MessageDescriptor;
   queryParams?: Record<string, string | number | undefined | null>;
   endpoint: string;
+  baseQueryKey?: string[];
   skeletonsWhileLoading?: number;
   resourceName?: ReactNode;
   emptyStateMessage: ReactElement<{isFiltering: boolean}>;
@@ -60,6 +63,7 @@ export function DataTable<T extends TableDataItem>({
   searchPlaceholder,
   queryParams,
   endpoint,
+  baseQueryKey: baseQueryKeyProp,
   actions,
   selectedActions,
   emptyStateMessage,
@@ -73,11 +77,23 @@ export function DataTable<T extends TableDataItem>({
   skeletonsWhileLoading,
   border,
 }: DataTableProps<T>) {
+  const baseQueryKey = useRef(baseQueryKeyProp);
   const isMobile = useIsMobileMediaQuery();
   const {trans} = useTrans();
   const {encodedFilters} = useBackendFilterUrlParams(filters);
-  const [params, setParams] = useState<GetDatatableDataParams>({perPage: 15});
   const [selectedRows, setSelectedRows] = useState<(string | number)[]>([]);
+
+  const [params, setParams] = useState<GetDatatableDataParams>({
+    perPage: 15,
+  });
+  const [searchParams, setSearchParams] = useSearchParams();
+  if (searchParams.get('page')) {
+    params.page = searchParams.get('page');
+  }
+  if (searchParams.get('perPage')) {
+    params.perPage = searchParams.get('perPage');
+  }
+
   const query = useDatatableData<T>(
     endpoint,
     {
@@ -85,7 +101,7 @@ export function DataTable<T extends TableDataItem>({
       ...queryParams,
       [BackendFiltersUrlKey]: encodedFilters,
     },
-    undefined,
+    {baseQueryKey: baseQueryKey.current},
     () => setSelectedRows([]),
   );
 
@@ -103,6 +119,23 @@ export function DataTable<T extends TableDataItem>({
         })
       : []);
 
+  const setParamInUrl = (
+    key: keyof GetDatatableDataParams,
+    value: string | number,
+  ) => {
+    setParams({...params, [key]: value});
+    setSearchParams(prev => {
+      prev.set(key as string, value.toString());
+      if (key === 'query') {
+        prev.delete('page');
+      }
+      if (key === 'page' && value == 1) {
+        prev.delete('page');
+      }
+      return prev;
+    });
+  };
+
   return (
     <DataTableContext.Provider
       value={{
@@ -112,6 +145,7 @@ export function DataTable<T extends TableDataItem>({
         params,
         setParams,
         query,
+        baseQueryKey: baseQueryKey.current,
       }}
     >
       {children}
@@ -126,7 +160,7 @@ export function DataTable<T extends TableDataItem>({
           <DataTableHeader
             searchPlaceholder={searchPlaceholder}
             searchValue={params.query}
-            onSearchChange={query => setParams({...params, query})}
+            onSearchChange={query => setParamInUrl('query', query)}
             actions={actions}
             filters={filters}
             filtersLoading={filtersLoading}
@@ -194,8 +228,8 @@ export function DataTable<T extends TableDataItem>({
 
         <DataTablePaginationFooter
           query={query}
-          onPageChange={page => setParams({...params, page})}
-          onPerPageChange={perPage => setParams({...params, perPage})}
+          onPageChange={page => setParamInUrl('page', page)}
+          onPerPageChange={perPage => setParamInUrl('perPage', perPage)}
         />
       </div>
     </DataTableContext.Provider>

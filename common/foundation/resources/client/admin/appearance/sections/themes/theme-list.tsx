@@ -1,4 +1,4 @@
-import {NavLink, useNavigate} from 'react-router-dom';
+import {NavLink, useNavigate} from 'react-router';
 import {Fragment, ReactNode} from 'react';
 import {appearanceState} from '@common/admin/appearance/appearance-store';
 import {AppearanceButton} from '@common/admin/appearance/appearance-button';

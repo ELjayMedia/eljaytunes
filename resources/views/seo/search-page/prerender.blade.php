@@ -5,7 +5,7 @@
 @endsection
 
 @section('body')
-    <h1>{{ $album->name }}</h1>
+    <h1>Search results for "{{$query}}"</h1>
 
     <h2>{{__('Artists')}}</h2>
     <ul class="artists">
@@ -37,10 +37,12 @@
             @isset($track['album'])
                 <li>
                     <figure>
-                        <img src="{{$album['album']['image']}}">
+                        <img src="{{$track['album']['image']}}">
                         <figcaption>
                             <a href="{{urls()->track($track)}}">{{$track['name']}}</a> by
-                            <a href="{{urls()->artist($track['album']['artist'])}}">{{$track['album']['artist']['name']}}</a>
+                            @if(isset($track['album']['artist']))
+                                <a href="{{urls()->artist($track['album']['artist'])}}">{{$track['album']['artist']['name']}}</a>
+                            @endif
                         </figcaption>
                     </figure>
                 </li>

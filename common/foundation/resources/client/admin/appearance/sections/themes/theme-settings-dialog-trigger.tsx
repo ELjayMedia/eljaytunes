@@ -14,7 +14,7 @@ import {DialogHeader} from '@ui/overlays/dialog/dialog-header';
 import {DialogBody} from '@ui/overlays/dialog/dialog-body';
 import {Trans} from '@ui/i18n/trans';
 import {Form} from '@ui/forms/form';
-import {useParams} from 'react-router-dom';
+import {useParams} from 'react-router';
 
 export function ThemeSettingsDialogTrigger() {
   const {getValues, setValue} = useFormContext<AppearanceEditorValues>();

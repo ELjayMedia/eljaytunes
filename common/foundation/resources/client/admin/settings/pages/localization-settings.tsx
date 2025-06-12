@@ -58,7 +58,7 @@ function Form({data, timezones, localizations}: FormProps) {
           default: data.client.locale?.default ?? 'auto',
         },
         i18n: {
-          enable: data.client.i18n.enable ?? true,
+          enable: data.client.i18n.enable ?? false,
         },
       },
     },

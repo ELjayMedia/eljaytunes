@@ -23,6 +23,7 @@ const userColumn: ColumnConfig<User> = {
   key: 'name',
   allowsSorting: true,
   sortingKey: 'email',
+  width: 'flex-3 min-w-200',
   header: () => <Trans message="User" />,
   body: user => (
     <NameWithAvatar
@@ -31,7 +32,6 @@ const userColumn: ColumnConfig<User> = {
       description={user.email}
     />
   ),
-  width: 'col-w-3',
 };
 
 const desktopColumns: ColumnConfig<User>[] = [

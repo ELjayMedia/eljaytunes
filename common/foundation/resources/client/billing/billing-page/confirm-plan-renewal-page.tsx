@@ -5,7 +5,7 @@ import {useNavigate} from '../../ui/navigation/use-navigate';
 import {BillingPlanPanel} from './billing-plan-panel';
 import {Fragment} from 'react';
 import {useProducts} from '../pricing-table/use-products';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Button} from '@ui/buttons/button';
 import {FormattedPrice} from '../formatted-price';
 import {invalidateBillingUserQuery, useBillingUser} from './use-billing-user';

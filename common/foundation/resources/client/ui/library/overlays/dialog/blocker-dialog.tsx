@@ -1,4 +1,4 @@
-import {useBlocker} from 'react-router-dom';
+import {useBlocker} from 'react-router';
 import {DialogTrigger} from '@ui/overlays/dialog/dialog-trigger';
 import {ConfirmationDialog} from '@ui/overlays/dialog/confirmation-dialog';
 import {Trans} from '@ui/i18n/trans';

@@ -2,14 +2,20 @@
 
 namespace Common\Files\Actions;
 
-use Common\Files\Actions\GetUserSpaceUsage;
-use Common\Settings\Settings;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
 
 class ValidateFileUpload
 {
     protected array $fileData;
+
+    public function __construct(
+        protected array|null $allowedExtensions = null,
+        protected array|null $blockedExtensions = null,
+        protected int|null $maxSize = null,
+        protected int|null $usedSpace = null,
+        protected int|null $availableSpace = null,
+    ) {
+    }
 
     public function execute(array $fileData): Collection|null
     {
@@ -29,13 +35,43 @@ class ValidateFileUpload
         return null;
     }
 
+    protected function validateMaximumFileSize(): ?string
+    {
+        if (is_null($this->maxSize) || !isset($this->fileData['size'])) {
+            return null;
+        }
+
+        if ((int) $this->fileData['size'] > $this->maxSize) {
+            return __('The file size may not be greater than :size', [
+                'size' => self::formatBytes($this->maxSize),
+            ]);
+        }
+
+        return null;
+    }
+
+    protected function validateAllowedStorageSpace(): string|null
+    {
+        if (!isset($this->fileData['size']) || is_null($this->availableSpace)) {
+            return null;
+        }
+
+        $usedSpace = $this->usedSpace ?? 0;
+        $enoughSpace =
+            $usedSpace + $this->fileData['size'] <= $this->availableSpace;
+
+        if (!$enoughSpace) {
+            return self::notEnoughSpaceMessage();
+        }
+
+        return null;
+    }
+
     protected function validateAllowedExtensions(): string|null
     {
-        $allowedExtensions = settings('uploads.allowed_extensions');
-
         if (
-            !empty($allowedExtensions) &&
-            !$this->extensionMatches($allowedExtensions)
+            !empty($this->allowedExtensions) &&
+            !$this->extensionMatches($this->allowedExtensions)
         ) {
             return __('Files of this type are not allowed');
         }
@@ -45,11 +81,9 @@ class ValidateFileUpload
 
     protected function validateBlockedExtensions(): string|null
     {
-        $blockedExtensions = settings('uploads.blocked_extensions');
-
         if (
-            !empty($blockedExtensions) &&
-            $this->extensionMatches($blockedExtensions)
+            !empty($this->blockedExtensions) &&
+            $this->extensionMatches($this->blockedExtensions)
         ) {
             return __('Files of this type are not allowed');
         }
@@ -72,39 +106,6 @@ class ValidateFileUpload
             str_replace('.', '', $this->fileData['extension']),
             $extensions,
         );
-    }
-
-    protected function validateMaximumFileSize(): ?string
-    {
-        $maxSize = app(Settings::class)->get('uploads.max_size');
-        if (is_null($maxSize) || !isset($this->fileData['size'])) {
-            return null;
-        }
-
-        if ((int) $this->fileData['size'] > (int) $maxSize) {
-            return __('The file size may not be greater than :size', [
-                'size' => self::formatBytes((int) $maxSize),
-            ]);
-        }
-
-        return null;
-    }
-
-    protected function validateAllowedStorageSpace(): string|null
-    {
-        if (!isset($this->fileData['size']) || !Auth::check()) {
-            return null;
-        }
-
-        $enoughSpace = app(GetUserSpaceUsage::class)->hasEnoughSpaceToUpload(
-            $this->fileData['size'],
-        );
-
-        if (!$enoughSpace) {
-            return self::notEnoughSpaceMessage();
-        }
-
-        return null;
     }
 
     public static function formatBytes(?int $bytes, $unit = 'MB'): string

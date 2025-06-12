@@ -1,4 +1,4 @@
-import {useOutletContext} from 'react-router-dom';
+import {useOutletContext} from 'react-router';
 import {User} from '@ui/types/user';
 import {AccessTokenPanel} from '@common/auth/ui/account-settings/access-token-panel/access-token-panel';
 

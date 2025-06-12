@@ -105,7 +105,7 @@ export function PlayableGridItem({
           'mt-12 text-sm',
         )}
       >
-        <div className="overflow-hidden overflow-ellipsis">{title}</div>
+        <div className="line-clamp-2 overflow-ellipsis">{title}</div>
         <div className="mt-4 overflow-hidden overflow-ellipsis whitespace-nowrap text-muted">
           {subtitle}
         </div>

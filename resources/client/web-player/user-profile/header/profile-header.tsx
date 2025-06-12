@@ -5,7 +5,7 @@ import {
 } from '@app/web-player/layout/media-page-header-layout';
 import {UserImage} from '@app/web-player/users/user-image';
 import {BulletSeparatedItems} from '@app/web-player/layout/bullet-separated-items';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Trans} from '@ui/i18n/trans';
 import {ProfileDescription} from '@app/web-player/user-profile/profile-description';
 import React from 'react';
