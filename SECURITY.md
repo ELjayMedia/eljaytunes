@@ -2,20 +2,18 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+The following table lists which versions of BeMusic currently receive security updates. Older versions will not receive patches.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| 3.1.x   | :white_check_mark: |
+| 3.0.x   | :white_check_mark: |
+| < 3.0   | :x: |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+To report a security vulnerability, please email **security@eljaytunes.com** with a detailed description and steps to reproduce the issue. We will acknowledge your report within **48 hours** and provide status updates at least every **5 business days** until the issue is resolved.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+If you prefer, you can also use the [GitHub Security Advisory](https://github.com/ELjayMedia/eljaytunes/security/advisories) workflow to privately disclose the vulnerability.
+
+Thank you for helping keep BeMusic secure.
