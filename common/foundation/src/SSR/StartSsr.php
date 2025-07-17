@@ -25,7 +25,7 @@ class StartSsr extends Command
             ['node', base_path('bootstrap/ssr/server-entry.mjs'), "port=$port"],
             null,
             [
-                'NODE_ENV' => 'production',
+                'NODE_ENV' => app()->isProduction() ? 'production' : 'development',
             ],
         );
         $process->setTimeout(null);
