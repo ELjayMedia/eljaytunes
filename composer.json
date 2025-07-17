@@ -68,7 +68,8 @@
   },
   "require-dev": {
     "nunomaduro/collision": "^7.1",
-    "rector/rector": "^0.13.10"
+    "rector/rector": "^0.13.10",
+    "phpunit/phpunit": "^10"
   },
   "config": {
     "optimize-autoloader": true,
