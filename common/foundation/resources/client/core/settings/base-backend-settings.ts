@@ -57,6 +57,7 @@ export interface BaseBackendSettings {
     stripe: {
       enable: boolean;
     };
+
     paystack: {
       enable: boolean;
     };

@@ -17,6 +17,10 @@ import {Button} from '@ui/buttons/button';
 import {Link} from 'react-router';
 import {setInLocalStorage} from '@ui/utils/hooks/local-storage';
 import {ProductFeatureList} from '@common/billing/pricing-table/product-feature-list';
+import {useSettings} from '@ui/settings/use-settings';
+import {SvgImage} from '@ui/images/svg-image';
+import paypalSvg from '../billing-page/panels/paypal.svg';
+import paystackSvg from './paystack.svg';
 
 interface PricingTableProps {
   selectedCycle: UpsellBillingCycle;
@@ -142,11 +146,28 @@ function PlanList({plans, selectedPeriod}: PlanListProps) {
                 </Button>
               </div>
               <ProductFeatureList product={plan} />
+              <GatewayLogos className="mt-20" />
             </div>
           </m.div>
         );
       })}
     </Fragment>
+  );
+}
+
+interface GatewayLogosProps {
+  className?: string;
+}
+function GatewayLogos({className}: GatewayLogosProps) {
+  const {
+    billing: {paypal, paystack},
+  } = useSettings();
+  if (!paypal.enable && !paystack?.enable) return null;
+  return (
+    <div className={clsx('mt-20 flex gap-12', className)}>
+      {paypal.enable && <SvgImage src={paypalSvg} height="h-20" />}
+      {paystack?.enable && <SvgImage src={paystackSvg} height="h-20" />}
+    </div>
   );
 }
 
