@@ -45,6 +45,7 @@ export interface BaseBackendSettings {
     accepted_cards?: string | string[];
     paypal_test_mode: boolean;
     stripe_public_key?: string;
+    paystack_public_key?: string;
     invoice: {
       address?: string;
       notes?: string;
@@ -54,6 +55,9 @@ export interface BaseBackendSettings {
       enable: boolean;
     };
     stripe: {
+      enable: boolean;
+    };
+    paystack: {
       enable: boolean;
     };
   };
