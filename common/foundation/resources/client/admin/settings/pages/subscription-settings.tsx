@@ -49,6 +49,9 @@ function Form({data}: FormProps) {
           stripe: {
             enable: data.client.billing?.stripe?.enable ?? false,
           },
+          paystack: {
+            enable: data.client.billing?.paystack?.enable ?? false,
+          },
           invoice: {
             address: data.client.billing?.invoice?.address ?? '',
             notes: data.client.billing?.invoice?.notes ?? '',
@@ -62,6 +65,8 @@ function Form({data}: FormProps) {
         stripe_key: data.server?.stripe_key ?? '',
         stripe_secret: data.server?.stripe_secret ?? '',
         stripe_webhook_secret: data.server?.stripe_webhook_secret ?? '',
+        paystack_public_key: data.server?.paystack_public_key ?? '',
+        paystack_secret_key: data.server?.paystack_secret_key ?? '',
       },
     },
   });
@@ -90,6 +95,7 @@ function Form({data}: FormProps) {
             <SettingsSeparator />
             <PaypalSection />
             <StripeSection />
+            <PaystackSection />
             <SettingsSeparator />
             <JsonChipField
               label={<Trans message="Accepted cards" />}
@@ -224,6 +230,47 @@ function StripeSection() {
               <FormTextField
                 name="server.stripe_webhook_secret"
                 label={<Trans message="Stripe webhook signing secret" />}
+                className="mb-20"
+                invalid={isInvalid}
+              />
+            </Fragment>
+          )}
+        </SettingsErrorGroup>
+      ) : null}
+    </Fragment>
+  );
+}
+
+function PaystackSection() {
+  const {watch} = useFormContext<AdminSettings>();
+  const paystackEnabled = watch('client.billing.paystack.enable');
+  return (
+    <Fragment>
+      <FormSwitch
+        name="client.billing.paystack.enable"
+        description={
+          <div>
+            <Trans message="Enable Paystack payment gateway integration." />
+          </div>
+        }
+      >
+        <Trans message="Paystack gateway" />
+      </FormSwitch>
+      {paystackEnabled ? (
+        <SettingsErrorGroup name="paystack_group" separatorBottom={false}>
+          {isInvalid => (
+            <Fragment>
+              <FormTextField
+                name="server.paystack_public_key"
+                label={<Trans message="Paystack public key" />}
+                required
+                className="mb-20"
+                invalid={isInvalid}
+              />
+              <FormTextField
+                name="server.paystack_secret_key"
+                label={<Trans message="Paystack secret key" />}
+                required
                 className="mb-20"
                 invalid={isInvalid}
               />

@@ -117,6 +117,8 @@ class RestrictDemoSiteFunctionality
             'pusher_secret',
             'stripe_key',
             'stripe_secret',
+            'paystack_public_key',
+            'paystack_secret_key',
             'mail_password',
             'tmdb_api_key',
             'storage_digitalocean_key',

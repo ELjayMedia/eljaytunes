@@ -13,6 +13,8 @@ export interface AdminServerSettings {
   stripe_key?: string;
   stripe_secret?: string;
   stripe_webhook_secret?: string;
+  paystack_public_key?: string;
+  paystack_secret_key?: string;
 
   // social login
   envato_id?: string;
