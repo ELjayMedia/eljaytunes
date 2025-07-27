@@ -20,7 +20,7 @@ class S3CorsController extends BaseController
     {
         $cors = [
             [
-                'AllowedOrigins' => [config('app.url')],
+                'AllowedOrigins' => config('common.site.upload_cors_origins'),
                 'AllowedMethods' => ['GET', 'HEAD', 'POST', 'PUT'],
                 'MaxAgeSeconds' => 3000,
                 'AllowedHeaders' => ['*'],
