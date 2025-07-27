@@ -18,6 +18,7 @@ class Settings
     protected array $configKeys = [
         'billing.stripe_public_key' => 'services.stripe.key',
         'billing.paypal.public_key' => 'services.paypal.client_id',
+        'billing.paystack.public_key' => 'services.paystack.public_key',
         'site.demo' => 'common.site.demo',
         'logging.sentry_public' => 'sentry.dsn',
         'i18n.default_localization' => 'app.locale',
