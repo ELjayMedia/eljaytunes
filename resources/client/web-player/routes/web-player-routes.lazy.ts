@@ -21,3 +21,5 @@ export {HomepageChannelPage} from '@app/web-player/channels/homepage-channel-pag
 export {LyricsPage} from '@app/web-player/tracks/lyrics/lyrics-page';
 export {LandingPage} from '@app/landing-page/landing-page';
 export {Homepage} from '@app/homepage';
+export {LiveStreamsPage} from '@app/web-player/live/live-streams-page';
+

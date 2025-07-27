@@ -37,6 +37,7 @@ use App\Http\Controllers\TagMediaController;
 use App\Http\Controllers\TrackController;
 use App\Http\Controllers\TrackFileMetadataController;
 use App\Http\Controllers\TrackPlaysController;
+use App\Http\Controllers\LiveStreamController;
 use App\Http\Controllers\UserLibrary\UserLibraryAlbumsController;
 use App\Http\Controllers\UserLibrary\UserLibraryArtistsController;
 use App\Http\Controllers\UserLibrary\UserLibraryTracksController;
@@ -175,4 +176,10 @@ Route::group(['prefix' => 'v1', 'middleware' => ['optionalAuth:sanctum', 'verifi
     Route::get('landing/artists', [LandingPageController::class, 'artists']);
 });
 
+
+
+Route::group(['prefix' => 'v1', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('livestreams', [LiveStreamController::class, 'index']);
+    Route::post('livestreams', [LiveStreamController::class, 'store']);
+});
 
