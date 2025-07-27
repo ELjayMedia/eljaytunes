@@ -56,6 +56,10 @@ export interface BaseBackendSettings {
     stripe: {
       enable: boolean;
     };
+    paystack?: {
+      enable: boolean;
+      public_key?: string;
+    };
   };
   notifications: {
     integrated: boolean;

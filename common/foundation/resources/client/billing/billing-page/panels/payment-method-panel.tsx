@@ -5,6 +5,7 @@ import {Link} from 'react-router';
 import {EditIcon} from '@ui/icons/material/Edit';
 import {Fragment} from 'react';
 import paypalSvg from './paypal.svg';
+import paystackSvg from '@common/billing/pricing-table/paystack.svg';
 import {SvgImage} from '@ui/images/svg-image';
 
 export function PaymentMethodPanel() {
@@ -12,7 +13,12 @@ export function PaymentMethodPanel() {
   if (!user || !subscription) return null;
 
   const isPaypal = subscription.gateway_name === 'paypal';
-  const PaymentMethod = isPaypal ? PaypalPaymentMethod : CardPaymentMethod;
+  const isPaystack = subscription.gateway_name === 'paystack';
+  const PaymentMethod = isPaypal
+    ? PaypalPaymentMethod
+    : isPaystack
+    ? PaystackPaymentMethod
+    : CardPaymentMethod;
 
   return (
     <BillingPlanPanel title={<Trans message="Payment method" />}>
@@ -68,6 +74,28 @@ function PaypalPaymentMethod({
         href={`https://www.sandbox.paypal.com/myaccount/autopay/connect/${subscription?.gateway_id}/funding`}
         target="_blank"
         rel="noreferrer"
+      >
+        <EditIcon size="sm" />
+        <Trans message="Change payment method" />
+      </a>
+    </Fragment>
+  );
+}
+
+function PaystackPaymentMethod({
+  methodClassName,
+  linkClassName,
+}: PaymentMethodProps) {
+  const {subscription} = useBillingUser();
+  return (
+    <Fragment>
+      <div className={methodClassName}>
+        <SvgImage src={paystackSvg} />
+      </div>
+      <a
+        className={linkClassName}
+        href="#"
+        onClick={e => e.preventDefault()}
       >
         <EditIcon size="sm" />
         <Trans message="Change payment method" />

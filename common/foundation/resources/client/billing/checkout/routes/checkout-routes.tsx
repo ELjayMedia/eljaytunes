@@ -28,4 +28,9 @@ export const checkoutRoutes: RouteObject[] = [
     loader: () => notSubscribedGuard(),
     lazy: () => lazyRoute('CheckoutPaypalDone'),
   },
+  {
+    path: 'checkout/:productId/:priceId/paystack/done',
+    loader: () => notSubscribedGuard(),
+    lazy: () => lazyRoute('CheckoutPaystackDone'),
+  },
 ];

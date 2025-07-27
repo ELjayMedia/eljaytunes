@@ -3,11 +3,13 @@ import {Trans} from '@ui/i18n/trans';
 import {CheckoutLayout} from './checkout-layout';
 import {CheckoutProductSummary} from './checkout-product-summary';
 import {usePaypal} from './paypal/use-paypal';
+import {usePaystack} from './paystack/use-paystack';
 import {StripeElementsForm} from './stripe/stripe-elements-form';
 import {Fragment} from 'react';
 import {useProducts} from '../pricing-table/use-products';
 import {FullPageLoader} from '@ui/progress/full-page-loader';
 import {useSettings} from '@ui/settings/use-settings';
+import {Button} from '@ui/buttons/button';
 
 export function Checkout() {
   const {productId, priceId} = useParams();
@@ -16,9 +18,13 @@ export function Checkout() {
     productId,
     priceId,
   });
+  const {openPaystack, paystackIsEnabled} = usePaystack({
+    productId,
+    priceId,
+  });
   const {
     base_url,
-    billing: {stripe},
+    billing: {stripe, paypal},
   } = useSettings();
 
   if (productQuery.isLoading) {
@@ -50,7 +56,15 @@ export function Checkout() {
               type="subscription"
               returnUrl={`${base_url}/checkout/${productId}/${priceId}/stripe/done`}
             />
-            <Separator />
+            {paystackIsEnabled || paypal.enable ? <Separator /> : null}
+          </Fragment>
+        ) : null}
+        {paystackIsEnabled ? (
+          <Fragment>
+            <Button variant="flat" color="primary" className="w-full" onClick={openPaystack}>
+              <Trans message="Pay with Paystack" />
+            </Button>
+            {paypal.enable ? <Separator /> : null}
           </Fragment>
         ) : null}
         <div ref={paypalElementRef} />
