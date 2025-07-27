@@ -58,6 +58,8 @@ return [
     ['name' => 'billing.stripe_test_mode', 'value' => true],
     ['name' => 'billing.stripe.enable', 'value' => false],
     ['name' => 'billing.paypal.enable', 'value' => false],
+    ['name' => 'billing.paystack_test_mode', 'value' => true],
+    ['name' => 'billing.paystack.enable', 'value' => false],
     [
         'name' => 'billing.accepted_cards',
         'value' => json_encode([
