@@ -103,6 +103,10 @@ export const webPlayerRoutes: RouteObject[] = [
         path: 'search/:searchQuery/:tabName',
         lazy: () => lazyRoute('SearchResultsPage'),
       },
+      {
+        path: 'livestreams',
+        lazy: () => lazyRoute('LiveStreamsPage'),
+      },
 
       // library
       {
