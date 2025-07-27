@@ -266,7 +266,7 @@ class Subscription extends BaseModel
     {
         return [
             'id' => $this->id,
-            'name' => $this->this->gateway_name,
+            'name' => $this->gateway_name,
             'model_type' => self::MODEL_TYPE,
         ];
     }
