@@ -5,6 +5,7 @@ namespace Common\Billing\Gateways\Paystack;
 use Common\Billing\Subscription;
 use Common\Billing\Models\Product;
 use Common\Billing\Models\Price;
+use Illuminate\Support\Facades\Http;
 
 class PaystackSubscriptions
 {
@@ -13,7 +14,15 @@ class PaystackSubscriptions
         Product $newProduct,
         Price $newPrice,
     ): bool {
-        // Implement Paystack change plan logic
+        $secret = config('services.paystack.secret_key');
+
+        Http::withToken($secret)->put(
+            'https://api.paystack.co/subscription/' . $subscription->gateway_id,
+            [
+                'plan' => $newPrice->paystack_id ?? $newPrice->id,
+            ],
+        );
+
         return true;
     }
 
@@ -21,30 +30,44 @@ class PaystackSubscriptions
         Subscription $subscription,
         bool $atPeriodEnd = true,
     ): bool {
-        // Implement Paystack cancel logic
+        $secret = config('services.paystack.secret_key');
+
+        Http::withToken($secret)->post('https://api.paystack.co/subscription/disable', [
+            'code' => $subscription->gateway_id,
+            'token' => $subscription->gateway_id,
+        ]);
+
         return true;
     }
 
     public function resume(Subscription $subscription, array $params = []): bool
     {
-        // Implement Paystack resume logic
+        $secret = config('services.paystack.secret_key');
+
+        Http::withToken($secret)->post('https://api.paystack.co/subscription/enable', [
+            'code' => $subscription->gateway_id,
+            'token' => $subscription->gateway_id,
+        ]);
+
         return true;
     }
 
     public function isIncomplete(Subscription $subscription): bool
     {
-        // Implement Paystack incomplete check
-        return false;
+        return $subscription->gateway_status === 'pending';
     }
 
     public function isPastDue(Subscription $subscription): bool
     {
-        // Implement Paystack past due check
-        return false;
+        return $subscription->gateway_status === 'past_due';
     }
 
     public function sync(string $paystackSubscriptionId, ?int $userId = null): void
     {
-        // Sync subscription with Paystack
+        $secret = config('services.paystack.secret_key');
+
+        Http::withToken($secret)->get(
+            'https://api.paystack.co/subscription/' . $paystackSubscriptionId,
+        );
     }
 }
