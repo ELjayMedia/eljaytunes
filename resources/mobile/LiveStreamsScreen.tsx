@@ -10,11 +10,19 @@ interface LiveStream {
   stream_url: string;
 }
 
+interface Response {
+  pagination: {
+    data: LiveStream[];
+  };
+}
+
 export function LiveStreamsScreen() {
   const [streams, setStreams] = useState<LiveStream[]>([]);
 
   useEffect(() => {
-    axios.get('/api/livestreams').then(r => setStreams(r.data.livestreams));
+    axios
+      .get<Response>('/api/livestreams')
+      .then(r => setStreams(r.data.pagination.data));
   }, []);
 
   return (

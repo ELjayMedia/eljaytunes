@@ -9,9 +9,9 @@ interface LiveStream {
   stream_url: string;
 }
 
-interface Response {
-  livestreams: LiveStream[];
-}
+import {PaginatedBackendResponse} from '@common/http/backend-response/pagination-response';
+
+interface Response extends PaginatedBackendResponse<LiveStream> {}
 
 export function LiveStreamsPage() {
   const {data, isLoading} = useQuery(['livestreams'], () =>
@@ -24,7 +24,7 @@ export function LiveStreamsPage() {
 
   return (
     <div className="p-24 space-y-24">
-      {data.livestreams.map(stream => (
+      {data.pagination.data.map(stream => (
         <div key={stream.id}>
           <h2 className="text-lg font-semibold mb-8">{stream.title}</h2>
           <video src={stream.stream_url} controls className="w-full" />

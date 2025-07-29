@@ -67,7 +67,10 @@
     "zbateson/mail-mime-parser": "^2.4"
   },
   "require-dev": {
+    "fakerphp/faker": "^1.24",
+    "mockery/mockery": "^1.6",
     "nunomaduro/collision": "^7.1",
+    "phpunit/phpunit": "^10",
     "rector/rector": "^0.13.10"
   },
   "config": {
@@ -98,9 +101,9 @@
     ]
   },
   "autoload-dev": {
-    "classmap": [
-      "tests/TestCase.php"
-    ]
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
   },
   "minimum-stability": "dev",
   "prefer-stable": true,

@@ -14,12 +14,12 @@ class LiveStreamController extends BaseController
 
     public function index()
     {
-        $streams = $this->liveStream
+        $pagination = $this->liveStream
             ->where('is_active', true)
             ->with('artist')
-            ->get();
+            ->paginate($this->request->integer('perPage', 15));
 
-        return $this->success(['livestreams' => $streams]);
+        return $this->success(['pagination' => $pagination]);
     }
 
     public function store()
