@@ -3,6 +3,7 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {CommonProvider} from '@common/core/common-provider';
 import * as Sentry from '@sentry/react';
+import {HeroUIProvider} from '@heroui/react';
 import {Playlist} from '@app/web-player/playlists/playlist';
 import {Track, TRACK_MODEL} from '@app/web-player/tracks/track';
 import {ALBUM_MODEL} from '@app/web-player/albums/album';
@@ -161,4 +162,8 @@ if (sentryDsn && import.meta.env.PROD) {
   });
 }
 
-createRoot(rootEl).render(<CommonProvider router={appRouter} />);
+createRoot(rootEl).render(
+  <HeroUIProvider>
+    <CommonProvider router={appRouter} />
+  </HeroUIProvider>
+);
