@@ -8,11 +8,10 @@ import {queueGroupId} from '@app/web-player/queue-group-id';
 import {toast} from '@ui/toast/toast';
 import {message} from '@ui/i18n/message';
 import {Track} from '@app/web-player/tracks/track';
-import {
-  ContextDialogLayout,
-  ContextMenuButton,
-} from '@app/web-player/context-dialog/context-dialog-layout';
-import {PlaylistPanelButton} from '@app/web-player/context-dialog/playlist-panel';
+import {Dialog} from '@ui/overlays/dialog/dialog';
+import {DialogBody} from '@ui/overlays/dialog/dialog-body';
+import {Button} from '@heroui/react';
+import {Link} from 'react-router';
 import {useAlbumPermissions} from '@app/web-player/albums/use-album-permissions';
 import React, {useCallback} from 'react';
 import {AddToQueueButton} from '@app/web-player/context-dialog/add-to-queue-menu-button';
@@ -38,50 +37,74 @@ export function AlbumContextDialog({album}: AlbumContextMenuProps) {
     return loadAlbumTracks(album);
   }, [album]);
 
+  const header = (
+    <div className="mb-10 flex items-center gap-14 border-b p-14">
+      <AlbumImage album={album} className="w-44 h-44 rounded" />
+      <div className="overflow-hidden overflow-ellipsis whitespace-nowrap">
+        <AlbumLink album={album} />
+        <div className="text-xs text-muted">
+          <ArtistLinks artists={album.artists} />
+        </div>
+      </div>
+    </div>
+  );
+
   return (
-    <ContextDialogLayout
-      image={<AlbumImage album={album} />}
-      title={<AlbumLink album={album} />}
-      description={<ArtistLinks artists={album.artists} />}
-      loadTracks={loadTracks}
-    >
-      <AddToQueueButton item={album} loadTracks={loadTracks} />
-      <PlaylistPanelButton />
-      <ToggleInLibraryMenuButton items={[album]} />
-      {album.artists?.[0] && (
-        <ContextMenuButton
-          type="link"
-          to={getArtistLink(album.artists[0])}
-          className="md:hidden"
-        >
-          <Trans message="Go to artist" />
-        </ContextMenuButton>
-      )}
-      {!isMobile && (
-        <CopyLinkMenuButton link={getAlbumLink(album, {absolute: true})}>
-          <Trans message="Copy album link" />
-        </CopyLinkMenuButton>
-      )}
-      <ShareMediaButton item={album} />
-      <ToggleRepostMenuButton item={album} />
-      {canEdit && (
-        <ContextMenuButton
-          type="link"
-          to={`/backstage/albums/${album.id}/insights`}
-        >
-          <Trans message="Insights" />
-        </ContextMenuButton>
-      )}
-      {canEdit && (
-        <ContextMenuButton
-          type="link"
-          to={`/backstage/albums/${album.id}/edit`}
-        >
-          <Trans message="Edit" />
-        </ContextMenuButton>
-      )}
-      <DeleteButton album={album} />
-    </ContextDialogLayout>
+    <Dialog size="xs">
+      <DialogBody padding="p-0">
+        <div className="pb-10" onContextMenu={e => e.preventDefault()}>
+          {header}
+          <ul className="text-base md:text-sm">
+            <AddToQueueButton item={album} loadTracks={loadTracks} />
+            <ToggleInLibraryMenuButton items={[album]} />
+            {album.artists?.[0] && (
+              <li>
+                <Button
+                  as={Link}
+                  to={getArtistLink(album.artists[0])}
+                  variant="light"
+                  className="w-full justify-start md:hidden"
+                >
+                  <Trans message="Go to artist" />
+                </Button>
+              </li>
+            )}
+            {!isMobile && (
+              <CopyLinkMenuButton link={getAlbumLink(album, {absolute: true})}>
+                <Trans message="Copy album link" />
+              </CopyLinkMenuButton>
+            )}
+            <ShareMediaButton item={album} />
+            <ToggleRepostMenuButton item={album} />
+            {canEdit && (
+              <li>
+                <Button
+                  as={Link}
+                  to={`/backstage/albums/${album.id}/insights`}
+                  variant="light"
+                  className="w-full justify-start"
+                >
+                  <Trans message="Insights" />
+                </Button>
+              </li>
+            )}
+            {canEdit && (
+              <li>
+                <Button
+                  as={Link}
+                  to={`/backstage/albums/${album.id}/edit`}
+                  variant="light"
+                  className="w-full justify-start"
+                >
+                  <Trans message="Edit" />
+                </Button>
+              </li>
+            )}
+            <DeleteButton album={album} />
+          </ul>
+        </div>
+      </DialogBody>
+    </Dialog>
   );
 }
 
@@ -95,23 +118,29 @@ function DeleteButton({album}: AlbumContextMenuProps) {
   }
 
   return (
-    <ContextMenuButton
-      disabled={deleteAlbum.isPending}
-      onClick={() => {
-        closeMenu();
-        openDialog(ConfirmationDialog, {
-          isDanger: true,
-          title: <Trans message="Delete album" />,
-          body: <Trans message="Are you sure you want to delete this album?" />,
-          confirm: <Trans message="Delete" />,
-          onConfirm: () => {
-            deleteAlbum.mutate({albumId: album.id});
-          },
-        });
-      }}
-    >
-      <Trans message="Delete" />
-    </ContextMenuButton>
+    <li>
+      <Button
+        variant="light"
+        className="w-full justify-start"
+        isDisabled={deleteAlbum.isPending}
+        onPress={() => {
+          closeMenu();
+          openDialog(ConfirmationDialog, {
+            isDanger: true,
+            title: <Trans message="Delete album" />,
+            body: (
+              <Trans message="Are you sure you want to delete this album?" />
+            ),
+            confirm: <Trans message="Delete" />,
+            onConfirm: () => {
+              deleteAlbum.mutate({albumId: album.id});
+            },
+          });
+        }}
+      >
+        <Trans message="Delete" />
+      </Button>
+    </li>
   );
 }
 
