@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.0.2",
+    "@heroui/react": "^2.8.2",
+    "@heroui/theme": "^2.4.20",
     "@internationalized/date": "^3.5.0",
     "@internationalized/number": "^3.3.0",
     "@paypal/paypal-js": "^7.0.3",
