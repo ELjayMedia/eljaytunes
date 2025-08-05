@@ -164,6 +164,7 @@ if (sentryDsn && import.meta.env.PROD) {
 
 createRoot(rootEl).render(
   <HeroUIProvider>
+    {/* HeroUIProvider supplies theme and context for Hero UI components */}
     <CommonProvider router={appRouter} />
-  </HeroUIProvider>
+  </HeroUIProvider>,
 );
