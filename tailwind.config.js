@@ -7,8 +7,8 @@ const {
 
 module.exports = {
   content: [
-    './resources/client/**/*.ts*',
-    './common/foundation/resources/client/**/*.ts*',
+    './resources/client/**/*.{ts,tsx}',
+    './common/foundation/resources/client/**/*.{ts,tsx}',
     './common/foundation/resources/views/install/**/*.blade.php',
     './common/foundation/resources/views/domains/**/*.blade.php',
   ],
@@ -28,5 +28,5 @@ module.exports = {
   variants: {
     extend: {},
   },
-  plugins: [require('@tailwindcss/typography'), ...sharedPlugins(plugin)],
+  plugins: sharedPlugins(plugin),
 };
