@@ -1,59 +1,79 @@
-import {FormTextField} from '@ui/forms/input-field/text-field/text-field';
+import {Input, Switch, Flex, Textarea} from '@heroui/react';
+import {Controller, useFormContext} from 'react-hook-form';
 import {Trans} from '@ui/i18n/trans';
 import {FileUploadProvider} from '@common/uploads/uploader/file-upload-provider';
-import {FormSwitch} from '@ui/forms/toggle/switch';
 import {useTrans} from '@ui/i18n/use-trans';
 import {message} from '@ui/i18n/message';
-import {Fragment} from 'react';
 import {FormImageSelector} from '@common/uploads/components/image-selector';
 import {ImageIcon} from '@ui/icons/material/Image';
 
 export function CrupdatePlaylistFields() {
   const {trans} = useTrans();
+  const {control} = useFormContext();
   return (
-    <Fragment>
-      <div className="gap-28 md:flex">
+    <Flex direction="column" gap="24">
+      <Flex gap="28" direction={{sm: 'column', md: 'row'}}>
         <FileUploadProvider>
           <FormImageSelector
             name="image"
             diskPrefix="playlist_media"
             variant="square"
             previewSize="w-160 h-160"
-            className="mb-24 md:mb-0"
             placeholderIcon={<ImageIcon />}
             showRemoveButton
             stretchPreview
           />
         </FileUploadProvider>
-        <div className="mb-34 flex-auto">
-          <FormTextField
-            autoFocus
+        <Flex direction="column" flex="1" gap="24" mb="34">
+          <Controller
             name="name"
-            label={<Trans message="Name" />}
-            className="mb-24"
+            control={control}
+            render={({field}) => (
+              <Input {...field} autoFocus label={<Trans message="Name" />} />
+            )}
           />
-          <FormSwitch
+          <Controller
             name="collaborative"
-            description={<Trans message="Invite other users to add tracks." />}
-            className="mb-24"
-          >
-            <Trans message="Collaborative" />
-          </FormSwitch>
-          <FormSwitch
+            control={control}
+            render={({field}) => (
+              <Switch
+                isSelected={field.value}
+                onValueChange={field.onChange}
+                description={<Trans message="Invite other users to add tracks." />}
+              >
+                <Trans message="Collaborative" />
+              </Switch>
+            )}
+          />
+          <Controller
             name="public"
-            description={<Trans message="Everyone can see public playlists." />}
-          >
-            <Trans message="Public" />
-          </FormSwitch>
-        </div>
-      </div>
-      <FormTextField
+            control={control}
+            render={({field}) => (
+              <Switch
+                isSelected={field.value}
+                onValueChange={field.onChange}
+                description={<Trans message="Everyone can see public playlists." />}
+              >
+                <Trans message="Public" />
+              </Switch>
+            )}
+          />
+        </Flex>
+      </Flex>
+      <Controller
         name="description"
-        label={<Trans message="Description" />}
-        inputElementType="textarea"
-        rows={4}
-        placeholder={trans(message('Give your playlist a catchy description.'))}
+        control={control}
+        render={({field}) => (
+          <Textarea
+            {...field}
+            label={<Trans message="Description" />}
+            placeholder={trans(
+              message('Give your playlist a catchy description.'),
+            )}
+            minRows={4}
+          />
+        )}
       />
-    </Fragment>
+    </Flex>
   );
 }
