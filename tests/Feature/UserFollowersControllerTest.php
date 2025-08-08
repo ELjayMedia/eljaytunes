@@ -127,6 +127,11 @@ class UserFollowersControllerTest extends TestCase
             ->postJson("/api/v1/users/{$userB->id}/unfollow")
             ->assertOk();
 
+        $this->assertDatabaseMissing('follows', [
+            'follower_id' => $userA->id,
+            'followed_id' => $userB->id,
+        ]);
+
         $this->actingAs($userA)
             ->getJson("/api/v1/users/{$userA->id}/followed-users")
             ->assertOk()
