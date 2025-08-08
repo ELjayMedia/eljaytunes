@@ -57,6 +57,7 @@ class UserLibraryTest extends TestCase
             'likeable_id' => $track->id,
             'likeable_type' => 'track',
         ]);
+        $this->assertDatabaseCount('likes', 1);
 
         $response = $this->postJson('/api/v1/users/me/remove-from-library', [
             'likeables' => [
@@ -70,6 +71,7 @@ class UserLibraryTest extends TestCase
             'likeable_id' => $track->id,
             'likeable_type' => 'track',
         ]);
+        $this->assertDatabaseCount('likes', 0);
     }
 
     public function test_can_fetch_liked_tracks(): void
