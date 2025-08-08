@@ -7,12 +7,11 @@ use Tests\TestCase;
 
 class SubscriptionTest extends TestCase
 {
+    /** @covers \Common\Billing\Subscription::toNormalizedArray */
     public function test_to_normalized_array_returns_gateway_name()
     {
-        $subscription = Subscription::factory()->make(['gateway_name' => 'stripe']);
-
+        $subscription = new Subscription(['gateway_name' => 'stripe']);
         $normalized = $subscription->toNormalizedArray();
-
         $this->assertEquals('stripe', $normalized['name']);
     }
 }

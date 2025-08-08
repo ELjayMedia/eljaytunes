@@ -13,6 +13,7 @@ class ExampleTest extends TestCase
      *
      * @return void
      */
+    /** @coversNothing */
     public function testBasicTest()
     {
         $this->assertTrue(true);
