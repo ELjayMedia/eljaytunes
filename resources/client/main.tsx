@@ -1,9 +1,9 @@
 import './app.css';
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import {CommonProvider} from '@common/core/common-provider';
 import * as Sentry from '@sentry/react';
 import {HeroUIProvider} from '@heroui/react';
+import {App} from './App';
 import {Playlist} from '@app/web-player/playlists/playlist';
 import {Track, TRACK_MODEL} from '@app/web-player/tracks/track';
 import {ALBUM_MODEL} from '@app/web-player/albums/album';
@@ -15,7 +15,6 @@ import {UserArtist} from '@app/web-player/user-profile/user-artist';
 import {LandingPageContent} from '@app/landing-page/landing-page-content';
 import {ignoredSentryErrors} from '@common/errors/ignored-sentry-errors';
 import {FetchCustomPageResponse} from '@common/custom-page/use-custom-page';
-import {appRouter} from '@app/app-router';
 import {UseArtistResponse} from '@app/web-player/artists/requests/use-artist';
 import {GetAlbumResponse} from '@app/web-player/albums/requests/use-album';
 import {getTrackResponse} from '@app/web-player/tracks/requests/use-track';
@@ -164,7 +163,6 @@ if (sentryDsn && import.meta.env.PROD) {
 
 createRoot(rootEl).render(
   <HeroUIProvider>
-    {/* HeroUIProvider supplies theme and context for Hero UI components */}
-    <CommonProvider router={appRouter} />
+    <App />
   </HeroUIProvider>,
 );

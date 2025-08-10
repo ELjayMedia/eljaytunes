@@ -7,10 +7,9 @@ const {
 
 module.exports = {
   content: [
-    './resources/client/**/*.{ts,tsx}',
-    './common/foundation/resources/client/**/*.{ts,tsx}',
-    './common/foundation/resources/views/install/**/*.blade.php',
-    './common/foundation/resources/views/domains/**/*.blade.php',
+    './index.html',
+    './src/**/*.{ts,tsx,js,jsx}',
+    './node_modules/@heroui/**/*.{js,ts,jsx,tsx}',
   ],
   darkMode: 'class',
   theme: {
