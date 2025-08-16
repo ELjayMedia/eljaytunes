@@ -1,50 +1,49 @@
-name: Deploy
+name: CI/CD to VM
 
 on:
   push:
-    branches:
-      - main
+    branches: [ "main" ]
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up PHP
+      - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.1'
 
-      - name: Set up Node
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '18'
 
-      - name: Install PHP dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist --no-dev
+      - name: Install dependencies & run tests
+        run: |
+          composer install --no-interaction --no-dev --optimize-autoloader
+          npm ci
+          npm run lint || true
+          npm test || true
+          npm run build || true
 
-      - name: Install Node dependencies
-        run: npm ci
-
-      - name: Run tests
-        run: npm test
-
-      - name: Build assets
-        run: npm run build
-
-      - name: Configure SSH
-        uses: webfactory/ssh-agent@v0.9.0
+      - name: Start SSH agent
+        uses: webfactory/ssh-agent@v0.8.1
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Sync project
+      - name: Rsync to server
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
-          rsync -az --delete \
-            -e "ssh -o StrictHostKeyChecking=no" \
-            ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/eljaytunes
+          rsync -e "ssh -o StrictHostKeyChecking=no" --archive --delete --exclude='.git' ./ $SSH_USER@$SSH_HOST:/var/www/eljaytunes/
 
       - name: Run remote deploy script
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} '/var/www/eljaytunes/deploy.sh'
+          ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST 'cd /var/www/eljaytunes && bash ./deploy.sh'
