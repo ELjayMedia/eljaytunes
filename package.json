@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "vite --host",
+    "start": "npm run dev",
     "build": "tsc --skipLibCheck && vite build",
     "preview": "vite preview",
     "iconIndex": "node ./scripts/create-icon-index.js",
