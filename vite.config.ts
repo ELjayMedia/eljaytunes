@@ -7,7 +7,7 @@ export default defineConfig({
   root: 'resources/client',
   plugins: [
     laravel({
-      input: ['resources/client/main.tsx', 'resources/client/app.css'],
+      input: ['resources/client/index.html'],
       refresh: true,
     }),
     react(),
