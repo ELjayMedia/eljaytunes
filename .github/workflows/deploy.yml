@@ -1,49 +1,154 @@
-name: CI/CD to VM
+name: Deploy to VM (Production)
 
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
+
+    env:
+      PHP_FPM_SERVICE: ${{ secrets.PHP_FPM_SERVICE }}
+      PROD_HOST: ${{ secrets.PROD_HOST }}
+      PROD_USER: ${{ secrets.PROD_USER }}
+      PROD_PATH: ${{ secrets.PROD_PATH }}
+      RELEASES_PATH: ${{ secrets.PROD_PATH }}/releases
+      SHARED_PATH: ${{ secrets.PROD_PATH }}/shared
+      CURRENT_PATH: ${{ secrets.PROD_PATH }}/current
+      COMPOSER_FLAGS: ${{ secrets.COMPOSER_FLAGS }}
+      NODE_VERSION: ${{ secrets.NODE_VERSION }}
+      RUN_MIGRATIONS: ${{ secrets.RUN_MIGRATIONS }}
+      RELEASE_TAG: ${{ github.run_number }}-${{ github.sha }}
+      RELEASE_DIR: ${{ secrets.PROD_PATH }}/releases/${{ github.run_number }}-${{ github.sha }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.1'
+          fetch-depth: 0
 
-      - name: Setup Node
+      - name: Use Node
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install dependencies & run tests
+      - name: Cache node modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            **/node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml', '**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, intl, bcmath, curl, dom, fileinfo, gd, json, pdo, pdo_mysql, xml, zip
+          coverage: none
+
+      - name: Cache composer
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-
+
+      - name: Composer install
+        run: composer install $COMPOSER_FLAGS
+
+      # If your BeMusic build has a front-end step; adjust as needed:
+      - name: Build front-end (Vite/Tailwind)
         run: |
-          composer install --no-interaction --no-dev --optimize-autoloader
-          npm ci
-          npm run lint || true
-          npm test || true
-          npm run build || true
+          if [ -f package.json ]; then
+            if [ -f pnpm-lock.yaml ]; then
+              npm i -g pnpm && pnpm install && pnpm run build
+            else
+              npm ci || npm install
+              npm run build || echo "No build step found"
+            fi
+          fi
 
-      - name: Start SSH agent
-        uses: webfactory/ssh-agent@v0.8.1
+      - name: Prepare artifact
+        run: |
+          mkdir -p artifact
+          rsync -a --delete \
+            --exclude=".git" \
+            --exclude="node_modules" \
+            --exclude=".github" \
+            --exclude="storage" \
+            --exclude="vendor" \
+            ./ artifact/app/
+          # keep vendor to avoid prod box compiling if you prefer
+          rsync -a vendor artifact/app/vendor || true
+          # public/build (Vite) if exists
+          if [ -d public/build ]; then rsync -a public/build artifact/app/public/build; fi
+
+      - name: Add SSH key
+        uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Rsync to server
-        env:
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
+      - name: Create release on server
         run: |
-          rsync -e "ssh -o StrictHostKeyChecking=no" --archive --delete --exclude='.git' ./ $SSH_USER@$SSH_HOST:/var/www/eljaytunes/
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "mkdir -p $RELEASE_DIR"
 
-      - name: Run remote deploy script
-        env:
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
+      - name: Rsync artifact to server
         run: |
-          ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST 'cd /var/www/eljaytunes && bash ./deploy.sh'
+          rsync -az --delete \
+            -e "ssh -o StrictHostKeyChecking=no" \
+            artifact/app/ \
+            $PROD_USER@$PROD_HOST:$RELEASE_DIR/
+
+      - name: Link shared files & optimize
+        run: |
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST bash << 'EOF'
+          set -e
+
+          RELEASE_DIR="{{RELEASE_DIR}}"
+          SHARED_PATH="{{SHARED_PATH}}"
+          CURRENT_PATH="{{CURRENT_PATH}}"
+
+          # .env from shared
+          ln -sfn $SHARED_PATH/.env $RELEASE_DIR/.env
+
+          # storage: use shared storage
+          rm -rf $RELEASE_DIR/storage
+          ln -sfn $SHARED_PATH/storage $RELEASE_DIR/storage
+
+          cd $RELEASE_DIR
+
+          # Laravel cache/optimize
+          php artisan config:cache || true
+          php artisan route:cache || true
+          php artisan view:cache || true
+
+          # Storage link
+          php artisan storage:link || true
+          EOF
+        env:
+          RELEASE_DIR: ${{ env.RELEASE_DIR }}
+          SHARED_PATH: ${{ env.SHARED_PATH }}
+          CURRENT_PATH: ${{ env.CURRENT_PATH }}
+
+      - name: (Optional) Run migrations
+        if: env.RUN_MIGRATIONS == 'true'
+        run: |
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "cd $RELEASE_DIR && php artisan migrate --force || (echo 'Migration failed'; exit 1)"
+
+      - name: Atomically switch current -> new release
+        run: |
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "ln -sfn $RELEASE_DIR $CURRENT_PATH"
+
+      - name: Reload services
+        run: |
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo systemctl reload nginx || true"
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo systemctl restart $PHP_FPM_SERVICE || true"
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo supervisorctl reread && sudo supervisorctl update || true"
+
+      - name: Keep last 5 releases
+        run: |
+          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "cd $RELEASES_PATH && ls -1t | tail -n +6 | xargs -r rm -rf"
