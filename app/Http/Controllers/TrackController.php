@@ -14,6 +14,9 @@ class TrackController extends BaseController
     public function __construct(
         protected Track $track,
         protected Request $request,
+        protected PaginateTracks $paginateTracks,
+        protected CrupdateTrack $crupdateTrack,
+        protected DeleteTracks $deleteTracks,
     ) {
     }
 
@@ -21,7 +24,7 @@ class TrackController extends BaseController
     {
         $this->authorize('index', Track::class);
 
-        $pagination = App(PaginateTracks::class)->execute(
+        $pagination = $this->paginateTracks->execute(
             $this->request->all(),
         );
 
@@ -47,7 +50,7 @@ class TrackController extends BaseController
     {
         $this->authorize('store', Track::class);
 
-        $track = app(CrupdateTrack::class)->execute(
+        $track = $this->crupdateTrack->execute(
             $request->all(),
             null,
             $request->get('album'),
@@ -62,7 +65,7 @@ class TrackController extends BaseController
 
         $this->authorize('update', $track);
 
-        $track = app(CrupdateTrack::class)->execute(
+        $track = $this->crupdateTrack->execute(
             $request->all(),
             $track,
             $request->get('album'),
@@ -76,7 +79,7 @@ class TrackController extends BaseController
         $trackIds = explode(',', $ids);
         $this->authorize('destroy', [Track::class, $trackIds]);
 
-        app(DeleteTracks::class)->execute($trackIds);
+        $this->deleteTracks->execute($trackIds);
 
         return $this->success();
     }
