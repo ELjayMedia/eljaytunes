@@ -102,7 +102,16 @@ jobs:
             -e "ssh -o StrictHostKeyChecking=no" \
             artifact/app/ \
             $PROD_USER@$PROD_HOST:$RELEASE_DIR/
-
+      - name: Link shared defaults into release
+        run: |
+          ssh $PROD_USER@$PROD_HOST "
+            set -e
+            mkdir -p '$SHARED_PATH/common/resources/defaults'
+            [ -f '$SHARED_PATH/common/resources/defaults/lorem.html' ] || echo '<!doctype html><p>placeholder</p>' > '$SHARED_PATH/common/resources/defaults/lorem.html'
+            mkdir -p '$RELEASE_DIR/common/resources'
+            rm -rf '$RELEASE_DIR/common/resources/defaults'
+            ln -sfn '$SHARED_PATH/common/resources/defaults' '$RELEASE_DIR/common/resources/defaults'
+          "
       - name: Link shared files & optimize
         run: |
           ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST bash << 'EOF'
