@@ -1,5 +1,5 @@
 import './app.css';
-import React from 'react';
+import React, {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import * as Sentry from '@sentry/react';
 import {HeroUIProvider} from '@heroui/react';
@@ -162,7 +162,9 @@ if (sentryDsn && import.meta.env.PROD) {
 }
 
 createRoot(rootEl).render(
-  <HeroUIProvider>
-    <App />
-  </HeroUIProvider>,
+  <StrictMode>
+    <HeroUIProvider>
+      <App />
+    </HeroUIProvider>
+  </StrictMode>,
 );
