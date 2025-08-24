@@ -47,17 +47,18 @@ class Track extends BaseModel
 
     protected $appends = ['model_type'];
 
-    public function __construct(array $attributes = [])
+    public function toArray(): array
     {
-        parent::__construct($attributes);
+        $array = parent::toArray();
 
         if (
             !requestIsFromFrontend() &&
             !Auth::user()?->hasPermission('admin')
         ) {
-            $this->hidden[] = 'src';
-            $this->hidden[] = 'spotify_popularity';
+            unset($array['src'], $array['spotify_popularity']);
         }
+
+        return $array;
     }
 
     public function likes(): BelongsToMany
