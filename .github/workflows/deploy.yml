@@ -94,50 +94,83 @@ jobs:
 
       - name: Create release on server
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "mkdir -p $RELEASE_DIR"
+          for attempt in {1..3}; do
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "set -euo pipefail; mkdir -p $RELEASE_DIR"; then
+              break
+            elif [ $attempt -lt 3 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              exit 1
+            fi
+          done
 
       - name: Rsync artifact to server
         run: |
-          rsync -az --delete \
-            -e "ssh -o StrictHostKeyChecking=no" \
-            artifact/app/ \
-            $PROD_USER@$PROD_HOST:$RELEASE_DIR/
+          for attempt in {1..5}; do
+            if rsync -az --delete \
+              -e "ssh -o StrictHostKeyChecking=no" \
+              artifact/app/ \
+              $PROD_USER@$PROD_HOST:$RELEASE_DIR/; then
+              break
+            elif [ $attempt -lt 5 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              exit 1
+            fi
+          done
       - name: Link shared defaults into release
         run: |
-          ssh $PROD_USER@$PROD_HOST "
-            set -e
-            mkdir -p '$SHARED_PATH/common/resources/defaults'
-            [ -f '$SHARED_PATH/common/resources/defaults/lorem.html' ] || echo '<!doctype html><p>placeholder</p>' > '$SHARED_PATH/common/resources/defaults/lorem.html'
-            mkdir -p '$RELEASE_DIR/common/resources'
-            rm -rf '$RELEASE_DIR/common/resources/defaults'
-            ln -sfn '$SHARED_PATH/common/resources/defaults' '$RELEASE_DIR/common/resources/defaults'
-          "
+          for attempt in {1..3}; do
+            if ssh $PROD_USER@$PROD_HOST "
+              set -euo pipefail
+              mkdir -p '$SHARED_PATH/common/resources/defaults'
+              [ -f '$SHARED_PATH/common/resources/defaults/lorem.html' ] || echo '<!doctype html><p>placeholder</p>' > '$SHARED_PATH/common/resources/defaults/lorem.html'
+              mkdir -p '$RELEASE_DIR/common/resources'
+              rm -rf '$RELEASE_DIR/common/resources/defaults'
+              ln -sfn '$SHARED_PATH/common/resources/defaults' '$RELEASE_DIR/common/resources/defaults'
+            "; then
+              break
+            elif [ $attempt -lt 3 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              exit 1
+            fi
+          done
       - name: Link shared files & optimize
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST bash << 'EOF'
-          set -e
+          for attempt in {1..3}; do
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST bash <<'EOF'
+set -euo pipefail
 
-          RELEASE_DIR="{{RELEASE_DIR}}"
-          SHARED_PATH="{{SHARED_PATH}}"
-          CURRENT_PATH="{{CURRENT_PATH}}"
+RELEASE_DIR="{{RELEASE_DIR}}"
+SHARED_PATH="{{SHARED_PATH}}"
+CURRENT_PATH="{{CURRENT_PATH}}"
 
-          # .env from shared
-          ln -sfn $SHARED_PATH/.env $RELEASE_DIR/.env
+# .env from shared
+ln -sfn $SHARED_PATH/.env $RELEASE_DIR/.env
 
-          # storage: use shared storage
-          rm -rf $RELEASE_DIR/storage
-          ln -sfn $SHARED_PATH/storage $RELEASE_DIR/storage
+# storage: use shared storage
+rm -rf $RELEASE_DIR/storage
+ln -sfn $SHARED_PATH/storage $RELEASE_DIR/storage
 
-          cd $RELEASE_DIR
+cd $RELEASE_DIR
 
-          # Laravel cache/optimize
-          php artisan config:cache || true
-          php artisan route:cache || true
-          php artisan view:cache || true
+# Laravel cache/optimize
+php artisan config:cache || true
+php artisan route:cache || true
+php artisan view:cache || true
 
-          # Storage link
-          php artisan storage:link || true
-          EOF
+# Storage link
+php artisan storage:link || true
+EOF
+            then
+              break
+            elif [ $attempt -lt 3 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              exit 1
+            fi
+          done
         env:
           RELEASE_DIR: ${{ env.RELEASE_DIR }}
           SHARED_PATH: ${{ env.SHARED_PATH }}
@@ -146,18 +179,49 @@ jobs:
       - name: (Optional) Run migrations
         if: env.RUN_MIGRATIONS == 'true'
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "cd $RELEASE_DIR && php artisan migrate --force || (echo 'Migration failed'; exit 1)"
+          for attempt in {1..3}; do
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "set -euo pipefail; cd $RELEASE_DIR && php artisan migrate --force"; then
+              break
+            elif [ $attempt -lt 3 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              echo 'Migration failed'
+              exit 1
+            fi
+          done
 
       - name: Atomically switch current -> new release
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "ln -sfn $RELEASE_DIR $CURRENT_PATH"
+          for attempt in {1..3}; do
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "set -euo pipefail; ln -sfn $RELEASE_DIR $CURRENT_PATH"; then
+              break
+            elif [ $attempt -lt 3 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              exit 1
+            fi
+          done
 
       - name: Reload services
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo systemctl reload nginx || true"
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo systemctl restart $PHP_FPM_SERVICE || true"
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo supervisorctl reread && sudo supervisorctl update || true"
+          for attempt in {1..3}; do
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "set -euo pipefail; sudo systemctl reload nginx || true; sudo systemctl restart $PHP_FPM_SERVICE || true; sudo supervisorctl reread && sudo supervisorctl update || true"; then
+              break
+            elif [ $attempt -lt 3 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              exit 1
+            fi
+          done
 
       - name: Keep last 5 releases
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "cd $RELEASES_PATH && ls -1t | tail -n +6 | xargs -r rm -rf"
+          for attempt in {1..3}; do
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "set -euo pipefail; cd $RELEASES_PATH && ls -1t | tail -n +6 | xargs -r rm -rf"; then
+              break
+            elif [ $attempt -lt 3 ]; then
+              sleep $((2**(attempt-1)))
+            else
+              exit 1
+            fi
+          done
