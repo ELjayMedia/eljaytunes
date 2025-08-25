@@ -92,14 +92,20 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
+      - name: Add remote host to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$PROD_HOST" >> ~/.ssh/known_hosts || true
+          chmod 644 ~/.ssh/known_hosts
+
       - name: Create release on server
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "mkdir -p $RELEASE_DIR"
+          ssh $PROD_USER@$PROD_HOST "mkdir -p $RELEASE_DIR"
 
       - name: Rsync artifact to server
         run: |
           rsync -az --delete \
-            -e "ssh -o StrictHostKeyChecking=no" \
+            -e "ssh" \
             artifact/app/ \
             $PROD_USER@$PROD_HOST:$RELEASE_DIR/
       - name: Link shared defaults into release
@@ -114,7 +120,7 @@ jobs:
           "
       - name: Link shared files & optimize
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST bash << 'EOF'
+          ssh $PROD_USER@$PROD_HOST bash << 'EOF'
           set -e
 
           RELEASE_DIR="{{RELEASE_DIR}}"
@@ -146,18 +152,18 @@ jobs:
       - name: (Optional) Run migrations
         if: env.RUN_MIGRATIONS == 'true'
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "cd $RELEASE_DIR && php artisan migrate --force || (echo 'Migration failed'; exit 1)"
+          ssh $PROD_USER@$PROD_HOST "cd $RELEASE_DIR && php artisan migrate --force || (echo 'Migration failed'; exit 1)"
 
       - name: Atomically switch current -> new release
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "ln -sfn $RELEASE_DIR $CURRENT_PATH"
+          ssh $PROD_USER@$PROD_HOST "ln -sfn $RELEASE_DIR $CURRENT_PATH"
 
       - name: Reload services
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo systemctl reload nginx || true"
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo systemctl restart $PHP_FPM_SERVICE || true"
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "sudo supervisorctl reread && sudo supervisorctl update || true"
+          ssh $PROD_USER@$PROD_HOST "sudo systemctl reload nginx || true"
+          ssh $PROD_USER@$PROD_HOST "sudo systemctl restart $PHP_FPM_SERVICE || true"
+          ssh $PROD_USER@$PROD_HOST "sudo supervisorctl reread && sudo supervisorctl update || true"
 
       - name: Keep last 5 releases
         run: |
-          ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "cd $RELEASES_PATH && ls -1t | tail -n +6 | xargs -r rm -rf"
+          ssh $PROD_USER@$PROD_HOST "cd $RELEASES_PATH && ls -1t | tail -n +6 | xargs -r rm -rf"
