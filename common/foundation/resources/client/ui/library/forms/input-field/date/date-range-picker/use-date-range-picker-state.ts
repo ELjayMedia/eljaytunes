@@ -85,18 +85,22 @@ export function useDateRangePickerState(
       let end = range.end;
 
       // make sure start date is after min date and before max date/range end
-      if (min) {
-        start = maxDate(start, min);
+      if (min != null) {
+        start = (maxDate(start, min) ?? start) as ZonedDateTime;
       }
-      const startMax = max ? minDate(max, end) : end;
-      start = minDate(start, startMax);
+      const startMax = (max != null
+        ? minDate(max, end) ?? end
+        : end) as ZonedDateTime;
+      start = (minDate(start, startMax) ?? start) as ZonedDateTime;
 
       // make sure end date is after min date/range start and before max date
-      const endMin = min ? maxDate(min, start) : start;
-      end = maxDate(end, endMin);
+      const endMin = (min != null
+        ? maxDate(min, start) ?? start
+        : start) as ZonedDateTime;
+      end = (maxDate(end, endMin) ?? end) as ZonedDateTime;
 
-      if (max) {
-        end = minDate(end, max);
+      if (max != null) {
+        end = (minDate(end, max) ?? end) as ZonedDateTime;
       }
 
       return {

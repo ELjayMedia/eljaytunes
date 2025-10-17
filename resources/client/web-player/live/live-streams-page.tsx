@@ -14,17 +14,18 @@ interface Response {
 }
 
 export function LiveStreamsPage() {
-  const {data, isLoading} = useQuery(['livestreams'], () =>
-    apiClient.get<Response>('livestreams').then(r => r.data)
-  );
+  const {data, isLoading} = useQuery<Response>({
+    queryKey: ['livestreams'],
+    queryFn: () => apiClient.get<Response>('livestreams').then(r => r.data),
+  });
 
   if (isLoading || !data) {
     return <div className="p-24">Loading...</div>;
   }
 
   return (
-    <div className="p-24 space-y-24">
-      {data.livestreams.map(stream => (
+    <div className="space-y-24 p-24">
+      {data.livestreams.map((stream: LiveStream) => (
         <div key={stream.id}>
           <h2 className="text-lg font-semibold mb-8">{stream.title}</h2>
           <video src={stream.stream_url} controls className="w-full" />

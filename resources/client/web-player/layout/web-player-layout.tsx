@@ -10,7 +10,7 @@ import {MobilePlayerControls} from '@app/web-player/player-controls/mobile-playe
 import {DesktopPlayerControls} from '@app/web-player/player-controls/desktop-player-controls';
 import {PlayerOverlay} from '@app/web-player/overlay/player-overlay';
 import {PlayerNavbar} from '@app/web-player/layout/player-navbar';
-import {Container, Flex, Grid} from '@heroui/react';
+import clsx from 'clsx';
 
 export function WebPlayerLayout() {
   const {player} = useSettings();
@@ -20,26 +20,28 @@ export function WebPlayerLayout() {
 
   return (
     <PlayerContext id="web-player" options={playerStoreOptions}>
-      <Container>
-        <PlayerNavbar sm={{display: 'none'}} md={{display: 'block'}} />
-        <Flex>
-          <Flex as="aside" sm={{display: 'none'}} md={{display: 'flex'}}>
+      <div className="flex min-h-screen flex-col px-16 md:px-24">
+        <PlayerNavbar className="hidden md:block" />
+        <div className="flex">
+          <aside className="hidden md:flex">
             <Sidenav />
-          </Flex>
-          <Grid as="div" flex="1">
+          </aside>
+          <div className="flex-1">
             <Main />
-          </Grid>
-          <Flex
-            as="aside"
-            sm={{display: 'none'}}
-            md={{display: hideQueue ? 'none' : 'flex'}}
+          </div>
+          <aside
+            className={clsx('hidden md:flex', hideQueue && 'md:hidden')}
           >
             <QueueSidenav />
-          </Flex>
-        </Flex>
-        <MobilePlayerControls sm={{display: 'block'}} md={{display: 'none'}} />
-        <DesktopPlayerControls sm={{display: 'none'}} md={{display: 'block'}} />
-      </Container>
+          </aside>
+        </div>
+        <div className="md:hidden">
+          <MobilePlayerControls />
+        </div>
+        <div className="hidden md:block">
+          <DesktopPlayerControls />
+        </div>
+      </div>
       <PlayerOverlay />
     </PlayerContext>
   );
@@ -47,22 +49,12 @@ export function WebPlayerLayout() {
 
 function Main() {
   return (
-    <Flex
-      as="main"
-      position="relative"
-      overflowX="hidden"
-      className="stable-scrollbar"
-      h={{sm: '100vh', md: 'auto'}}
-      pb={{sm: '124', md: '0'}}
+    <main
+      className="stable-scrollbar relative flex h-screen flex-col overflow-x-hidden pb-[124px] md:h-auto md:pb-0"
     >
-      <Container
-        className="web-player-container"
-        mx="auto"
-        minH="100%"
-        p={{sm: '16', md: '30'}}
-      >
+      <div className="web-player-container mx-auto min-h-full w-full p-4 md:p-[30px]">
         <Outlet />
-      </Container>
-    </Flex>
+      </div>
+    </main>
   );
 }

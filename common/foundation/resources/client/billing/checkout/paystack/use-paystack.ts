@@ -13,21 +13,21 @@ export function usePaystack({productId, priceId}: UsePaystackProps) {
   const {data} = useProducts();
   const paystackLoadStarted = useRef(false);
   const [paystackIsLoaded, setPaystackIsLoaded] = useState(false);
-  const {
-    base_url,
-    billing: {
-      paystack: {enable: paystackEnabled, public_key} = {enable: false},
-    },
-  } = useSettings();
+  const {base_url: baseUrl, billing} = useSettings();
+  const paystackConfig = billing?.paystack as
+    | {enable?: boolean; public_key?: string}
+    | undefined;
+  const paystackEnabled = paystackConfig?.enable ?? false;
+  const publicKey = paystackConfig?.public_key;
 
   useEffect(() => {
-    if (!paystackEnabled || !public_key || paystackLoadStarted.current) return;
+    if (!paystackEnabled || !publicKey || paystackLoadStarted.current) return;
     const script = document.createElement('script');
     script.src = 'https://js.paystack.co/v1/inline.js';
     script.onload = () => setPaystackIsLoaded(true);
     document.body.appendChild(script);
     paystackLoadStarted.current = true;
-  }, [public_key, paystackEnabled]);
+  }, [publicKey, paystackEnabled]);
 
   const openPaystack = () => {
     if (
@@ -43,12 +43,12 @@ export function usePaystack({productId, priceId}: UsePaystackProps) {
     const amount = price ? Math.round(price.amount * 100) : 0;
 
     const handler = (window as any).PaystackPop?.setup({
-      key: public_key,
+      key: publicKey,
       email: user?.email,
       amount,
       currency: price?.currency,
       callback: (response: any) => {
-        window.location.href = `${base_url}/checkout/${productId}/${priceId}/paystack/done?reference=${response.reference}&status=success`;
+        window.location.href = `${baseUrl}/checkout/${productId}/${priceId}/paystack/done?reference=${response.reference}&status=success`;
       },
       onClose: () => {},
     });
@@ -57,6 +57,6 @@ export function usePaystack({productId, priceId}: UsePaystackProps) {
 
   return {
     openPaystack,
-    paystackIsEnabled: public_key != null && paystackEnabled,
+    paystackIsEnabled: publicKey != null && paystackEnabled,
   };
 }
