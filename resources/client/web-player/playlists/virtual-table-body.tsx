@@ -5,7 +5,7 @@ import {TableBodyProps} from '@common/ui/tables/table';
 import {getScrollParent} from '@react-aria/utils';
 import {TableContext} from '@common/ui/tables/table-context';
 import {InfiniteScrollSentinel} from '@common/ui/infinite-scroll/infinite-scroll-sentinel';
-import {UseInfiniteQueryResult} from '@tanstack/react-query/src/types';
+import {UseInfiniteQueryResult} from '@tanstack/react-query';
 
 interface VirtualTableBodyProps extends TableBodyProps {
   totalItems?: number;
@@ -98,8 +98,8 @@ function VirtualizedBody({renderRowAs, placeholderRowCount, query}: BodyProps) {
     estimateSize: () => 48,
     // getScrollElement: () => scrollableRef.current,
     observeElementOffset: (instance, cb) => {
-      return observeElementOffset(instance, offset => {
-        cb(offset - scrollOffset.current);
+      return observeElementOffset(instance, (offset, isScrolling) => {
+        cb(offset - scrollOffset.current, isScrolling);
       });
     },
   });

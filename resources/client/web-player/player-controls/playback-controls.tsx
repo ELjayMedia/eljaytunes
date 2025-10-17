@@ -1,5 +1,5 @@
 import {MainSeekbar} from '@app/web-player/player-controls/seekbar/main-seekbar';
-import {Button, Flex} from '@heroui/react';
+import {Button} from '@heroui/react';
 import {usePlayerStore} from '@common/player/hooks/use-player-store';
 import {usePlayerActions} from '@common/player/hooks/use-player-actions';
 import {MediaPlayIcon} from '@ui/icons/media/media-play';
@@ -34,12 +34,7 @@ function PlaybackButtons() {
   const repeating = usePlayerStore(s => s.repeat);
 
   return (
-    <Flex
-      gap={6}
-      justify="center"
-      align="center"
-      mb={{'@initial': 20, '@md': 0}}
-    >
+    <div className="mb-5 flex items-center justify-center gap-6 md:mb-0">
       <Tooltip
         label={
           isShuffling ? (
@@ -53,7 +48,7 @@ function PlaybackButtons() {
         <Button
           isIconOnly
           variant="light"
-          size={{'@initial': 'md', '@md': 'sm'}}
+          size="sm"
           color={isShuffling ? 'primary' : 'default'}
           disabled={!playerReady}
           onPress={() => player.toggleShuffling()}
@@ -83,7 +78,7 @@ function PlaybackButtons() {
           <Button
             isIconOnly
             color="primary"
-            size={{'@initial': 'lg', '@md': 'md'}}
+            size="lg"
             disabled={!playerReady}
             onPress={() => {
               if (isPlaying) {
@@ -121,7 +116,7 @@ function PlaybackButtons() {
         <Button
           isIconOnly
           variant="light"
-          size={{'@initial': 'md', '@md': 'sm'}}
+          size="sm"
           color={repeating ? 'primary' : 'default'}
           disabled={!playerReady}
           onPress={() => player.toggleRepeatMode()}
@@ -129,6 +124,6 @@ function PlaybackButtons() {
           {repeating === 'one' ? <MediaRepeatOnIcon /> : <MediaRepeatIcon />}
         </Button>
       </Tooltip>
-    </Flex>
+    </div>
   );
 }
