@@ -1,51 +1,71 @@
 .ProseMirror {
-  @apply outline-none min-h-inherit;
+  outline: none;
+  min-height: inherit;
 }
 
 .ProseMirror img.ProseMirror-selectednode,
 .ProseMirror iframe.ProseMirror-selectednode {
-  @apply ring-primary-light rounded;
+  border-radius: 0.25rem;
+  outline: 2px solid rgb(var(--be-primary-light) / 1);
+  outline-offset: 2px;
 }
 
 .prose [data-indent='1'] {
-  @apply pl-20;
+  padding-left: 5rem;
 }
 .prose [data-indent='2'] {
-  @apply pl-40;
+  padding-left: 10rem;
 }
 .prose [data-indent='3'] {
-  @apply pl-60;
+  padding-left: 15rem;
 }
 .prose [data-indent='4'] {
-  @apply pl-80;
+  padding-left: 20rem;
 }
 .prose [data-indent='5'] {
-  @apply pl-100;
+  padding-left: 25rem;
 }
 .prose [data-indent='6'] {
-  @apply pl-128;
+  padding-left: 32rem;
 }
 
 .prose iframe {
-  @apply w-full aspect-video;
+  width: 100%;
+  aspect-ratio: 16 / 9;
 }
 
 .info-block {
-  @apply text-base bg-positive/hover border-l border-l-4 border-l-positive/20 break-words rounded my-32 p-14 max-w-full border-l-4 border-l-positive;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  background-color: rgba(34, 197, 94, 0.9);
+  border-left: 4px solid rgba(34, 197, 94, 0.2);
+  overflow-wrap: break-word;
+  border-radius: 0.25rem;
+  margin-top: 8rem;
+  margin-bottom: 8rem;
+  padding: 3.5rem;
+  max-width: 100%;
+  border-left-color: #22c55e;
 }
 
 .info-block .title {
-  @apply font-medium text-base text-[#43484d];
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #43484d;
 }
 
 .info-block.important {
-  @apply bg-[#f3a432]/hover border-l-[#f3a432];
+  background-color: rgba(243, 164, 50, 0.9);
+  border-left-color: #f3a432;
 }
 
 .info-block.warning {
-  @apply bg-danger/hover border-l-danger;
+  background-color: rgba(239, 68, 68, 0.9);
+  border-left-color: #ef4444;
 }
 
 .info-block p {
-  @apply mt-6 mb-0;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
 }
