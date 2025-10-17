@@ -6,7 +6,10 @@
 @tailwind utilities;
 
 .player-overlay-bg {
-  background-image: linear-gradient(theme('colors.background'), theme('colors.background-alt') 85%);
+  background-image: linear-gradient(
+    rgb(var(--be-background) / 1),
+    rgb(var(--be-background-alt) / 1) 85%
+  );
 }
 
 .content-carousel {
@@ -37,7 +40,11 @@
 }
 
 .landing-container {
-  @apply px-24 mx-auto relative;
+  padding-left: 6rem;
+  padding-right: 6rem;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
 }
 
 @media screen and (min-width: 768px) {
