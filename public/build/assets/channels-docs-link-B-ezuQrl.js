@@ -1,0 +1,1 @@
+import{j as e}from"./main-nvh-pAub.js";import{a as n}from"./admin-config-Cgo5uOd5.js";import{D as i}from"./settings-links-Dnbd0Ij3.js";function m({className:o,hash:s,variant:r}){if(!n.pages.channels)return null;const a=s?`${n.pages.channels}#${s}`:n.pages.channels;return e.jsx(i,{link:a,className:o,variant:r})}export{m as C};

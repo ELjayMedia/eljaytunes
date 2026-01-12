@@ -1,0 +1,1 @@
+import{M as s}from"./main-nvh-pAub.js";import{a as t}from"./track-form-3toaBY4w.js";function u({onTrackCreated:e,defaultValues:o}={}){const r=s({defaultValues:o}),a=t(r,{onSuccess:e});return{form:r,createTrack:a}}export{u};
