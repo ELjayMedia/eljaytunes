@@ -1,12 +1,12 @@
 <?php namespace App\Services\Providers\Spotify;
 
 use App\Services\Providers\ContentProvider;
-use App\Services\Providers\SaveOrUpdate;
+use App\Services\Providers\UpsertsDataIntoDB;
 use Illuminate\Support\Collection;
 
 class SpotifyNewAlbums implements ContentProvider
 {
-    use SaveOrUpdate;
+    use UpsertsDataIntoDB;
 
     public function getContent(): Collection
     {
@@ -15,8 +15,8 @@ class SpotifyNewAlbums implements ContentProvider
         $response = app(SpotifyHttpClient::class)->get(
             'browse/new-releases?country=US&limit=40',
         );
-        $spotifyAlbums = $this->spotifyArtist->getFullAlbums(
-            $response['albums'],
+        $spotifyAlbums = app(SpotifyArtist::class)->getFullAlbums(
+            $response['albums']['items'],
         );
 
         return (new SaveMultipleSpotifyAlbums())->execute(

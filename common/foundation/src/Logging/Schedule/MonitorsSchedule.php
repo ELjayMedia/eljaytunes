@@ -2,6 +2,7 @@
 
 namespace Common\Logging\Schedule;
 
+use App\Conversations\Email\Commands\ImportEmailsViaImap;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Artisan;
@@ -33,16 +34,24 @@ trait MonitorsSchedule
                     $artisanIndex = $commandParts->search(
                         fn($str) => trim($str, '\'"') === 'artisan',
                     );
-                    $signature = $commandParts->get($artisanIndex + 1);
+                    $signatureWithoutArguments = $commandParts->get(
+                        $artisanIndex + 1,
+                    );
+                    $signature = $commandParts
+                        ->slice($artisanIndex + 1)
+                        ->implode(' ');
 
-                    $namespace = get_class(Artisan::all()[$signature]);
+                    $namespace = get_class(
+                        Artisan::all()[$signatureWithoutArguments],
+                    );
                 } else {
                     $namespace = $event->description;
+                    $signature = $namespace;
                 }
 
                 // check if command already ran with the same signature and exit code in the last hour
                 $lastLogItem = ScheduleLogItem::query()
-                    ->where('command', $namespace)
+                    ->where('command', $signature)
                     ->when(
                         // only keep one log item of ScheduleHealthCommand
                         $namespace !== ScheduleHealthCommand::class,
@@ -55,12 +64,14 @@ trait MonitorsSchedule
                     ->first();
 
                 $data = [
-                    'command' => $namespace,
+                    'command' => $signature,
                     'output' => trim($output->limit(1000)->toString(), "\n"),
                     'exit_code' => $event->exitCode,
-                    'duration' => $stopwatch
-                        ->getEvent($event->command ?? $event->description)
-                        ->getDuration(),
+                    'duration' => abs(
+                        $stopwatch
+                            ->getEvent($event->command ?? $event->description)
+                            ->getDuration(),
+                    ),
                 ];
 
                 if ($lastLogItem) {

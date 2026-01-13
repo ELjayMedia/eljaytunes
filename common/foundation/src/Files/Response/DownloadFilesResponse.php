@@ -17,8 +17,7 @@ class DownloadFilesResponse
 
     public function __construct(
         protected FileResponseFactory $fileResponseFactory,
-    ) {
-    }
+    ) {}
 
     /**
      * @param Collection|FileEntry[] $entries

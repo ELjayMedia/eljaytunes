@@ -1,4 +1,18 @@
-import React, {
+import {
+  FetchInsightsReportResponse,
+  InsightsReportMetric,
+  useInsightsReport,
+} from '@app/admin/reports/requests/use-insights-report';
+import {TopModelsChartLayout} from '@app/admin/reports/top-models-chart-layout';
+import {GeoChart} from '@common/admin/analytics/geo-chart/geo-chart';
+import {BaseChartProps} from '@common/charts/base-chart';
+import {LineChart} from '@common/charts/line-chart';
+import {PolarAreaChart} from '@common/charts/polar-area-chart';
+import {UseQueryResult} from '@tanstack/react-query';
+import {DateRangeValue} from '@ui/forms/input-field/date/date-range-picker/date-range-value';
+import {FormattedNumber} from '@ui/i18n/formatted-number';
+import {Trans} from '@ui/i18n/trans';
+import {
   cloneElement,
   Fragment,
   ReactElement,
@@ -6,20 +20,6 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {LineChart} from '@common/charts/line-chart';
-import {Trans} from '@ui/i18n/trans';
-import {FormattedNumber} from '@ui/i18n/formatted-number';
-import {PolarAreaChart} from '@common/charts/polar-area-chart';
-import {GeoChart} from '@common/admin/analytics/geo-chart/geo-chart';
-import {BaseChartProps} from '@common/charts/base-chart';
-import {DateRangeValue} from '@ui/forms/input-field/date/date-range-picker/date-range-value';
-import {UseQueryResult} from '@tanstack/react-query';
-import {
-  FetchInsightsReportResponse,
-  InsightsReportMetric,
-  useInsightsReport,
-} from '@app/admin/reports/requests/use-insights-report';
-import {TopModelsChartLayout} from '@app/admin/reports/top-models-chart-layout';
 
 export interface InsightsReportChartsProps {
   showTracks?: boolean;
@@ -113,7 +113,7 @@ function AsyncChart({children, metric, model, dateRange}: AsyncChartProps) {
     {isEnabled},
   );
   const chart = typeof children === 'function' ? children(query) : children;
-  const observerRef = useRef<IntersectionObserver>();
+  const observerRef = useRef<IntersectionObserver>(null);
 
   const contentRef = useCallback((el: HTMLDivElement | null) => {
     if (el) {
@@ -122,7 +122,7 @@ function AsyncChart({children, metric, model, dateRange}: AsyncChartProps) {
           if (e.isIntersecting) {
             setIsEnabled(true);
             observerRef.current?.disconnect();
-            observerRef.current = undefined;
+            observerRef.current = null;
           }
         },
         {threshold: 0.1}, // if only header is visible, don't load

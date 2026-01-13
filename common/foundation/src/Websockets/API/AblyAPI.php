@@ -31,7 +31,9 @@ class AblyAPI extends WebsocketProviderAPI
 
     protected function getClient(): PendingRequest
     {
-        $parts = explode(':', config('broadcasting.connections.ably.key'));
-        return parent::getClient()->withBasicAuth($parts[0], $parts[1]);
+        return parent::getClient()->withBasicAuth(
+            config('broadcasting.connections.ably.key'),
+            config('broadcasting.connections.ably.secret'),
+        );
     }
 }

@@ -1,5 +1,3 @@
-import {useControlledState} from '@react-stately/utils';
-import {HTMLAttributes, useCallback, useState} from 'react';
 import {
   CalendarDate,
   DateValue,
@@ -12,16 +10,18 @@ import {
   toCalendarDate,
   ZonedDateTime,
 } from '@internationalized/date';
+import {useControlledState} from '@react-stately/utils';
+import {toSafeZoned} from '@ui/i18n/to-safe-zoned';
+import {useCurrentDateTime} from '@ui/i18n/use-current-date-time';
+import {endOfDay} from '@ui/utils/date/end-of-day';
+import {startOfDay} from '@ui/utils/date/start-of-day';
+import {HTMLAttributes, useCallback, useState} from 'react';
 import {
   BaseDatePickerState,
   DatePickerValueProps,
 } from '../date-picker/use-date-picker-state';
-import {DateRangeValue} from './date-range-value';
 import {useBaseDatePickerState} from '../use-base-date-picker-state';
-import {startOfDay} from '@ui/utils/date/start-of-day';
-import {endOfDay} from '@ui/utils/date/end-of-day';
-import {useCurrentDateTime} from '@ui/i18n/use-current-date-time';
-import {toSafeZoned} from '@ui/i18n/to-safe-zoned';
+import {DateRangeValue} from './date-range-value';
 
 export interface IsPlaceholderValue {
   start: boolean;
@@ -85,22 +85,18 @@ export function useDateRangePickerState(
       let end = range.end;
 
       // make sure start date is after min date and before max date/range end
-      if (min != null) {
-        start = (maxDate(start, min) ?? start) as ZonedDateTime;
+      if (min) {
+        start = maxDate(start, min)!;
       }
-      const startMax = (max != null
-        ? minDate(max, end) ?? end
-        : end) as ZonedDateTime;
-      start = (minDate(start, startMax) ?? start) as ZonedDateTime;
+      const startMax = max ? minDate(max, end) : end;
+      start = minDate(start, startMax)!;
 
       // make sure end date is after min date/range start and before max date
-      const endMin = (min != null
-        ? maxDate(min, start) ?? start
-        : start) as ZonedDateTime;
-      end = (maxDate(end, endMin) ?? end) as ZonedDateTime;
+      const endMin = min ? maxDate(min, start) : start;
+      end = maxDate(end, endMin)!;
 
-      if (max != null) {
-        end = (minDate(end, max) ?? end) as ZonedDateTime;
+      if (max) {
+        end = minDate(end, max)!;
       }
 
       return {

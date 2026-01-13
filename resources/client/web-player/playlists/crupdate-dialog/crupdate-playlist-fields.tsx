@@ -1,41 +1,42 @@
-import {Input, Textarea} from '@heroui/react';
-import {Controller, useFormContext} from 'react-hook-form';
-import {Trans} from '@ui/i18n/trans';
-import {FileUploadProvider} from '@common/uploads/uploader/file-upload-provider';
-import {useTrans} from '@ui/i18n/use-trans';
-import {message} from '@ui/i18n/message';
+import {UploadType} from '@app/site-config';
 import {FormImageSelector} from '@common/uploads/components/image-selector';
-import {ImageIcon} from '@ui/icons/material/Image';
+import {FileUploadProvider} from '@common/uploads/uploader/file-upload-provider';
+import {FormTextField} from '@ui/forms/input-field/text-field/text-field';
 import {FormSwitch} from '@ui/forms/toggle/switch';
+import {message} from '@ui/i18n/message';
+import {Trans} from '@ui/i18n/trans';
+import {useTrans} from '@ui/i18n/use-trans';
+import {ImageIcon} from '@ui/icons/material/Image';
+import {Fragment} from 'react';
 
 export function CrupdatePlaylistFields() {
   const {trans} = useTrans();
-  const {control} = useFormContext();
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-7 md:flex-row">
+    <Fragment>
+      <div className="gap-28 md:flex">
         <FileUploadProvider>
           <FormImageSelector
             name="image"
-            diskPrefix="playlist_media"
+            uploadType={UploadType.artwork}
             variant="square"
             previewSize="w-160 h-160"
+            className="mb-24 md:mb-0"
             placeholderIcon={<ImageIcon />}
             showRemoveButton
             stretchPreview
           />
         </FileUploadProvider>
-        <div className="mb-[34px] flex flex-1 flex-col gap-6 md:mb-0">
-          <Controller
+        <div className="mb-34 flex-auto">
+          <FormTextField
+            autoFocus
             name="name"
-            control={control}
-            render={({field}) => (
-              <Input {...field} autoFocus label={<Trans message="Name" />} />
-            )}
+            label={<Trans message="Name" />}
+            className="mb-24"
           />
           <FormSwitch
             name="collaborative"
             description={<Trans message="Invite other users to add tracks." />}
+            className="mb-24"
           >
             <Trans message="Collaborative" />
           </FormSwitch>
@@ -47,20 +48,13 @@ export function CrupdatePlaylistFields() {
           </FormSwitch>
         </div>
       </div>
-      <Controller
+      <FormTextField
         name="description"
-        control={control}
-        render={({field}) => (
-          <Textarea
-            {...field}
-            label={<Trans message="Description" />}
-            placeholder={trans(
-              message('Give your playlist a catchy description.'),
-            )}
-            minRows={4}
-          />
-        )}
+        label={<Trans message="Description" />}
+        inputElementType="textarea"
+        rows={4}
+        placeholder={trans(message('Give your playlist a catchy description.'))}
       />
-    </div>
+    </Fragment>
   );
 }

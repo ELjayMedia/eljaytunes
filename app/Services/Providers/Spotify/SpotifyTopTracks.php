@@ -1,26 +1,19 @@
 <?php namespace App\Services\Providers\Spotify;
 
-use App;
 use App\Models\Album;
 use App\Models\Artist;
 use App\Models\Track;
 use App\Services\Providers\ContentProvider;
-use App\Services\Providers\SaveOrUpdate;
+use App\Services\Providers\UpsertsDataIntoDB;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
 
 class SpotifyTopTracks implements ContentProvider
 {
-    use SaveOrUpdate;
+    use UpsertsDataIntoDB;
 
-    /**
-     * @var SpotifyHttpClient
-     */
-    private $httpClient;
-
-    public function __construct(protected SpotifyNormalizer $normalizer)
+    public function __construct()
     {
-        $this->httpClient = App::make(SpotifyHttpClient::class);
-
         @ini_set('max_execution_time', 0);
     }
 
@@ -28,7 +21,7 @@ class SpotifyTopTracks implements ContentProvider
     {
         $useTop50Playlist = false;
         if ($useTop50Playlist) {
-            $response = $this->httpClient->get(
+            $response = (new SpotifyHttpClient())->get(
                 'playlists/37i9dQZEVXbMDoHDwVN2tF',
             );
             $tracks = array_map(function ($track) {
@@ -41,19 +34,20 @@ class SpotifyTopTracks implements ContentProvider
                 return collect();
             }
             $idString = collect($ids)->implode(',');
-            $response = $this->httpClient->get("tracks?ids=$idString");
+            $response = (new SpotifyHttpClient())->get("tracks?ids=$idString");
             return $this->saveAndLoad($response['tracks']);
         }
     }
 
     public function saveAndLoad(array $spotifyTracks): Collection
     {
-        $normalizedTracks = collect($spotifyTracks)->map(function ($track) {
-            return $this->normalizer->track($track);
-        });
-        $normalizedAlbums = $normalizedTracks->map(function ($normalizedTrack) {
-            return $normalizedTrack['album'];
-        });
+        $normalizer = new SpotifyNormalizer();
+        $normalizedTracks = collect($spotifyTracks)
+            ->filter()
+            ->map(fn($track) => $normalizer->track($track));
+        $normalizedAlbums = $normalizedTracks->map(
+            fn($normalizedTrack) => $normalizedTrack['album'],
+        );
 
         $savedArtists = $this->saveArtists(
             $normalizedTracks->merge($normalizedAlbums),
@@ -77,7 +71,7 @@ class SpotifyTopTracks implements ContentProvider
             ->flatten(1)
             ->unique('spotify_id');
 
-        $this->saveOrUpdate($normalizedArtists, 'artists');
+        $this->upsert($normalizedArtists, 'artists');
         return app(Artist::class)
             ->whereIn('spotify_id', $normalizedArtists->pluck('spotify_id'))
             ->get();
@@ -90,7 +84,7 @@ class SpotifyTopTracks implements ContentProvider
      */
     private function saveAlbums($normalizedAlbums, $savedArtists)
     {
-        $this->saveOrUpdate($normalizedAlbums, 'albums');
+        $this->upsert($normalizedAlbums, 'albums');
 
         $savedAlbums = app(Album::class)
             ->whereIn('spotify_id', $normalizedAlbums->pluck('spotify_id'))
@@ -123,7 +117,7 @@ class SpotifyTopTracks implements ContentProvider
             })
             ->flatten(1);
 
-        $this->saveOrUpdate($pivots, 'artist_album');
+        $this->upsert($pivots, 'artist_album');
 
         $savedAlbums->load('artists');
 
@@ -153,7 +147,7 @@ class SpotifyTopTracks implements ContentProvider
             })
             ->filter();
 
-        $this->saveOrUpdate($tracksForInsert, 'tracks');
+        $this->upsert($tracksForInsert, 'tracks');
 
         $loadedTracks = app(Track::class)
             ->whereIn('spotify_id', $tracksForInsert->pluck('spotify_id'))
@@ -187,7 +181,7 @@ class SpotifyTopTracks implements ContentProvider
             })
             ->flatten(1);
 
-        $this->saveOrUpdate($pivots, 'artist_track');
+        $this->upsert($pivots, 'artist_track');
 
         $loadedTracks->load(['artists', 'album.artists']);
 

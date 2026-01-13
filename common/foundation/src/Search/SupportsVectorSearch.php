@@ -2,7 +2,8 @@
 
 namespace Common\Search;
 
-use Illuminate\Database\Eloquent\Builder;
+use Ai\AiAgent\Models\AiAgentVector;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Meilisearch\Endpoints\Indexes;
 
@@ -10,56 +11,98 @@ trait SupportsVectorSearch
 {
     abstract public function getVectorDimensions(): int;
 
-    abstract public static function contentWithVectorQuery(): Builder;
+    public function vector()
+    {
+        return $this->belongsTo(AiAgentVector::class);
+    }
 
     public static function searchUsingVector(
-        array $queryVector,
+        array $vector,
         int $limit = 5,
+        string|null $distinctAttribute = null,
+        array|null $categoryIds = [],
     ): Collection {
-        return static::search(null, function ($index) use (
-            $queryVector,
-            $limit,
-        ) {
-            if ($index instanceof Indexes) {
-                $options = [
-                    'vector' => $queryVector,
-                    'showRankingScore' => true,
-                    'rankingScoreThreshold' => 0.8,
-                    'hybrid' => [
-                        'semanticRatio' => 1,
-                        'embedder' => static::MODEL_TYPE,
-                    ],
-                ];
+        if (config('scout.driver') === 'meilisearch') {
+            return static::search(null, function ($index) use (
+                $vector,
+                $limit,
+                $distinctAttribute,
+                $categoryIds,
+            ) {
+                if ($index instanceof Indexes) {
+                    $options = [
+                        'limit' => $limit,
+                        'vector' => $vector,
+                        'showRankingScore' => true,
+                        'rankingScoreThreshold' => 0.7,
+                        'filter' => !empty($categoryIds)
+                            ? 'category_ids IN [' .
+                                implode(',', $categoryIds) .
+                                ']'
+                            : null,
+                        'hybrid' => [
+                            'semanticRatio' => 1,
+                            'embedder' => static::MODEL_TYPE,
+                        ],
+                    ];
 
-                return collect($index->search(null, $options)['hits'])->map(
-                    fn($hit) => [
-                        'id' => $hit['id'],
-                        'content' => $hit['content'],
-                        'score' => $hit['_rankingScore'],
-                    ],
-                );
-            }
+                    if ($distinctAttribute) {
+                        $options['distinct'] = $distinctAttribute;
+                    }
 
-            // engine does not have support for vector search, fallback to brute force comparing all vectors
-            return static::contentWithVectorQuery()
-                ->orderBy((new static())->getQualifiedKeyName())
-                ->chunkMap(
-                    fn($model) => [
-                        'id' => $model->id,
-                        'content' => $model->content,
-                        'score' => static::cosineSimilarity(
-                            $queryVector,
-                            json_decode($model->vector, true),
-                        ),
-                    ],
-                    100,
-                )
-                ->sortByDesc('score')
-                ->where('score', '>', 0.5)
-                ->values();
-        })
-            ->raw()
-            ->take($limit);
+                    return collect(
+                        $index->search(null, $options)->getHits(),
+                    )->map(function ($hit) {
+                        $hit['score'] = $hit['_rankingScore'];
+                        unset($hit['_rankingScore']);
+                        return $hit;
+                    });
+                }
+            })
+                ->raw()
+                ->take($limit);
+        }
+
+        // scout engine does not have support for vector search,
+        // fallback to brute force comparing all vectors
+        $distinctValues = [];
+        return static::with('vector')
+            ->whereNotNull('vector_id')
+            ->orderBy((new static())->getQualifiedKeyName())
+            ->limit(2000)
+            ->chunkMap(
+                fn($model) => [
+                    ...Arr::except($model->toArray(), ['vector']),
+                    'score' => $model->vector
+                        ? static::cosineSimilarity(
+                            $vector,
+                            json_decode($model->vector->vector, true),
+                        )
+                        : 0,
+                ],
+                100,
+            )
+            ->filter(function ($model) use (
+                $distinctAttribute,
+                $distinctValues,
+            ) {
+                if (
+                    !$distinctAttribute ||
+                    is_null($model[$distinctAttribute])
+                ) {
+                    return true;
+                }
+
+                if (!in_array($model[$distinctAttribute], $distinctValues)) {
+                    $distinctValues[] = $model[$distinctAttribute];
+                    return true;
+                }
+
+                return false;
+            })
+            ->sortByDesc('score')
+            ->where('score', '>', 0.5)
+            ->values();
     }
 
     public static function cosineSimilarity(

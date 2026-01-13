@@ -49,11 +49,6 @@ export const SubscriptionIndexPageFilters: BackendFilter[] = [
           value: 'paypal',
         },
         {
-          key: 'paystack',
-          label: message('Paystack'),
-          value: 'paystack',
-        },
-        {
           key: 'none',
           label: message('None'),
           value: 'none',

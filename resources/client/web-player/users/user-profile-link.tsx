@@ -1,11 +1,13 @@
-import {User} from '@ui/types/user';
 import {slugifyString} from '@ui/utils/string/slugify-string';
 import clsx from 'clsx';
 import {useMemo} from 'react';
 import {Link, LinkProps} from 'react-router';
 
 interface UserProfileLinkProps extends Omit<LinkProps, 'to'> {
-  user: User;
+  user: {
+    id: number | string;
+    name: string;
+  };
   className?: string;
 }
 export function UserProfileLink({

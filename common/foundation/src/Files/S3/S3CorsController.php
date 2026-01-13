@@ -18,11 +18,18 @@ class S3CorsController extends BaseController
 
     public function uploadCors()
     {
+        $this->blockOnDemoSite();
+
+        $this->validate(request(), [
+            'uploadType' => 'required|string',
+            'backendId' => 'required|string',
+        ]);
+
         $cors = [
             [
-
-                'AllowedMethods' => ['GET', 'HEAD', 'POST', 'PUT', 'OPTIONS'],
-               'MaxAgeSeconds' => 3000,
+                'AllowedOrigins' => [config('app.url')],
+                'AllowedMethods' => ['GET', 'HEAD', 'POST', 'PUT'],
+                'MaxAgeSeconds' => 3000,
                 'AllowedHeaders' => ['*'],
                 'ExposeHeaders' => ['ETag'],
             ],
@@ -36,13 +43,5 @@ class S3CorsController extends BaseController
         ]);
 
         return $this->success();
-    }
-
-    protected function getDiskName(): string
-    {
-        if (Storage::disk('uploads') instanceof AwsS3V3Adapter) {
-            return 'uploads';
-        }
-        return 'public';
     }
 }

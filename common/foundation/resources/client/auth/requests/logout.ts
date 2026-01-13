@@ -1,11 +1,11 @@
 import {useMutation} from '@tanstack/react-query';
+import {setBootstrapData} from '@ui/bootstrap-data/bootstrap-data-store';
+import {message} from '@ui/i18n/message';
+import {useSettingsPreviewMode} from '../../admin/settings/preview/use-settings-preview-mode';
 import {BackendResponse} from '../../http/backend-response/backend-response';
-import {useNavigate} from '../../ui/navigation/use-navigate';
 import {apiClient, queryClient} from '../../http/query-client';
 import {showHttpErrorToast} from '../../http/show-http-error-toast';
-import {useAppearanceEditorMode} from '../../admin/appearance/commands/use-appearance-editor-mode';
-import {message} from '@ui/i18n/message';
-import {setBootstrapData} from '@ui/bootstrap-data/bootstrap-data-store';
+import {useNavigate} from '../../ui/navigation/use-navigate';
 
 interface Response extends BackendResponse {
   bootstrapData: string;
@@ -15,7 +15,8 @@ const appearanceMessage = "Can't logout while in appearance editor.";
 
 export function useLogout() {
   const navigate = useNavigate();
-  const {isAppearanceEditorActive} = useAppearanceEditorMode();
+  const {isInsideSettingsPreview: isAppearanceEditorActive} =
+    useSettingsPreviewMode();
   return useMutation({
     mutationFn: () => (isAppearanceEditorActive ? noopLogout() : logout()),
     onSuccess: response => {

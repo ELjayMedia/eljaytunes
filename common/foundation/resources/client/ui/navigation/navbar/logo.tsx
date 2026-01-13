@@ -1,10 +1,9 @@
+import {useAuth} from '@common/auth/use-auth';
 import {useTrans} from '@ui/i18n/use-trans';
 import {useSettings} from '@ui/settings/use-settings';
-import {Link} from 'react-router';
 import clsx from 'clsx';
-import {ReactNode, useContext} from 'react';
-import {SiteConfigContext} from '@common/core/settings/site-config-context';
-import {useAuth} from '@common/auth/use-auth';
+import {ReactNode} from 'react';
+import {Link} from 'react-router';
 
 interface LogoProps {
   color?: 'dark' | 'light';
@@ -102,12 +101,11 @@ interface WrapperLinkProps {
 }
 function WrapperLink({className, children}: WrapperLinkProps) {
   const {trans} = useTrans();
-  const {isLoggedIn} = useAuth();
-  const {auth} = useContext(SiteConfigContext);
+  const {getRedirectUri} = useAuth();
 
   return (
     <Link
-      to={isLoggedIn ? auth.redirectUri : '/'}
+      to={getRedirectUri()}
       className={clsx('block flex-shrink-0', className)}
       aria-label={trans({message: 'Go to homepage'})}
     >

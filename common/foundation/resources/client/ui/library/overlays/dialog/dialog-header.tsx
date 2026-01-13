@@ -1,10 +1,10 @@
-import React, {ReactElement, ReactNode, useContext} from 'react';
+import { ButtonSize } from '@ui/buttons/button-size';
+import { IconButton } from '@ui/buttons/icon-button';
+import { CloseIcon } from '@ui/icons/material/Close';
 import clsx from 'clsx';
-import {DialogContext} from './dialog-context';
-import {IconButton} from '@ui/buttons/icon-button';
-import {CloseIcon} from '@ui/icons/material/Close';
-import {DialogSize} from './dialog';
-import {ButtonSize} from '@ui/buttons/button-size';
+import { ReactElement, ReactNode, useContext } from 'react';
+import { DialogSize } from './dialog';
+import { DialogContext, DialogType, useDialogContext } from './dialog-context';
 
 interface DialogHeaderProps {
   children: ReactNode;
@@ -28,6 +28,8 @@ interface DialogHeaderProps {
   closeButtonSize?: ButtonSize;
 }
 export function DialogHeader(props: DialogHeaderProps) {
+  const {type} = useDialogContext();
+  const defaultTextSize = type === 'drawer' ? 'text-lg' : 'text-base';
   const {
     children,
     className,
@@ -41,7 +43,7 @@ export function DialogHeader(props: DialogHeaderProps) {
     showDivider,
     justify = 'justify-between',
     titleFontWeight = 'font-semibold',
-    titleTextSize = size === 'xs' ? 'text-xs' : 'text-sm',
+    titleTextSize = size === 'xs' ? 'text-xs' : defaultTextSize,
     closeButtonSize = size === 'xs' ? 'xs' : 'sm',
     actions,
     closeButtonIcon,
@@ -55,16 +57,13 @@ export function DialogHeader(props: DialogHeaderProps) {
         'flex flex-shrink-0 items-center gap-10',
         titleFontWeight,
         showDivider && 'border-b',
-        getPadding(props),
+        getPadding(type, props),
         color || 'text-main',
         justify,
       )}
     >
       {leftAdornment}
-      <h3
-        id={labelId}
-        className={clsx(titleTextSize, 'mr-auto leading-5 opacity-90')}
-      >
+      <h3 id={labelId} className={clsx(titleTextSize, 'mr-auto leading-6')}>
         {children}
       </h3>
       {rightAdornment}
@@ -72,6 +71,8 @@ export function DialogHeader(props: DialogHeaderProps) {
       {isDismissable && !hideDismissButton && (
         <IconButton
           aria-label="Dismiss"
+          size="2xs"
+          iconSize={closeButtonSize}
           disabled={disableDismissButton}
           onClick={() => {
             if (onDismiss) {
@@ -80,8 +81,7 @@ export function DialogHeader(props: DialogHeaderProps) {
               close();
             }
           }}
-          size={closeButtonSize}
-          className={clsx('-mr-8 text-muted', rightAdornment && 'sr-only')}
+          className={clsx('text-muted', rightAdornment && 'sr-only')}
         >
           {closeButtonIcon || <CloseIcon />}
         </IconButton>
@@ -90,17 +90,22 @@ export function DialogHeader(props: DialogHeaderProps) {
   );
 }
 
-function getPadding({size, padding}: DialogHeaderProps) {
+function getPadding(type: DialogType, {size, padding}: DialogHeaderProps) {
   if (padding) {
     return padding;
   }
+
+  if (type === 'drawer') {
+    return 'px-24 pt-16';
+  }
+
   switch (size) {
     case '2xs':
     case 'xs':
-      return 'px-14 py-4';
+      return 'px-14 py-10';
     case 'sm':
-      return 'px-18 py-4';
+      return 'p-18';
     default:
-      return 'px-24 py-6';
+      return 'px-24 py-16';
   }
 }

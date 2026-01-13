@@ -3,12 +3,12 @@
 namespace App\Services\Providers\Spotify;
 
 use App\Models\Artist;
-use App\Services\Providers\SaveOrUpdate;
+use App\Services\Providers\UpsertsDataIntoDB;
 use Illuminate\Support\Collection;
 
 class SpotifyTopArtists
 {
-    use SaveOrUpdate;
+    use UpsertsDataIntoDB;
 
     public function execute(): Collection
     {
@@ -25,7 +25,7 @@ class SpotifyTopArtists
                 fn($artist) => (new SpotifyNormalizer())->artist($artist),
             );
 
-            $this->saveOrUpdate($spotifyArtists, 'artists', true);
+            $this->upsert($spotifyArtists, 'artists', true);
 
             return Artist::whereIn('spotify_id', $ids)
                 ->orderBy('spotify_popularity', 'desc')

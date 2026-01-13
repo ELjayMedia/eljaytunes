@@ -1,19 +1,19 @@
-import {ChartLayout} from '@common/charts/chart-layout';
-import {Table} from '@common/ui/tables/table';
-import React, {Fragment, ReactNode, useMemo} from 'react';
-import {TableDataItem} from '@common/ui/tables/types/table-data-item';
 import {ReportMetric} from '@common/admin/analytics/report-metric';
-import {nanoid} from 'nanoid';
+import {ChartIcon} from '@common/charts/chart-icon';
+import {ChartLayout} from '@common/charts/chart-layout';
 import {ColumnConfig} from '@common/datatable/column-config';
-import {Skeleton} from '@ui/skeleton/skeleton';
-import clsx from 'clsx';
+import {Table} from '@common/ui/tables/table';
+import {TableDataItem} from '@common/ui/tables/types/table-data-item';
+import {FormattedDuration} from '@ui/i18n/formatted-duration';
+import {FormattedNumber} from '@ui/i18n/formatted-number';
+import {Trans} from '@ui/i18n/trans';
 import {ArrowDropDownIcon} from '@ui/icons/material/ArrowDropDown';
 import {ArrowDropUpIcon} from '@ui/icons/material/ArrowDropUp';
-import {FormattedDuration} from '@ui/i18n/formatted-duration';
 import {IllustratedMessage} from '@ui/images/illustrated-message';
-import {Trans} from '@ui/i18n/trans';
-import {ChartIcon} from '@common/charts/chart-icon';
-import {FormattedNumber} from '@ui/i18n/formatted-number';
+import {Skeleton} from '@ui/skeleton/skeleton';
+import clsx from 'clsx';
+import {nanoid} from 'nanoid';
+import {Fragment, ReactNode, useMemo} from 'react';
 
 export interface ReportTableItem<T extends TableDataItem> {
   id: number;
@@ -53,6 +53,7 @@ interface ReportTableProps {
   columns: ColumnConfig<any>[];
   cellHeight?: string;
   skeletonCount?: number;
+  onAction?: (item: ReportTableItem<any>) => void;
 }
 export function ReportTable<T extends TableDataItem>({
   report,
@@ -60,6 +61,7 @@ export function ReportTable<T extends TableDataItem>({
   columns,
   cellHeight = 'h-54',
   skeletonCount = 3,
+  onAction,
 }: ReportTableProps) {
   const formattedData = useFormattedReportTableData<T>(report, data);
   const isEmpty = formattedData && formattedData.length === 0;
@@ -79,6 +81,7 @@ export function ReportTable<T extends TableDataItem>({
         enableSelection={false}
         collapseOnMobile={false}
         cellHeight={cellHeight}
+        onAction={onAction}
       />
       {isEmpty && (
         <IllustratedMessage
@@ -110,7 +113,7 @@ export function ChartGridReportTable({
     <ChartLayout
       title={label}
       description={actions}
-      className="compact-scrollbar row-span-11 col-span-12 overflow-auto"
+      className="compact-scrollbar col-span-12 row-span-11 overflow-auto"
       contentIsFlex={false}
     >
       {children}
@@ -125,7 +128,7 @@ interface ReportTableCellProps<T extends TableDataItem> {
   compareValueType?: 'number' | 'percent';
   compareType?: 'biggerIsBetter' | 'smallerIsBetter';
   isPlaceholder: boolean | undefined;
-  skeletonMaxWidth?: string;
+  width?: string;
 }
 export function ReportTableCell<T extends TableDataItem>({
   item,
@@ -134,10 +137,10 @@ export function ReportTableCell<T extends TableDataItem>({
   compareValueType,
   compareType,
   isPlaceholder,
-  skeletonMaxWidth = 'max-w-30',
+  width = 'w-30',
 }: ReportTableCellProps<T>) {
   if (isPlaceholder) {
-    return <Skeleton className={skeletonMaxWidth} />;
+    return <Skeleton size={width} />;
   }
 
   compareValueType =

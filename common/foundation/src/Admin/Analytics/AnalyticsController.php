@@ -8,17 +8,10 @@ use Common\Admin\Analytics\Actions\GetAnalyticsHeaderDataAction;
 use Common\Core\BaseController;
 use Common\Database\Metrics\MetricDateRange;
 use Exception;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
 class AnalyticsController extends BaseController
 {
-    public function __construct(
-        protected Request $request,
-        protected GetAnalyticsHeaderDataAction $getHeaderDataAction,
-    ) {
-    }
-
     public function report()
     {
         if (
@@ -47,7 +40,7 @@ class AnalyticsController extends BaseController
         $response = [];
         if (in_array('visitors', $types)) {
             try {
-                $builder = config('common.site.demo')
+                $builder = config('app.demo')
                     ? BuildDemoAnalyticsReport::class
                     : BuildGoogleAnalyticsReport::class;
                 $response['visitorsReport'] = Cache::remember(
@@ -65,7 +58,12 @@ class AnalyticsController extends BaseController
             $response['headerReport'] = Cache::remember(
                 "adminReport.header.$cacheKey",
                 CarbonImmutable::now()->addDay(),
-                fn() => $this->getHeaderDataAction->execute(request()->all()),
+                function () {
+                    $headerDataAction = app()->get(
+                        GetAnalyticsHeaderDataAction::class,
+                    );
+                    return $headerDataAction->execute(request()->all());
+                },
             );
         }
 

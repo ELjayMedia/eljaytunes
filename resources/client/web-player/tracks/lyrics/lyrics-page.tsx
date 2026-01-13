@@ -1,23 +1,23 @@
+import {useCuedTrack} from '@app/web-player/player-controls/use-cued-track';
 import {
   SyncedLyricResponse,
   useLyrics,
   UseLyricsResponse,
 } from '@app/web-player/tracks/lyrics/use-lyrics';
-import {IllustratedMessage} from '@ui/images/illustrated-message';
-import {MediaMicrophoneIcon} from '@ui/icons/media/media-microphone';
-import {Trans} from '@ui/i18n/trans';
-import React, {ReactNode, useEffect, useMemo} from 'react';
-import clsx from 'clsx';
-import {AnimatePresence, m} from 'framer-motion';
-import {opacityAnimation} from '@ui/animation/opacity-animation';
-import {Skeleton} from '@ui/skeleton/skeleton';
-import {MusicNoteIcon} from '@ui/icons/material/MusicNote';
-import {useCuedTrack} from '@app/web-player/player-controls/use-cued-track';
 import {Track} from '@app/web-player/tracks/track';
 import {useCurrentTime} from '@common/player/hooks/use-current-time';
 import {usePlayerStore} from '@common/player/hooks/use-player-store';
+import {opacityAnimation} from '@ui/animation/opacity-animation';
+import {Trans} from '@ui/i18n/trans';
+import {MusicNoteIcon} from '@ui/icons/material/MusicNote';
+import {MediaMicrophoneIcon} from '@ui/icons/media/media-microphone';
+import {IllustratedMessage} from '@ui/images/illustrated-message';
+import {Skeleton} from '@ui/skeleton/skeleton';
+import clsx from 'clsx';
+import {AnimatePresence, m} from 'framer-motion';
+import {ReactNode, useEffect, useMemo} from 'react';
 
-export function LyricsPage() {
+export function Component() {
   const track = useCuedTrack();
   return (
     <AnimatePresence initial={false} mode="wait">

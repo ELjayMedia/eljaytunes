@@ -1,6 +1,6 @@
 [
   {
-    "name": "{{channel.restriction.display_name}} Artists",
+    "name": "{{channel.restriction.display_name}} artists",
     "slug": "genre",
     "internal": true,
     "presetDescription": "Lists all artists from database for a specific genre",
@@ -19,7 +19,7 @@
     }
   },
   {
-    "name": "New Releases",
+    "name": "New releases",
     "slug": "new-releases",
     "presetDescription": "Periodically imports new releases from Spotify API",
     "config": {
@@ -53,7 +53,7 @@
     }
   },
   {
-    "name": "Popular Tracks",
+    "name": "Popular tracks",
     "slug": "popular-tracks",
     "presetDescription": "Periodically imports popular tracks from Spotify API",
     "config": {
@@ -63,14 +63,14 @@
       "contentModel": "track",
       "contentOrder": "popularity:desc",
       "layout": "trackTable",
-      "nestedLayout": "trackTable",
+      "nestedLayout": "compactGrid",
       "seoTitle": "Popular Tracks",
       "seoDescription": "Global Top 50 chart of most popular songs.",
       "presetId": "streamingPopularTracks"
     }
   },
   {
-    "name": "Popular Artists",
+    "name": "Popular artists",
     "slug": "popular-artists",
     "presetDescription": "Periodically imports popular artists from Spotify API",
     "config": {

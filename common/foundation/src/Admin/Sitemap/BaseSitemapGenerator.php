@@ -5,9 +5,9 @@ namespace Common\Admin\Sitemap;
 use Carbon\Carbon;
 use Common\Core\Contracts\AppUrlGenerator;
 use Common\Pages\CustomPage;
-use File;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class BaseSitemapGenerator

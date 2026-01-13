@@ -27,7 +27,7 @@ class FetchContentForChannelFromSpotify
             'newAlbums' => app(SpotifyNewAlbums::class)->getContent(),
             'playlistTracks' => app(SpotifyPlaylist::class)->getContent($value)[
                 'tracks'
-            ],
+            ] ?? null,
             default => null,
         };
     }

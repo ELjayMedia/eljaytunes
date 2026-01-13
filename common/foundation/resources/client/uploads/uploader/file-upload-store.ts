@@ -1,19 +1,21 @@
-import {create} from 'zustand';
-import {immer} from 'zustand/middleware/immer';
-import {Draft, enableMapSet} from 'immer';
+import {UploadType} from '@app/site-config';
+import {DEFAULT_CHUNK_SIZE} from '@common/core/settings/base-backend-settings';
+import {MessageDescriptor} from '@ui/i18n/message-descriptor';
+import {Settings} from '@ui/settings/settings';
 import {
   UploadedFile,
   UploadedFileFromEntry,
 } from '@ui/utils/files/uploaded-file';
-import {UploadStrategy, UploadStrategyConfig} from './strategy/upload-strategy';
-import {MessageDescriptor} from '@ui/i18n/message-descriptor';
+import {Draft, enableMapSet} from 'immer';
+import {create} from 'zustand';
+import {immer} from 'zustand/middleware/immer';
 import {FileEntry} from '../file-entry';
-import {S3MultipartUpload} from './strategy/s3-multipart-upload';
-import {Settings} from '@ui/settings/settings';
-import {TusUpload} from './strategy/tus-upload';
+import {createUpload} from './create-file-upload';
 import {ProgressTimeout} from './progress-timeout';
 import {startUploading} from './start-uploading';
-import {createUpload} from './create-file-upload';
+import {S3MultipartUpload} from './strategy/s3-multipart-upload';
+import {TusUpload} from './strategy/tus-upload';
+import {UploadStrategy, UploadStrategyConfig} from './strategy/upload-strategy';
 
 enableMapSet();
 
@@ -30,7 +32,7 @@ export interface FileUpload {
   meta?: unknown;
 }
 
-interface State {
+interface FileUploadStoreState {
   // If false, then we are showing file selection list UI where user can manage selected files.
   uploadStarted: boolean;
   concurrency: number;
@@ -43,7 +45,7 @@ interface State {
   completedUploadsCount: number;
 }
 
-const initialState: State = {
+const initialState: FileUploadStoreState = {
   uploadStarted: false,
   concurrency: 3,
   fileUploads: new Map(),
@@ -53,10 +55,10 @@ const initialState: State = {
   completedUploadsCount: 0,
 };
 
-interface Actions {
+export interface FileUploadStoreActions {
   uploadMultiple: (
     files: (File | UploadedFile)[] | FileList,
-    strategyConfig?: Omit<
+    strategyConfig: Omit<
       UploadStrategyConfig,
       // progress would be called for each upload simultaneously
       'onProgress'
@@ -67,21 +69,24 @@ interface Actions {
   ) => string[];
   uploadSingle: (
     file: File | UploadedFile,
-    options?: UploadStrategyConfig,
+    options: UploadStrategyConfig,
   ) => string;
   startUpload: () => void;
   removeUpload: (id: string) => void;
   clearInactive: () => void;
   abortUpload: (id: string) => void;
   updateFileUpload: (id: string, state: Partial<FileUpload>) => void;
-  addCompletedFileUpload: (entry: FileEntry) => void;
+  addCompletedFileUpload: (
+    entry: FileEntry,
+    uploadType: keyof typeof UploadType,
+  ) => void;
   getUpload: (id: string) => FileUpload | undefined;
   getCompletedFileEntries: () => FileEntry[];
   runQueue: () => Promise<void>;
   reset: () => void;
 }
 
-export type FileUploadState = State & Actions;
+export type FileUploadState = FileUploadStoreState & FileUploadStoreActions;
 
 export interface FileUploadStoreOptions {
   modifyUploadedFile?: (file: UploadedFile) => UploadedFile;
@@ -117,6 +122,7 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
                 state.fileUploads.delete(key);
               }
             });
+            updateTotals(state);
           });
           get().runQueue();
         },
@@ -151,7 +157,7 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
           });
         },
 
-        addCompletedFileUpload: entry => {
+        addCompletedFileUpload: (entry, uploadType) => {
           set(state => {
             state.fileUploads.set(`${entry.id}`, {
               file: new UploadedFileFromEntry(entry),
@@ -159,7 +165,9 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
               entry,
               percentage: 100,
               bytesUploaded: entry.file_size || 0,
-              options: {},
+              options: {
+                uploadType,
+              },
             });
             updateTotals(state);
           });
@@ -232,8 +240,8 @@ export const createFileUploadStore = ({settings, options}: StoreProps) =>
                 activeUpload.request instanceof S3MultipartUpload ||
                 // only allow one tus upload if file is larger than chunk size, tus will have parallel uploads already in that case
                 (activeUpload.request instanceof TusUpload &&
-                  settings.uploads.chunk_size &&
-                  activeUpload.file.size > settings.uploads.chunk_size),
+                  activeUpload.file.size >
+                    (settings.uploading?.chunk_size ?? DEFAULT_CHUNK_SIZE)),
             ).length
           ) {
             concurrency = 1;

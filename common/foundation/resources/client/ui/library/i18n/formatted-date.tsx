@@ -1,9 +1,9 @@
 import {DateValue, parseAbsolute} from '@internationalized/date';
-import {Fragment, memo} from 'react';
 import {useDateFormatter} from '@ui/i18n/use-date-formatter';
-import {shallowEqual} from '@ui/utils/shallow-equal';
-import {useSettings} from '@ui/settings/use-settings';
 import {useUserTimezone} from '@ui/i18n/use-user-timezone';
+import {useSettings} from '@ui/settings/use-settings';
+import {shallowEqual} from '@ui/utils/shallow-equal';
+import {Fragment, memo} from 'react';
 
 export const DateFormatPresets: Record<
   'numeric' | 'short' | 'long' | 'timestamp' | 'time',
@@ -27,7 +27,7 @@ export const DateFormatPresets: Record<
 };
 
 interface FormattedDateProps {
-  date?: string | DateValue | Date;
+  date?: string | DateValue | Date | null;
   options?: Intl.DateTimeFormatOptions;
   preset?: keyof typeof DateFormatPresets;
   timezone?: string;

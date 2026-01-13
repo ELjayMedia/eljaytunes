@@ -76,7 +76,7 @@ export function ReportCard({
       icon = cloneElement(propsIcon, {size: 'sm'});
     } else {
       const IconEl = createSvgIconFromTree(propsIcon);
-      icon = <IconEl size="sm" />;
+      icon = IconEl ? <IconEl size="sm" /> : null;
     }
   }
 

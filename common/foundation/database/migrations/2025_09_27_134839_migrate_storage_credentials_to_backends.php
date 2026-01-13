@@ -37,7 +37,7 @@ return new class extends Migration {
 
     protected function addBackendsToUploadTypes()
     {
-        $uploadTypes = config('filesystems.upload_types') ?? [];
+        $uploadTypes = config('filesystems.upload_types');
         $oldPublicDriver = $this->env['public_disk_driver'] ?? 'local';
         $oldPrivateDriver = $this->env['uploads_disk_driver'] ?? 'local';
         foreach ($uploadTypes as $name => $config) {

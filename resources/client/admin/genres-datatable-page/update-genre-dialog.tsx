@@ -26,7 +26,7 @@ export function UpdateGenreDialog({genre}: Props) {
       id: genre.id,
       name: genre.name,
       display_name: genre.display_name,
-      image: genre.image,
+      image: genre.image ?? '',
     },
   });
   const updateGenre = useUpdateGenre(form);

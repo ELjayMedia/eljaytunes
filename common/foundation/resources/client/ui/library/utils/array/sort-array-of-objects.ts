@@ -5,7 +5,7 @@ const MAX_SAFE_INTEGER = 9007199254740991;
 export function sortArrayOfObjects<T extends object>(
   data: T[],
   orderBy: string,
-  orderDir: 'asc' | 'desc' = 'desc'
+  orderDir: 'asc' | 'desc' = 'desc',
 ): T[] {
   return data.sort((a, b) => {
     let valueA = sortingDataAccessor(a, orderBy);
@@ -63,7 +63,7 @@ function sortingDataAccessor(data: object, key: string): string {
 
     // Numbers beyond `MAX_SAFE_INTEGER` can't be compared reliably, so we
     // leave them as strings. For more info: https://goo.gl/y5vbSg
-    return numberValue < MAX_SAFE_INTEGER ? numberValue : value;
+    return numberValue < MAX_SAFE_INTEGER ? `${numberValue}` : value;
   }
 
   return value;

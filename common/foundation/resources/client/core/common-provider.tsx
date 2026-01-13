@@ -1,12 +1,14 @@
 import {SiteConfig} from '@app/site-config';
-import {AppearanceListener} from '@common/admin/appearance/commands/appearance-listener';
+import {SettingsPreviewListener} from '@common/admin/settings/preview/settings-preview-listener';
 import {verifyEmailRouter} from '@common/auth/ui/email-verification-page/email-verification-page';
 import {userSuspendedRouter} from '@common/auth/ui/user-suspended-page/user-suspended-page';
 import {useAuth} from '@common/auth/use-auth';
 import {BaseSiteConfig} from '@common/core/settings/base-site-config';
 import {SiteConfigContext} from '@common/core/settings/site-config-context';
 import {ThemeProvider} from '@common/core/theme-provider';
+import {useShowGlobalLoadingBar} from '@common/core/use-show-global-loading-bar';
 import {PageErrorMessage} from '@common/errors/page-error-message';
+import {errorStatusIs} from '@common/http/error-status-is';
 import {queryClient} from '@common/http/query-client';
 import {CookieNotice} from '@common/ui/cookie-notice/cookie-notice';
 import {NotFoundPage} from '@common/ui/not-found-page/not-found-page';
@@ -17,11 +19,13 @@ import {useSettings} from '@ui/settings/use-settings';
 import {ToastContainer} from '@ui/toast/toast-container';
 import deepMerge from 'deepmerge';
 import {domAnimation, LazyMotion} from 'framer-motion';
-import {Fragment, useEffect, useRef, useState} from 'react';
+import {Fragment, useEffect, useState} from 'react';
 import {
   createBrowserRouter,
+  Navigate,
   Outlet,
   RouterProvider,
+  ScrollRestoration,
   useNavigation,
   useRouteError,
 } from 'react-router';
@@ -33,7 +37,6 @@ type Router = ReturnType<typeof createBrowserRouter>;
 interface Props {
   router: Router;
 }
-// todo: re-add strict
 export function CommonProvider({router}: Props) {
   return (
     <QueryClientProvider client={queryClient}>
@@ -71,46 +74,43 @@ export function RootRoute() {
     <Fragment>
       <GlobalTopLoadingBar />
       <Outlet />
-      <AppearanceListener />
+      <SettingsPreviewListener />
       <CookieNotice />
       <ToastContainer />
       <DialogStoreOutlet />
+      <ScrollRestoration />
     </Fragment>
   );
 }
 
 export function RootErrorElement() {
+  const [bar] = useState(() => new TopProgressBar());
+  const {isLoggedIn} = useAuth();
   const error = useRouteError();
-  if ((error as any)?.status === 404) {
+
+  console.log(error);
+
+  // hide loading bar on error page
+  useEffect(() => {
+    bar.hide();
+  }, []);
+
+  if (errorStatusIs(error, 404)) {
     return <NotFoundPage />;
   }
-  console.log(error);
+
+  if ((errorStatusIs(error, 401) || errorStatusIs(error, 403)) && !isLoggedIn) {
+    return <Navigate to="/login" replace />;
+  }
+
   return <PageErrorMessage />;
 }
 
 export function GlobalTopLoadingBar() {
-  const [bar] = useState(() => new TopProgressBar());
   const {state} = useNavigation();
-  const timeoutRef = useRef<any>(null);
 
-  useEffect(() => {
-    // react router will always set loading to true when "lazy" is set on route, even if that router is already loaded, this will result in loading bar showing for a few milliseconds
-    if (state === 'loading') {
-      timeoutRef.current = setTimeout(() => {
-        bar.show();
-      }, 50);
-    } else {
-      clearTimeout(timeoutRef.current);
-      bar.hide();
-    }
-
-    return () => {
-      if (state !== 'loading') {
-        clearTimeout(timeoutRef.current);
-        bar.hide();
-      }
-    };
-  }, [state, bar]);
+  // only start showing loader after 50ms, this will prevent it from showing on most js chunk fetches
+  useShowGlobalLoadingBar({isLoading: state === 'loading', delay: 50});
 
   return null;
 }

@@ -2,9 +2,9 @@
 
 namespace Common\AI\Chat;
 
-class UserMessage
+use Prism\Prism\ValueObjects\Messages\UserMessage as PrismUserMessage;
+
+class UserMessage extends PrismUserMessage
 {
-    public function __construct(public string $content)
-    {
-    }
+    public function __construct(public readonly string $content) {}
 }

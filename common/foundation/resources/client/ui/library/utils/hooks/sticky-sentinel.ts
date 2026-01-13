@@ -1,9 +1,9 @@
-import {useCallback, useRef, useState} from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 export function useStickySentinel() {
   const [isSticky, setIsSticky] = useState(false);
 
-  const observerRef = useRef<IntersectionObserver>();
+  const observerRef = useRef<IntersectionObserver>(null);
 
   const sentinelRef = useCallback((sentinel: HTMLDivElement | null) => {
     if (sentinel) {

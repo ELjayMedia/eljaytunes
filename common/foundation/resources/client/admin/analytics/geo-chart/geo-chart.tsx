@@ -2,16 +2,16 @@ import {
   LocationDatasetItem,
   ReportMetric,
 } from '@common/admin/analytics/report-metric';
-import React, {useMemo, useRef} from 'react';
-import {useGoogleGeoChart} from './use-google-geo-chart';
-import {ChartLayout, ChartLayoutProps} from '@common/charts/chart-layout';
-import {ChartLoadingIndicator} from '@common/charts/chart-loading-indicator';
-import {Button} from '@ui/buttons/button';
-import {ArrowBackIcon} from '@ui/icons/material/ArrowBack';
+import { ChartLayout, ChartLayoutProps } from '@common/charts/chart-layout';
+import { ChartLoadingIndicator } from '@common/charts/chart-loading-indicator';
+import { Button } from '@ui/buttons/button';
+import { FormattedCountryName } from '@ui/i18n/formatted-country-name';
+import { Trans } from '@ui/i18n/trans';
+import { ArrowBackIcon } from '@ui/icons/material/ArrowBack';
+import { InfoDialogTrigger } from '@ui/overlays/dialog/info-dialog-trigger/info-dialog-trigger';
 import clsx from 'clsx';
-import {InfoDialogTrigger} from '@ui/overlays/dialog/info-dialog-trigger/info-dialog-trigger';
-import {Trans} from '@ui/i18n/trans';
-import {FormattedCountryName} from '@ui/i18n/formatted-country-name';
+import { useMemo, useRef } from 'react';
+import { useGoogleGeoChart } from './use-google-geo-chart';
 
 interface GeoChartData extends Partial<ChartLayoutProps> {
   data?: ReportMetric<LocationDatasetItem>;

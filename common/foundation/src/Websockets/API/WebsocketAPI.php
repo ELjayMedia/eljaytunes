@@ -9,9 +9,7 @@ class WebsocketAPI
 {
     protected array $resolvedProviders = [];
 
-    public function __construct(protected array $options = [])
-    {
-    }
+    public function __construct(protected array $options = []) {}
 
     /**
      * @return Collection<int, array>
@@ -20,15 +18,9 @@ class WebsocketAPI
     {
         return $this->resolveProvider()
             ->getActiveUsersInChannel($channel)
-            ->map(function (array $item) {
-                $maybeEncodedId = (string) $item['id'];
-                [$modelType, $id] = explode('.', $maybeEncodedId, 2);
-                return [
-                    'id' => (int) $id,
-                    'modelType' => $modelType,
-                ];
-            })
-            ->unique('id');
+            // reverb API does not include data from "channels.php" file for some reason, only id
+            ->map(fn($item) => $item['id'] ?? $item['modelId'])
+            ->unique();
     }
 
     public function getAllChannels(): Collection
@@ -48,6 +40,7 @@ class WebsocketAPI
             'reverb' => new ReverbAPI($this->options),
             'pusher' => new PusherAPI($this->options),
             'ably' => new AblyAPI($this->options),
+            'null', 'log' => new NullAPI($this->options),
             default => throw new Exception('Unsupported websocket provider'),
         };
     }

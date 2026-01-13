@@ -12,14 +12,18 @@
   html,
   body,
   #root {
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply min-h-screen;
+    @apply antialiased;
+  }
+
+  .is-settings-preview {
+    pointer-events: none;
   }
 
   html {
     font-family: var(--be-font-family, theme('fontFamily.sans'));
     color-scheme: light;
+    scroll-padding-top: var(--html-spt, 0px);
 
     &.dark {
       color-scheme: dark;
@@ -31,12 +35,12 @@
   }
 
   #root {
-    background-color: rgb(var(--be-background) / 1);
-    color: rgb(var(--be-foreground-base) / var(--be-text-main-opacity));
+    @apply bg text-main;
   }
 
   .diagonal-lines {
-    background: linear-gradient(
+    background:
+      linear-gradient(
         to top left,
         rgba(0, 0, 0, 0) 0%,
         rgba(0, 0, 0, 0) calc(50% - 1px),
@@ -72,10 +76,7 @@
 
   .content-editable-placeholder:empty:before {
     content: attr(data-placeholder);
-    display: block;
-    color: rgb(var(--be-foreground-base) / var(--be-text-main-opacity));
-    opacity: 0.4;
-    pointer-events: none;
+    @apply pointer-events-none block text-main opacity-40;
   }
 
   .progress-bar-indeterminate-animate {
@@ -103,11 +104,14 @@
   }
 
   .chart-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    @apply grid grid-cols-12;
     min-width: 1100px;
     grid-auto-rows: 20px;
-    gap: 20px
+    gap: 20px;
+  }
+
+  .text-trim-both {
+    text-box: trim-both cap alphabetic;
   }
 }
 

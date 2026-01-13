@@ -18,10 +18,10 @@ use App\Http\Controllers\FallbackRouteController;
 use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\Search\SearchController;
 use App\Http\Controllers\TrackController as TrackControllerAlias;
-use App\Http\Controllers\UserProfileController;
-use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\UserProfile\UserProfileController;
 use Common\Channels\ChannelController;
 use Common\Core\Controllers\HomeController;
+use Illuminate\Support\Facades\Route;
 
 //FRONT-END ROUTES THAT NEED TO BE PRE-RENDERED
 Route::get('/', AppHomeController::class);
@@ -45,8 +45,6 @@ Route::get('login', [HomeController::class, 'render'])->name('login');
 Route::get('register', [HomeController::class, 'render'])->name('register');
 Route::get('forgot-password', [HomeController::class, 'render']);
 Route::get('pricing', '\Common\Billing\PricingPageController');
-Route::post('/pay', [PaymentController::class, 'redirectToGateway'])->name('pay');
-Route::get('/payment/callback', [PaymentController::class, 'handleGatewayCallback']);
 
 // CHANNELS and fallback to client rendering if no channel matches
 Route::fallback(FallbackRouteController::class);

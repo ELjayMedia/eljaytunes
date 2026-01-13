@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, {AxiosError} from 'axios';
 import {BackendErrorResponse} from '../errors/backend-error-response';
 
 export function getAxiosErrorMessage(
@@ -15,4 +15,12 @@ export function getAxiosErrorMessage(
 
     return response?.message;
   }
+}
+
+export function throwAxiosError(message?: string) {
+  message =
+    message || 'An error occured. Please check your connection and try again.';
+  throw new AxiosError(message, undefined, undefined, undefined, {
+    data: {message},
+  } as any);
 }

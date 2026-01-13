@@ -1,10 +1,7 @@
-import {
-  keepPreviousData,
-  useQuery,
-  UseQueryOptions,
-} from '@tanstack/react-query';
-import {PaginatedBackendResponse} from '../../http/backend-response/pagination-response';
-import {apiClient} from '../../http/query-client';
+import { useQuery, UseQueryOptions } from '@tanstack/react-query';
+import { useRef } from 'react';
+import { PaginatedBackendResponse } from '../../http/backend-response/pagination-response';
+import { apiClient } from '../../http/query-client';
 
 export interface GetDatatableDataParams {
   orderBy?: string;
@@ -54,12 +51,17 @@ export function useDatatableData<T = object>(
   // having queryKey in option will cause unnecessary re-fetching
   const optionsQueryKey = options?.baseQueryKey;
   delete options?.baseQueryKey;
-  return useQuery({
+  const previousData = useRef<PaginatedBackendResponse<T> | undefined>(undefined);
+  const query = useQuery({
     ...options,
     queryKey: DatatableDataQueryKey(endpoint, params, optionsQueryKey),
     queryFn: ({signal}) => paginate<T>(endpoint, params, onLoad, signal),
-    placeholderData: keepPreviousData,
+    // keepPreviousData ignores hits to cache, so it returns previous
+    // data from most recent fetch and not most recently show data
+    placeholderData: options?.enabled ? () => previousData.current : undefined,
   });
+  previousData.current = query.data;
+  return query;
 }
 
 async function paginate<T>(

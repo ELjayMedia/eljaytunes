@@ -1,5 +1,5 @@
-import {ReactNode, Ref} from 'react';
 import clsx from 'clsx';
+import {ReactNode, Ref} from 'react';
 
 export interface ChartLayoutProps {
   title: ReactNode;
@@ -25,7 +25,7 @@ export function ChartLayout(props: ChartLayoutProps) {
   return (
     <div
       className={clsx(
-        'flex h-full flex-auto flex-col rounded-panel border bg p-20 dark:bg-alt',
+        'flex flex-auto flex-col rounded-panel border bg-elevated p-20',
         className,
       )}
     >

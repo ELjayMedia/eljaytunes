@@ -7,9 +7,10 @@ const {
 
 module.exports = {
   content: [
-    './index.html',
-    './src/**/*.{ts,tsx,js,jsx}',
-    './node_modules/@heroui/**/*.{js,ts,jsx,tsx}',
+    './resources/client/**/*.ts*',
+    './common/foundation/resources/client/**/*.ts*',
+    './common/foundation/resources/views/install/**/*.blade.php',
+    './common/foundation/resources/views/domains/**/*.blade.php',
   ],
   darkMode: 'class',
   theme: {
@@ -27,5 +28,5 @@ module.exports = {
   variants: {
     extend: {},
   },
-  plugins: sharedPlugins(plugin),
+  plugins: [require('@tailwindcss/typography'), ...sharedPlugins(plugin)],
 };

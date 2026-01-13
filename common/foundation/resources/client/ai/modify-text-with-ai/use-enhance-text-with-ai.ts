@@ -1,9 +1,9 @@
-import {useMutation} from '@tanstack/react-query';
-import {apiClient} from '@common/http/query-client';
-import {BackendResponse} from '@common/http/backend-response/backend-response';
-import {UseFormReturn} from 'react-hook-form';
 import {onFormQueryError} from '@common/errors/on-form-query-error';
+import {BackendResponse} from '@common/http/backend-response/backend-response';
+import {apiClient} from '@common/http/query-client';
 import {showHttpErrorToast} from '@common/http/show-http-error-toast';
+import {useMutation} from '@tanstack/react-query';
+import {UseFormReturn} from 'react-hook-form';
 
 interface Response extends BackendResponse {
   content: string;
@@ -49,7 +49,7 @@ export function useEnhanceTextWithAi(
   options?: Options,
 ) {
   return useMutation({
-    mutationKey: ['enhanceTextWithAi'],
+    mutationKey: ['modifyTextWithAi'],
     mutationFn: (payload: EnhanceTextWithAiPayload) => modifyText(payload),
     onSuccess: response => {
       options?.onSuccess(response);
@@ -60,5 +60,5 @@ export function useEnhanceTextWithAi(
 }
 
 async function modifyText(payload: EnhanceTextWithAiPayload) {
-  return apiClient.post<Response>('ai/enhance-text', payload).then(r => r.data);
+  return apiClient.post<Response>('ai/modify-text', payload).then(r => r.data);
 }

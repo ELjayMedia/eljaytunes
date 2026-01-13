@@ -4,7 +4,7 @@ use App\Http\Requests\ModifyTracks;
 use App\Models\Track;
 use App\Services\Tracks\CrupdateTrack;
 use App\Services\Tracks\DeleteTracks;
-use App\Services\Tracks\LoadTrack;
+use App\Services\Tracks\TrackLoader;
 use App\Services\Tracks\PaginateTracks;
 use Common\Core\BaseController;
 use Illuminate\Http\Request;
@@ -14,21 +14,19 @@ class TrackController extends BaseController
     public function __construct(
         protected Track $track,
         protected Request $request,
-        protected PaginateTracks $paginateTracks,
-        protected CrupdateTrack $crupdateTrack,
-        protected DeleteTracks $deleteTracks,
-    ) {
-    }
+    ) {}
 
     public function index()
     {
         $this->authorize('index', Track::class);
 
-        $pagination = $this->paginateTracks->execute(
-            $this->request->all(),
-        );
+        $builder = Track::query()->with('lyric');
 
-        $pagination->makeVisible(['views', 'updated_at', 'plays']);
+        $pagination = (new PaginateTracks())->asApiResponse(
+            request()->all(),
+            builder: $builder,
+            loader: 'editTrackDatatable',
+        );
 
         return $this->success(['pagination' => $pagination]);
     }
@@ -38,7 +36,7 @@ class TrackController extends BaseController
         $this->authorize('show', $track);
 
         $loader = request('loader', 'trackPage');
-        $data = (new LoadTrack())->execute($track, $loader);
+        $data = (new TrackLoader())->load($track, $loader);
 
         return $this->renderClientOrApi([
             'pageName' => $loader === 'trackPage' ? 'track-page' : null,
@@ -50,7 +48,9 @@ class TrackController extends BaseController
     {
         $this->authorize('store', Track::class);
 
-        $track = $this->crupdateTrack->execute(
+        $this->blockOnDemoSite();
+
+        $track = app(CrupdateTrack::class)->execute(
             $request->all(),
             null,
             $request->get('album'),
@@ -65,7 +65,9 @@ class TrackController extends BaseController
 
         $this->authorize('update', $track);
 
-        $track = $this->crupdateTrack->execute(
+        $this->blockOnDemoSite();
+
+        $track = app(CrupdateTrack::class)->execute(
             $request->all(),
             $track,
             $request->get('album'),
@@ -79,7 +81,9 @@ class TrackController extends BaseController
         $trackIds = explode(',', $ids);
         $this->authorize('destroy', [Track::class, $trackIds]);
 
-        $this->deleteTracks->execute($trackIds);
+        $this->blockOnDemoSite();
+
+        app(DeleteTracks::class)->execute($trackIds);
 
         return $this->success();
     }

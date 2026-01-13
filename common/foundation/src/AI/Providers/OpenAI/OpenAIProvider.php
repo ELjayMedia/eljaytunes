@@ -2,125 +2,56 @@
 
 namespace Common\AI\Providers\OpenAI;
 
-use Common\AI\Chat\AssistantMessage;
-use Common\AI\Chat\ChatResponse;
-use Common\AI\Chat\ChatStreamChunk;
-use Common\AI\Chat\UserMessage;
+use OpenAI\Exceptions\ErrorException;
 use Common\AI\Embeddings\EmbeddingsResponse;
+use Common\AI\Exceptions\LlmException;
 use Common\AI\Images\GenerateImageResponse;
-use Common\AI\Providers\LlmProviderContract;
-use Common\AI\Text\GeneratedTextResponse;
-use Common\AI\Text\TextGeneratorParams;
-use Common\AI\TokenUsage;
+use Common\AI\Providers\BaseProvider;
+use Common\AI\Providers\OpenAI\Handlers\Embeddings;
+use Common\AI\Providers\OpenAI\Handlers\Image;
+use Common\AI\Providers\OpenAI\Handlers\Text;
+use Common\AI\Providers\ProviderContract;
+use Common\AI\Providers\OpenAI\Handlers\TextStream;
+use Common\AI\Providers\ProviderParams;
+use Common\AI\Text\TextResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
-use OpenAI;
-use OpenAI\Client;
 
-class OpenAIProvider implements LlmProviderContract
+class OpenAIProvider extends BaseProvider
 {
-    protected Client $client;
-
-    public function __construct()
+    public function generateText(): TextResponse
     {
-        $this->client = OpenAI::client(config('services.openai.api_key'));
-    }
-
-    public function generateText(
-        string $systemPrompt,
-        string $prompt,
-        TextGeneratorParams $params,
-        string $model = null,
-    ): GeneratedTextResponse {
-        return (new OpenAIText($this->client))->generate(
-            $systemPrompt,
-            $prompt,
-            $params,
-            $model,
-        );
+        try {
+            return (new Text($this->params))->generate();
+        } catch (ErrorException $e) {
+            $e->getErrorType() === 'insufficient_quota'
+                ? throw LlmException::quotaExceeded()
+                : throw LlmException::generic($e->getMessage());
+        }
     }
 
     public function generateEmbeddings(
         string|Collection $input,
-        string|null $model = null,
     ): EmbeddingsResponse {
-        return (new OpenAIEmbeddings($this->client))->generate($input, $model);
-    }
-
-    public function generateImage(
-        string $prompt,
-        array $data,
-        string $model = null,
-    ): GenerateImageResponse {
-        return (new OpenAIImage($this->client))->generate(
-            $prompt,
-            $data,
-            $model,
+        return (new Embeddings())->generate(
+            input: $input,
+            model: $this->params->model,
         );
     }
 
-    public function chat(
-        string $systemPrompt,
-        Collection $messages,
-    ): ChatResponse {
-        $response = $this->client
-            ->chat()
-            ->create($this->buildChatParams($systemPrompt, $messages));
-
-        return new ChatResponse(
-            $response->choices[0]->message->content,
-            new TokenUsage(
-                $response->usage->totalTokens,
-                $response->usage->promptTokens,
-            ),
+    public function generateImage(array $data): GenerateImageResponse
+    {
+        return (new Image())->generate(
+            prompt: $this->params->systemPrompt,
+            data: $data,
+            model: $this->params->model,
         );
     }
 
-    public function streamChat(
-        string $systemPrompt,
-        Collection $messages,
-    ): LazyCollection {
-        $stream = $this->client
-            ->chat()
-            ->createStreamed($this->buildChatParams($systemPrompt, $messages));
-
-        return new LazyCollection(function () use ($stream) {
-            $contentSoFar = '';
-            foreach ($stream as $response) {
-                $chunkContent = $response->choices[0]->delta->content;
-                if (!$chunkContent) {
-                    continue;
-                }
-
-                $contentSoFar .= $chunkContent;
-
-                yield new ChatStreamChunk($chunkContent, $contentSoFar);
-            }
+    public function generateTextStream(): LazyCollection
+    {
+        return new LazyCollection(function () {
+            yield from (new TextStream($this->params))->generate();
         });
-    }
-
-    protected function buildChatParams(
-        string $systemPrompt,
-        Collection $messages,
-    ): array {
-        return [
-            'temperature' => 0.3,
-            'max_tokens' => 2000,
-            'model' => 'gpt-4o-mini',
-            'messages' => [
-                ['role' => 'system', 'content' => $systemPrompt],
-                ...$messages
-                    ->map(
-                        fn(AssistantMessage|UserMessage $message) => [
-                            'role' =>
-                                $message instanceof AssistantMessage
-                                    ? 'assistant'
-                                    : 'user',
-                            'content' => $message->content,
-                        ],
-                    )
-                    ->toArray(),
-            ],
-        ];
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
-if (version_compare(PHP_VERSION, '8.1') === -1) {
-    exit('You need at least PHP 8.1 to install this application.');
+if (version_compare(PHP_VERSION, '8.2') === -1) {
+    exit('You need at least PHP 8.2 to install this application.');
 }
 
 // if not installed yet, redirect to public dir

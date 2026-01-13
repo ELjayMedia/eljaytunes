@@ -1,6 +1,3 @@
-import {DateRangeValue} from '../date-range-value';
-import {message} from '@ui/i18n/message';
-import {MessageDescriptor} from '@ui/i18n/message-descriptor';
 import {
   endOfMonth,
   endOfWeek,
@@ -9,13 +6,16 @@ import {
   startOfWeek,
   startOfYear,
 } from '@internationalized/date';
-import {startOfDay} from '@ui/utils/date/start-of-day';
-import {endOfDay} from '@ui/utils/date/end-of-day';
 import {getBootstrapData} from '@ui/bootstrap-data/bootstrap-data-store';
+import {message} from '@ui/i18n/message';
+import {MessageDescriptor} from '@ui/i18n/message-descriptor';
 import {getCurrentDateTime} from '@ui/i18n/use-current-date-time';
+import {endOfDay} from '@ui/utils/date/end-of-day';
+import {startOfDay} from '@ui/utils/date/start-of-day';
+import {DateRangeValue} from '../date-range-value';
 
 const Now = startOfDay(getCurrentDateTime());
-const locale = getBootstrapData()?.i18n?.language || 'en';
+const locale = getBootstrapData()?.i18n?.active || 'en';
 
 export interface DateRangePreset {
   key: number;

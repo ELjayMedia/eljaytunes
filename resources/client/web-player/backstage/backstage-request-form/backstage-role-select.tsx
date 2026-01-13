@@ -1,53 +1,43 @@
-import {Select, SelectItem} from '@heroui/react';
-import {Controller, useFormContext} from 'react-hook-form';
 import {Trans} from '@ui/i18n/trans';
+import {Item} from '@ui/forms/listbox/item';
+import {FormSelect} from '@ui/forms/select/select';
 import React from 'react';
 
 export function BackstageRoleSelect() {
-  const {control} = useFormContext();
   return (
-    <Controller
+    <FormSelect
       name="role"
-      control={control}
-      render={({field}) => (
-        <Select
-          label={<Trans message="Role" />}
-          selectedKeys={field.value ? [field.value] : []}
-          onSelectionChange={keys => {
-            const value = Array.from(keys)[0] as string;
-            field.onChange(value);
-          }}
-          className="mb-24"
-        >
-          <SelectItem key="artist">
-            <Trans message="Artist" />
-          </SelectItem>
-          <SelectItem key="agent">
-            <Trans message="Agent" />
-          </SelectItem>
-          <SelectItem key="composer">
-            <Trans message="Composer" />
-          </SelectItem>
-          <SelectItem key="label">
-            <Trans message="Label" />
-          </SelectItem>
-          <SelectItem key="manager">
-            <Trans message="Manager" />
-          </SelectItem>
-          <SelectItem key="musician">
-            <Trans message="Musician" />
-          </SelectItem>
-          <SelectItem key="producer">
-            <Trans message="Producer" />
-          </SelectItem>
-          <SelectItem key="publisher">
-            <Trans message="Publisher" />
-          </SelectItem>
-          <SelectItem key="songwriter">
-            <Trans message="Songwriter" />
-          </SelectItem>
-        </Select>
-      )}
-    />
+      label={<Trans message="Role" />}
+      selectionMode="single"
+      className="mb-24"
+    >
+      <Item value="artist">
+        <Trans message="Artist" />
+      </Item>
+      <Item value="agent">
+        <Trans message="Agent" />
+      </Item>
+      <Item value="composer">
+        <Trans message="Composer" />
+      </Item>
+      <Item value="label">
+        <Trans message="Label" />
+      </Item>
+      <Item value="manager">
+        <Trans message="Manager" />
+      </Item>
+      <Item value="musician">
+        <Trans message="Musician" />
+      </Item>
+      <Item value="producer">
+        <Trans message="Producer" />
+      </Item>
+      <Item value="publisher">
+        <Trans message="Publisher" />
+      </Item>
+      <Item value="songwriter">
+        <Trans message="Songwriter" />
+      </Item>
+    </FormSelect>
   );
 }

@@ -1,18 +1,12 @@
 import {MainSeekbar} from '@app/web-player/player-controls/seekbar/main-seekbar';
-import {Button} from '@heroui/react';
-import {usePlayerStore} from '@common/player/hooks/use-player-store';
-import {usePlayerActions} from '@common/player/hooks/use-player-actions';
-import {MediaPlayIcon} from '@ui/icons/media/media-play';
-import {MediaPauseIcon} from '@ui/icons/media/media-pause';
-import {MediaNextIcon} from '@ui/icons/media/media-next';
-import {MediaPreviousIcon} from '@ui/icons/media/media-previous';
-import {MediaShuffleIcon} from '@ui/icons/media/media-shuffle';
-import {MediaShuffleOnIcon} from '@ui/icons/media/media-shuffle-on';
-import {MediaRepeatIcon} from '@ui/icons/media/media-repeat';
-import {MediaRepeatOnIcon} from '@ui/icons/media/media-repeat-on';
+import {useIsMobileMediaQuery} from '@ui/utils/hooks/is-mobile-media-query';
+import clsx from 'clsx';
+import {PlayButton} from '@common/player/ui/controls/play-button';
+import {NextButton} from '@common/player/ui/controls/next-button';
+import {PreviousButton} from '@common/player/ui/controls/previous-button';
+import {ShuffleButton} from '@common/player/ui/controls/shuffle-button';
+import {RepeatButton} from '@common/player/ui/controls/repeat-button';
 import {BufferingIndicator} from '@app/web-player/player-controls/buffering-indicator';
-import {Tooltip} from '@ui/tooltip/tooltip';
-import {Trans} from '@ui/i18n/trans';
 
 interface Props {
   className?: string;
@@ -27,103 +21,24 @@ export function PlaybackControls({className}: Props) {
 }
 
 function PlaybackButtons() {
-  const player = usePlayerActions();
-  const playerReady = usePlayerStore(s => s.providerReady);
-  const isPlaying = usePlayerStore(s => s.isPlaying);
-  const isShuffling = usePlayerStore(s => s.shuffling);
-  const repeating = usePlayerStore(s => s.repeat);
+  const isMobile = useIsMobileMediaQuery();
 
+  // need to add a gap on mobile between buttons and seekbar, otherwise seekbar will be impossible to tap
   return (
-    <div className="mb-5 flex items-center justify-center gap-6 md:mb-0">
-      <Tooltip
-        label={
-          isShuffling ? (
-            <Trans message="Disable shuffle" />
-          ) : (
-            <Trans message="Enable shuffle" />
-          )
-        }
-        usePortal={false}
-      >
-        <Button
-          isIconOnly
-          variant="light"
-          size="sm"
-          color={isShuffling ? 'primary' : 'default'}
-          disabled={!playerReady}
-          onPress={() => player.toggleShuffling()}
-        >
-          {isShuffling ? <MediaShuffleOnIcon /> : <MediaShuffleIcon />}
-        </Button>
-      </Tooltip>
-      <Tooltip label={<Trans message="Previous" />} usePortal={false}>
-        <Button
-          isIconOnly
-          variant="light"
-          size="md"
-          disabled={!playerReady}
-          onPress={() => player.playPrevious()}
-        >
-          <MediaPreviousIcon />
-        </Button>
-      </Tooltip>
+    <div
+      className={clsx(
+        'flex items-center justify-center gap-6',
+        isMobile && 'mb-20',
+      )}
+    >
+      <ShuffleButton iconSize={isMobile ? 'md' : 'sm'} />
+      <PreviousButton size="md" />
       <div className="relative">
         <BufferingIndicator />
-        <Tooltip
-          label={
-            isPlaying ? <Trans message="Pause (k)" /> : <Trans message="Play (k)" />
-          }
-          usePortal={false}
-        >
-          <Button
-            isIconOnly
-            color="primary"
-            size="lg"
-            disabled={!playerReady}
-            onPress={() => {
-              if (isPlaying) {
-                player.pause();
-              } else {
-                player.play();
-              }
-            }}
-          >
-            {isPlaying ? <MediaPauseIcon /> : <MediaPlayIcon />}
-          </Button>
-        </Tooltip>
+        <PlayButton size="md" iconSize="xl" />
       </div>
-      <Tooltip label={<Trans message="Next" />} usePortal={false}>
-        <Button
-          isIconOnly
-          variant="light"
-          size="md"
-          disabled={!playerReady}
-          onPress={() => player.playNext()}
-        >
-          <MediaNextIcon />
-        </Button>
-      </Tooltip>
-      <Tooltip
-        label={
-          repeating === 'all'
-            ? <Trans message="Enable repeat one" />
-            : repeating === 'one'
-            ? <Trans message="Disable repeat" />
-            : <Trans message="Enable repeat" />
-        }
-        usePortal={false}
-      >
-        <Button
-          isIconOnly
-          variant="light"
-          size="sm"
-          color={repeating ? 'primary' : 'default'}
-          disabled={!playerReady}
-          onPress={() => player.toggleRepeatMode()}
-        >
-          {repeating === 'one' ? <MediaRepeatOnIcon /> : <MediaRepeatIcon />}
-        </Button>
-      </Tooltip>
+      <NextButton size="md" />
+      <RepeatButton iconSize={isMobile ? 'md' : 'sm'} />
     </div>
   );
 }

@@ -1,12 +1,12 @@
 import {useAuth} from '@common/auth/use-auth';
-import {useThemeSelector} from '@ui/themes/theme-selector-context';
+import {UserAvatar} from '@common/auth/user-avatar';
+import {NavbarAuthMenu} from '@common/ui/navigation/navbar/navbar-auth-menu';
 import {Badge} from '@ui/badge/badge';
 import {ButtonBase} from '@ui/buttons/button-base';
-import {ArrowDropDownIcon} from '@ui/icons/material/ArrowDropDown';
-import {ReactElement} from 'react';
 import {ListboxItemProps} from '@ui/forms/listbox/item';
-import {NavbarAuthMenu} from '@common/ui/navigation/navbar/navbar-auth-menu';
-import {UserAvatar} from '@common/auth/user-avatar';
+import {ArrowDropDownIcon} from '@ui/icons/material/ArrowDropDown';
+import {useThemeSelector} from '@ui/themes/theme-selector-context';
+import {ReactElement} from 'react';
 
 export interface NavbarAuthUserProps {
   items?: ReactElement<ListboxItemProps>[];
@@ -44,7 +44,7 @@ export function NavbarAuthUser({
     </ButtonBase>
   );
   const wideButton = (
-    <ButtonBase className="flex items-center">
+    <ButtonBase className="flex items-center" display="flex">
       {avatar}
       <span className="ml-12 mr-2 block max-w-124 overflow-x-hidden overflow-ellipsis text-sm">
         {user.name}
@@ -55,7 +55,9 @@ export function NavbarAuthUser({
 
   return (
     <NavbarAuthMenu items={items}>
-      <span>{variant === 'wide' ? wideButton : compactButton}</span>
+      <span className="block">
+        {variant === 'wide' ? wideButton : compactButton}
+      </span>
     </NavbarAuthMenu>
   );
 }

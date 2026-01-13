@@ -28,6 +28,19 @@ class ReverbAPI extends WebsocketProviderAPI
         $scheme = config('broadcasting.connections.reverb.options.scheme');
         $host = config('broadcasting.connections.reverb.options.host');
         $port = config('broadcasting.connections.reverb.options.port');
-        return $this->makeRequestWithCaching("$scheme://$host:$port/$path");
+
+        $params = [
+            'auth_signature' => hash_hmac(
+                'sha256',
+                "GET\n" . "/$path" . "\n",
+                config('broadcasting.connections.reverb.secret'),
+                false,
+            ),
+        ];
+
+        return $this->makeRequestWithCaching(
+            "$scheme://$host:$port/$path",
+            $params,
+        );
     }
 }

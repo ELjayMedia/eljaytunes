@@ -1,19 +1,19 @@
-import {ComponentPropsWithoutRef, useCallback, useEffect, useMemo} from 'react';
-import {
-  DashboardLayoutContext,
-  DashboardSidenavStatus,
-} from './dashboard-layout-context';
-import {AnimatePresence} from 'framer-motion';
 import {useControlledState} from '@react-stately/utils';
-import {useMediaQuery} from '@ui/utils/hooks/use-media-query';
+import {Underlay} from '@ui/overlays/underlay';
 import {
   getFromLocalStorage,
   setInLocalStorage,
 } from '@ui/utils/hooks/local-storage';
 import {useBlockBodyOverflow} from '@ui/utils/hooks/use-block-body-overflow';
-import clsx from 'clsx';
-import {Underlay} from '@ui/overlays/underlay';
+import {useMediaQuery} from '@ui/utils/hooks/use-media-query';
 import {usePrevious} from '@ui/utils/hooks/use-previous';
+import clsx from 'clsx';
+import {AnimatePresence} from 'framer-motion';
+import {ComponentPropsWithoutRef, useCallback, useEffect, useMemo} from 'react';
+import {
+  DashboardLayoutContext,
+  DashboardSidenavStatus,
+} from './dashboard-layout-context';
 
 interface DashboardLayoutProps extends ComponentPropsWithoutRef<'div'> {
   name: string;
@@ -131,7 +131,13 @@ export function DashboardLayout({
     >
       <div
         {...domProps}
-        className={clsx('relative isolate', gridClassName, className, height)}
+        className={clsx(
+          'relative isolate',
+          isMobile && 'dashboard-mobile-mode',
+          gridClassName,
+          className,
+          height,
+        )}
       >
         {children}
         <AnimatePresence>

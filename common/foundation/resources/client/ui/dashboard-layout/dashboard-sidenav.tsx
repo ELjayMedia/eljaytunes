@@ -112,6 +112,8 @@ function getSizeClassName(size: SidenavProps['size'] | 'compact'): string {
       return 'w-240';
     case 'lg':
       return 'w-288';
+    case 'xl':
+      return 'w-340';
     default:
       return size || '';
   }
@@ -127,7 +129,9 @@ function getAnimateSize(size: SidenavProps['size'] | 'compact') {
       return 240;
     case 'lg':
       return 288;
+    case 'xl':
+      return 340;
     default:
-      return null;
+      return size ? parseInt(size.replace(/^\D+/g, '')) : null;
   }
 }

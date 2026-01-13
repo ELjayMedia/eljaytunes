@@ -1,26 +1,26 @@
-import React, {useState} from 'react';
-import {Dialog} from '@ui/overlays/dialog/dialog';
-import {DialogBody} from '@ui/overlays/dialog/dialog-body';
-import {IconButton} from '@ui/buttons/icon-button';
-import {MediationIcon} from '@ui/icons/material/Mediation';
-import {Tooltip} from '@ui/tooltip/tooltip';
-import {Trans} from '@ui/i18n/trans';
-import {SpellcheckIcon} from '@ui/icons/material/Spellcheck';
-import {Menu, MenuTrigger} from '@ui/menu/menu-trigger';
-import {Button} from '@ui/buttons/button';
-import {KeyboardArrowDownIcon} from '@ui/icons/material/KeyboardArrowDown';
-import {Item} from '@ui/forms/listbox/item';
-import {useValueLists} from '@common/http/value-lists';
-import {ProgressBar} from '@ui/progress/progress-bar';
-import {useDialogContext} from '@ui/overlays/dialog/dialog-context';
-import {OpenInFullIcon} from '@ui/icons/material/OpenInFull';
-import {CloseFullscreenIcon} from '@ui/icons/material/CloseFullscreen';
 import {
   EnhanceTextWithAiInstruction,
   EnhanceTextWithAiPayload,
   EnhanceTextWithAiTone,
   useEnhanceTextWithAi,
 } from '@common/ai/modify-text-with-ai/use-enhance-text-with-ai';
+import {Button} from '@ui/buttons/button';
+import {IconButton} from '@ui/buttons/icon-button';
+import {Item} from '@ui/forms/listbox/item';
+import {Trans} from '@ui/i18n/trans';
+import {CloseFullscreenIcon} from '@ui/icons/material/CloseFullscreen';
+import {KeyboardArrowDownIcon} from '@ui/icons/material/KeyboardArrowDown';
+import {MediationIcon} from '@ui/icons/material/Mediation';
+import {OpenInFullIcon} from '@ui/icons/material/OpenInFull';
+import {SpellcheckIcon} from '@ui/icons/material/Spellcheck';
+import {Menu, MenuTrigger} from '@ui/menu/menu-trigger';
+import {Dialog} from '@ui/overlays/dialog/dialog';
+import {DialogBody} from '@ui/overlays/dialog/dialog-body';
+import {useDialogContext} from '@ui/overlays/dialog/dialog-context';
+import {ProgressBar} from '@ui/progress/progress-bar';
+import {Tooltip} from '@ui/tooltip/tooltip';
+import {getLanguageList} from '@ui/utils/intl/languages';
+import {useState} from 'react';
 
 interface Props {
   onModify: (handler: (text: string) => Promise<string>) => void;
@@ -58,7 +58,7 @@ export function ModifyTextWithAiPopup({onModify}: Props) {
             size="xs"
           />
         )}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 overflow-x-auto">
           <Tooltip label={<Trans message="Simplify text" />}>
             <IconButton
               disabled={modifyText.isPending}
@@ -164,7 +164,7 @@ interface TranslateDropdownProps {
   disabled: boolean;
 }
 function TranslateDropdown({onSelected, disabled}: TranslateDropdownProps) {
-  const {data} = useValueLists(['languages']);
+  const languages = getLanguageList();
   return (
     <MenuTrigger
       onItemSelected={value => onSelected(value as string)}
@@ -180,7 +180,7 @@ function TranslateDropdown({onSelected, disabled}: TranslateDropdownProps) {
         <Trans message="Translate" />
       </Button>
       <Menu>
-        {data?.languages?.map(language => (
+        {languages.map(language => (
           <Item value={language.code} key={language.code}>
             {language.name}
           </Item>

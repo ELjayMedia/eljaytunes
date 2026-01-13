@@ -11,6 +11,8 @@ use Common\Domains\CustomDomainController;
 use Common\Files\Controllers\DownloadFileController;
 use Common\Settings\Mail\ConnectGmailAccountController;
 use Common\Workspaces\Controllers\WorkspaceMembersController;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'web'], function () {
     // Download
@@ -21,7 +23,7 @@ Route::group(['middleware' => 'web'], function () {
 
     // UPDATE
     Route::get('update', [UpdateController::class, 'show']);
-    Route::get('update/perform', [UpdateController::class, 'performUpdate']);
+    Route::get('update/perform', [UpdateController::class, 'runManualUpdateActions']);
 
     // make sure workspace version of login and register pages are shown on frontend
     Route::get('workspace/join/login', [HomeController::class, 'show']);
@@ -104,7 +106,7 @@ Route::group(['middleware' => 'web'], function () {
     Route::get('register', [HomeController::class, 'show'])->name('register');
 });
 
-if (!config('common.site.installed')) {
+if (!config('app.installed')) {
     Route::get('install', [InstallController::class, 'introductionStep'])->name(
         'install',
     );
@@ -116,11 +118,19 @@ if (!config('common.site.installed')) {
     Route::post('install/database/validate', [
         InstallController::class,
         'insertAndValidateDatabaseCredentials',
-    ]);
+    ])->withoutMiddleware(ValidateCsrfToken::class);
     Route::get('install/admin', [InstallController::class, 'adminStep']);
     Route::post('install/admin/validate', [
         InstallController::class,
         'validateAdminCredentials',
-    ]);
+    ])->withoutMiddleware(ValidateCsrfToken::class);
     Route::get('install/finalize', [InstallController::class, 'finalizeStep']);
 }
+
+Route::get('sw.js', function () {
+    return response()
+    ->file(public_path('build/sw.js'), [
+        'Content-Type' => 'application/javascript; charset=utf-8',
+        'Service-Worker-Allowed' => '/',
+    ]);
+})->withoutMiddleware('web');

@@ -87,7 +87,9 @@ class ModifyTextWithAI
             ]);
         } catch (OpenAI\Exceptions\ErrorException $e) {
             if ($e->getErrorType() === 'insufficient_quota') {
-                throw new AuthorizationException(__('policies.ai_quota_exceeded'));
+                throw new AuthorizationException(
+                    __('policies.ai_quota_exceeded'),
+                );
             }
         }
 

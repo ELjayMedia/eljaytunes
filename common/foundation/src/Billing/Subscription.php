@@ -4,7 +4,6 @@ use App\Models\User;
 use Common\Billing\Gateways\Contracts\CommonSubscriptionGatewayActions;
 use Common\Billing\Gateways\Paypal\Paypal;
 use Common\Billing\Gateways\Stripe\Stripe;
-use Common\Billing\Gateways\Paystack\Paystack;
 use Common\Billing\Invoices\Invoice;
 use Common\Billing\Models\Price;
 use Common\Billing\Models\Product;
@@ -40,6 +39,7 @@ class Subscription extends BaseModel
         'trial_ends_at' => 'datetime',
         'ends_at' => 'datetime',
         'renews_at' => 'datetime',
+        'user_id' => 'integer',
     ];
 
     public function getOnGracePeriodAttribute(): bool
@@ -202,7 +202,7 @@ class Subscription extends BaseModel
         $this->delete();
         $this->invoices()->delete();
 
-        $this->user->update([
+        $this->user?->update([
             'card_last_four' => null,
             'card_brand' => null,
             'card_expires' => null,
@@ -255,8 +255,6 @@ class Subscription extends BaseModel
             return app(Stripe::class);
         } elseif ($this->gateway_name === 'paypal') {
             return app(Paypal::class);
-        } elseif ($this->gateway_name === 'paystack') {
-            return app(Paystack::class);
         }
 
         return null;
@@ -266,7 +264,7 @@ class Subscription extends BaseModel
     {
         return [
             'id' => $this->id,
-            'name' => $this->gateway_name,
+            'name' => $this->this->gateway_name,
             'model_type' => self::MODEL_TYPE,
         ];
     }

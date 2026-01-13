@@ -4,18 +4,18 @@ namespace App\Services\Providers\Spotify;
 
 use App\Models\Album;
 use App\Models\Artist;
-use App\Services\Providers\SaveOrUpdate;
+use App\Services\Providers\UpsertsDataIntoDB;
 use Illuminate\Support\Collection;
 
 class SaveMultipleSpotifyAlbums
 {
-    use SaveOrUpdate;
+    use UpsertsDataIntoDB;
 
     public function execute(
         Collection $spotifyAlbums,
         string $orderBy,
     ): Collection {
-        $this->saveOrUpdate($spotifyAlbums, 'albums');
+        $this->upsert($spotifyAlbums, 'albums');
 
         $savedAlbums = Album::whereIn(
             'spotify_id',
@@ -30,7 +30,7 @@ class SaveMultipleSpotifyAlbums
             ->pluck('artists')
             ->flatten(1)
             ->unique('spotify_id');
-        $this->saveOrUpdate($spotifyArtists, 'artists');
+        $this->upsert($spotifyArtists, 'artists');
         $savedArtists = Artist::whereIn(
             'spotify_id',
             $spotifyArtists->pluck('spotify_id'),
@@ -70,7 +70,7 @@ class SaveMultipleSpotifyAlbums
                 });
             })
             ->flatten(1);
-        $this->saveOrUpdate($pivots, 'artist_album');
+        $this->upsert($pivots, 'artist_album');
 
         (new SpotifyTrackSaver())->save($spotifyAlbums, $savedAlbums);
 
