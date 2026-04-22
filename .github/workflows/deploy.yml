@@ -64,7 +64,6 @@ jobs:
       - name: Composer install
         run: composer install $COMPOSER_FLAGS
 
-      # If your BeMusic build has a front-end step; adjust as needed:
       - name: Build front-end (Vite/Tailwind)
         run: |
           if [ -f package.json ]; then
@@ -86,9 +85,7 @@ jobs:
             --exclude="storage" \
             --exclude="vendor" \
             ./ artifact/app/
-          # keep vendor to avoid prod box compiling if you prefer
           rsync -a vendor artifact/app/vendor || true
-          # public/build (Vite) if exists
           if [ -d public/build ]; then rsync -a public/build artifact/app/public/build; fi
 
       - name: Add SSH key
@@ -128,18 +125,11 @@ jobs:
               exit 1
             fi
           done
-          ssh $PROD_USER@$PROD_HOST "mkdir -p $RELEASE_DIR"
 
-      - name: Rsync artifact to server
-        run: |
-          rsync -az --delete \
-            -e "ssh" \
-            artifact/app/ \
-            $PROD_USER@$PROD_HOST:$RELEASE_DIR/
       - name: Link shared defaults into release
         run: |
           for attempt in {1..3}; do
-            if ssh $PROD_USER@$PROD_HOST "
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST "
               set -euo pipefail
               mkdir -p '$SHARED_PATH/common/resources/defaults'
               [ -f '$SHARED_PATH/common/resources/defaults/lorem.html' ] || echo '<!doctype html><p>placeholder</p>' > '$SHARED_PATH/common/resources/defaults/lorem.html'
@@ -154,33 +144,21 @@ jobs:
               exit 1
             fi
           done
+
       - name: Link shared files & optimize
         run: |
           for attempt in {1..3}; do
-            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST bash <<'EOF'
-set -euo pipefail
-
-RELEASE_DIR="{{RELEASE_DIR}}"
-SHARED_PATH="{{SHARED_PATH}}"
-CURRENT_PATH="{{CURRENT_PATH}}"
-
-# .env from shared
-ln -sfn $SHARED_PATH/.env $RELEASE_DIR/.env
-
-# storage: use shared storage
-rm -rf $RELEASE_DIR/storage
-ln -sfn $SHARED_PATH/storage $RELEASE_DIR/storage
-
-cd $RELEASE_DIR
-
-# Laravel cache/optimize
-php artisan config:cache || true
-php artisan route:cache || true
-php artisan view:cache || true
-
-# Storage link
-php artisan storage:link || true
-EOF
+            if ssh -o StrictHostKeyChecking=no $PROD_USER@$PROD_HOST bash << EOF
+          set -euo pipefail
+          ln -sfn $SHARED_PATH/.env $RELEASE_DIR/.env
+          rm -rf $RELEASE_DIR/storage
+          ln -sfn $SHARED_PATH/storage $RELEASE_DIR/storage
+          cd $RELEASE_DIR
+          php artisan config:cache || true
+          php artisan route:cache || true
+          php artisan view:cache || true
+          php artisan storage:link || true
+          EOF
             then
               break
             elif [ $attempt -lt 3 ]; then
@@ -189,34 +167,6 @@ EOF
               exit 1
             fi
           done
-          ssh $PROD_USER@$PROD_HOST bash << 'EOF'
-          set -e
-
-          RELEASE_DIR="{{RELEASE_DIR}}"
-          SHARED_PATH="{{SHARED_PATH}}"
-          CURRENT_PATH="{{CURRENT_PATH}}"
-
-          # .env from shared
-          ln -sfn $SHARED_PATH/.env $RELEASE_DIR/.env
-
-          # storage: use shared storage
-          rm -rf $RELEASE_DIR/storage
-          ln -sfn $SHARED_PATH/storage $RELEASE_DIR/storage
-
-          cd $RELEASE_DIR
-
-          # Laravel cache/optimize
-          php artisan config:cache || true
-          php artisan route:cache || true
-          php artisan view:cache || true
-
-          # Storage link
-          php artisan storage:link || true
-          EOF
-        env:
-          RELEASE_DIR: ${{ env.RELEASE_DIR }}
-          SHARED_PATH: ${{ env.SHARED_PATH }}
-          CURRENT_PATH: ${{ env.CURRENT_PATH }}
 
       - name: (Optional) Run migrations
         if: env.RUN_MIGRATIONS == 'true'
@@ -267,18 +217,3 @@ EOF
               exit 1
             fi
           done
-          ssh $PROD_USER@$PROD_HOST "cd $RELEASE_DIR && php artisan migrate --force || (echo 'Migration failed'; exit 1)"
-
-      - name: Atomically switch current -> new release
-        run: |
-          ssh $PROD_USER@$PROD_HOST "ln -sfn $RELEASE_DIR $CURRENT_PATH"
-
-      - name: Reload services
-        run: |
-          ssh $PROD_USER@$PROD_HOST "sudo systemctl reload nginx || true"
-          ssh $PROD_USER@$PROD_HOST "sudo systemctl restart $PHP_FPM_SERVICE || true"
-          ssh $PROD_USER@$PROD_HOST "sudo supervisorctl reread && sudo supervisorctl update || true"
-
-      - name: Keep last 5 releases
-        run: |
-          ssh $PROD_USER@$PROD_HOST "cd $RELEASES_PATH && ls -1t | tail -n +6 | xargs -r rm -rf"
