@@ -18,6 +18,10 @@ export interface AdminServerSettings {
   stripe_key?: string;
   stripe_secret?: string;
   stripe_webhook_secret?: string;
+  payments_sidecar_url?: string;
+  sidecar_shared_secret?: string;
+  callback_hmac_secret?: string;
+  payments_sidecar_env_path?: string;
 
   // social login
   envato_id?: string;

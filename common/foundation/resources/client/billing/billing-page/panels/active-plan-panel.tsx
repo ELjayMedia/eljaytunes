@@ -12,6 +12,9 @@ import {Link} from 'react-router';
 
 export function ActivePlanPanel() {
   const query = useSuspenseQuery(billingQueries.user());
+  const canChangePlan = !['none', 'paystack', 'momo', 'deltapay'].includes(
+    query.data.subscription.gateway_name,
+  );
 
   const renewDate = (
     <FormattedDate preset="long" date={query.data.subscription.renews_at} />
@@ -45,7 +48,7 @@ export function ActivePlanPanel() {
               className="mb-12 w-full"
               elementType={Link}
               to="/billing/change-plan"
-              disabled={query.data.subscription.gateway_name === 'none'}
+              disabled={!canChangePlan}
             >
               <Trans message="Change plan" />
             </Button>

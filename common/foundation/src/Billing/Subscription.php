@@ -3,6 +3,7 @@
 use App\Models\User;
 use Common\Billing\Gateways\Contracts\CommonSubscriptionGatewayActions;
 use Common\Billing\Gateways\Paypal\Paypal;
+use Common\Billing\Gateways\Sidecar\Sidecar;
 use Common\Billing\Gateways\Stripe\Stripe;
 use Common\Billing\Invoices\Invoice;
 use Common\Billing\Models\Price;
@@ -255,6 +256,8 @@ class Subscription extends BaseModel
             return app(Stripe::class);
         } elseif ($this->gateway_name === 'paypal') {
             return app(Paypal::class);
+        } elseif (in_array($this->gateway_name, Sidecar::PROVIDERS)) {
+            return app(Sidecar::class);
         }
 
         return null;

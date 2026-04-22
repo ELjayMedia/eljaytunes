@@ -62,6 +62,16 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
     ],
 
+    'sidecar' => [
+        'url' => env('PAYMENTS_SIDECAR_URL'),
+        'shared_secret' => env('SIDECAR_SHARED_SECRET'),
+        'callback_hmac_secret' => env('CALLBACK_HMAC_SECRET'),
+        'env_path' => env(
+            'PAYMENTS_SIDECAR_ENV_PATH',
+            '/var/www/html/eljaytunes-payments/.env',
+        ),
+    ],
+
     /**
      * Socialite login credentials
      */

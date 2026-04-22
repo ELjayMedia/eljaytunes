@@ -8,7 +8,7 @@ export interface Subscription {
   product_id: number;
   user_id: number;
   on_grace_period?: boolean;
-  gateway_name: 'stripe' | 'paypal' | 'none';
+  gateway_name: 'stripe' | 'paypal' | 'paystack' | 'momo' | 'deltapay' | 'none';
   gateway_id: string;
   gateway_status: string;
   valid?: boolean;

@@ -8,6 +8,7 @@ import {Navigate, useParams} from 'react-router';
 import {CheckoutLayout} from './checkout-layout';
 import {CheckoutProductSummary} from './checkout-product-summary';
 import {usePaypal} from './paypal/use-paypal';
+import {SidecarCheckoutOptions} from './sidecar/sidecar-checkout-options';
 import {StripeElementsForm} from './stripe/stripe-elements-form';
 
 export function Component() {
@@ -17,10 +18,7 @@ export function Component() {
     productId,
     priceId,
   });
-  const {
-    base_url,
-    billing: {stripe},
-  } = useSettings();
+  const {base_url, billing} = useSettings();
 
   if (productQuery.isLoading) {
     return <FullPageLoader screen />;
@@ -30,6 +28,14 @@ export function Component() {
     p => p.id === parseInt(productId!),
   );
   const price = product?.prices.find(p => p.id === parseInt(priceId!));
+  const sidecarProviders = billing?.sidecar?.providers;
+  const sidecarEnabled = !![
+    sidecarProviders?.paystack?.enable,
+    sidecarProviders?.momo?.enable,
+    sidecarProviders?.deltapay?.enable,
+  ].some(Boolean);
+  const paypalEnabled = !!billing?.paypal?.enable;
+  const stripeEnabled = !!billing?.stripe?.enable;
 
   // make sure product and price exists in backend
   if (!product || !price || productQuery.status === 'error') {
@@ -45,7 +51,7 @@ export function Component() {
         <h1 className="mb-40 text-4xl">
           <Trans message="Checkout" />
         </h1>
-        {stripe.enable ? (
+        {billing?.stripe?.enable ? (
           <Fragment>
             <StripeElementsForm
               productId={productId}
@@ -55,10 +61,14 @@ export function Component() {
               createType="subscription"
               returnUrl={`${base_url}/checkout/${productId}/${priceId}/stripe/done`}
             />
-            <Separator />
           </Fragment>
         ) : null}
-        <div ref={paypalElementRef} />
+        {stripeEnabled && (paypalEnabled || sidecarEnabled) ? <Separator /> : null}
+        {paypalEnabled ? <div ref={paypalElementRef} /> : null}
+        {paypalEnabled && sidecarEnabled ? <Separator /> : null}
+        {sidecarEnabled ? (
+          <SidecarCheckoutOptions productId={productId!} priceId={priceId!} />
+        ) : null}
         <div className="mt-30 text-xs text-muted">
           <Trans message="You’ll be charged until you cancel your subscription. Previous charges won’t be refunded when you cancel unless it’s legally required. Your payment data is encrypted and secure. By subscribing your agree to our terms of service and privacy policy." />
         </div>

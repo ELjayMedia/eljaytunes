@@ -49,6 +49,21 @@ export const SubscriptionIndexPageFilters: BackendFilter[] = [
           value: 'paypal',
         },
         {
+          key: 'paystack',
+          label: message('Paystack'),
+          value: 'paystack',
+        },
+        {
+          key: 'momo',
+          label: message('MTN MoMo'),
+          value: 'momo',
+        },
+        {
+          key: 'deltapay',
+          label: message('DeltaPay'),
+          value: 'deltapay',
+        },
+        {
           key: 'none',
           label: message('None'),
           value: 'none',

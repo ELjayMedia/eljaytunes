@@ -1,6 +1,7 @@
 <?php namespace Common\Core\Bootstrap;
 
 use App\Models\User;
+use Common\Billing\Gateways\Sidecar\Sidecar;
 use Common\Billing\Gateways\Stripe\FormatsMoney;
 use Common\Core\AppUrl;
 use Common\Files\Uploads\Uploads;
@@ -62,6 +63,9 @@ class BaseBootstrapData implements BootstrapData
         $this->data['guest_role'] = app('guestRole')?->load('permissions');
         $this->data['themes'] = $this->getThemes();
         $this->setInitialTheme();
+        $this->data['settings']['billing']['sidecar'] = app(
+            Sidecar::class,
+        )->getFrontendConfig();
         $this->setUploadingTypes();
         $this->setLocalizationData();
 

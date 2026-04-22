@@ -18,6 +18,8 @@ use Common\Auth\Controllers\UserSessionsController;
 use Common\Auth\Middleware\VerifyApiAccessMiddleware;
 use Common\Auth\Roles\RolesController;
 use Common\Billing\BillingUserController;
+use Common\Billing\Gateways\Sidecar\SidecarController;
+use Common\Billing\Gateways\Sidecar\SidecarWebhookController;
 use Common\Billing\Gateways\Paypal\PaypalController;
 use Common\Billing\Gateways\Stripe\StripeController;
 use Common\Billing\Gateways\SyncProductsController;
@@ -70,6 +72,11 @@ use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
 // prettier-ignore
 Route::group(['prefix' => 'v1'], function () {
+    Route::post('payments/sidecar-callback', [
+        SidecarWebhookController::class,
+        'handle',
+    ])->withoutMiddleware(VerifyApiAccessMiddleware::class);
+
     Route::group(['middleware' => ['optionalAuth:sanctum', 'verified', 'verifyApiAccess']], function () {
         // FILE ENTRIES
         Route::get('file-entries/{fileEntry}/model', [FileEntriesController::class, 'showModel']);
@@ -218,6 +225,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('billing/stripe/change-default-payment-method', [StripeController::class, 'changeDefaultPaymentMethod']);
         Route::post('billing/stripe/store-subscription-details-locally', [StripeController::class, 'storeSubscriptionDetailsLocally']);
         Route::post('billing/paypal/store-subscription-details-locally', [PaypalController::class, 'storeSubscriptionDetailsLocally']);
+        Route::post('billing/sidecar/create-intent', [SidecarController::class, 'createIntent']);
         Route::get('billing/user', BillingUserController::class);
 
         // CUSTOM DOMAINS

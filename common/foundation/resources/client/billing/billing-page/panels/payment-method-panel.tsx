@@ -10,9 +10,16 @@ import paypalSvg from './paypal.svg';
 
 export function PaymentMethodPanel() {
   const query = useSuspenseQuery(billingQueries.user());
+  const isSidecar = ['paystack', 'momo', 'deltapay'].includes(
+    query.data.subscription.gateway_name,
+  );
 
   const isPaypal = query.data.subscription.gateway_name === 'paypal';
-  const PaymentMethod = isPaypal ? PaypalPaymentMethod : CardPaymentMethod;
+  const PaymentMethod = isPaypal
+    ? PaypalPaymentMethod
+    : isSidecar
+      ? SidecarPaymentMethod
+      : CardPaymentMethod;
 
   return (
     <BillingPlanPanel title={<Trans message="Payment method" />}>
@@ -21,6 +28,31 @@ export function PaymentMethodPanel() {
         linkClassName="flex items-center gap-4 text-muted mt-18 block hover:underline"
       />
     </BillingPlanPanel>
+  );
+}
+
+function SidecarPaymentMethod({methodClassName, linkClassName}: PaymentMethodProps) {
+  const query = useSuspenseQuery(billingQueries.user());
+  const providerName =
+    query.data.subscription.gateway_name === 'momo'
+      ? 'MTN MoMo'
+      : query.data.subscription.gateway_name === 'deltapay'
+        ? 'DeltaPay'
+        : 'Paystack';
+
+  return (
+    <Fragment>
+      <div className={methodClassName}>
+        <Trans
+          message="Managed through :provider"
+          values={{provider: providerName}}
+        />
+      </div>
+      <Link className={linkClassName} to="/billing/change-payment-method">
+        <EditIcon size="sm" />
+        <Trans message="View available payment methods" />
+      </Link>
+    </Fragment>
   );
 }
 

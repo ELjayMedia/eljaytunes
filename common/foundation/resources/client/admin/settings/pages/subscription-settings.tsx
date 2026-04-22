@@ -39,6 +39,10 @@ export function Component() {
         stripe_key: data.server?.stripe_key ?? '',
         stripe_secret: data.server?.stripe_secret ?? '',
         stripe_webhook_secret: data.server?.stripe_webhook_secret ?? '',
+        payments_sidecar_url: data.server?.payments_sidecar_url ?? '',
+        sidecar_shared_secret: data.server?.sidecar_shared_secret ?? '',
+        callback_hmac_secret: data.server?.callback_hmac_secret ?? '',
+        payments_sidecar_env_path: data.server?.payments_sidecar_env_path ?? '',
       },
     },
   });
@@ -48,6 +52,7 @@ export function Component() {
       <GeneralSection />
       <PaypalSection />
       <StripeSection />
+      <SidecarSection />
       <InvoiceAddressSection />
       <InvoiceNotesSection />
     </AdminSettingsLayout>
@@ -190,6 +195,43 @@ function StripeSection() {
           )}
         </SettingsErrorGroup>
       )}
+    </SettingsPanel>
+  );
+}
+
+function SidecarSection() {
+  return (
+    <SettingsPanel
+      className="mb-24"
+      title={<Trans message="Sidecar Gateway" />}
+      description={
+        <Trans message="Configure the Sidecar payments service used for Paystack, MTN MoMo, and DeltaPay. Available methods are detected automatically from the Sidecar env file." />
+      }
+    >
+      <FormTextField
+        size="sm"
+        name="server.payments_sidecar_url"
+        label={<Trans message="Sidecar service URL" />}
+      />
+      <FormTextField
+        size="sm"
+        name="server.sidecar_shared_secret"
+        label={<Trans message="Sidecar shared secret" />}
+        className="mt-20"
+      />
+      <FormTextField
+        size="sm"
+        name="server.callback_hmac_secret"
+        label={<Trans message="Sidecar callback HMAC secret" />}
+        className="mt-20"
+      />
+      <FormTextField
+        size="sm"
+        name="server.payments_sidecar_env_path"
+        label={<Trans message="Sidecar env file path" />}
+        className="mt-20"
+        placeholder="/var/www/html/eljaytunes-payments/.env"
+      />
     </SettingsPanel>
   );
 }

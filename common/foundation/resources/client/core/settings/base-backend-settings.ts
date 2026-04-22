@@ -104,6 +104,26 @@ export interface BaseBackendSettings {
     stripe: {
       enable: boolean;
     };
+    sidecar?: {
+      enable?: boolean;
+      providers?: {
+        paystack?: {
+          enable?: boolean;
+          requires_phone?: boolean;
+          label?: string;
+        };
+        momo?: {
+          enable?: boolean;
+          requires_phone?: boolean;
+          label?: string;
+        };
+        deltapay?: {
+          enable?: boolean;
+          requires_phone?: boolean;
+          label?: string;
+        };
+      };
+    };
   };
   notifications: {
     integrated: boolean;
