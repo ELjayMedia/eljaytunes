@@ -1,0 +1,56 @@
+name: Dependency refresh
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh-lockfiles:
+    name: Refresh npm and Composer lockfiles
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Refresh npm lockfile within allowed ranges
+        run: npm update --package-lock-only
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: Refresh Composer lockfile within allowed ranges
+        run: composer update --with-all-dependencies --no-interaction --no-progress
+
+      - name: Run npm audit
+        run: npm audit --audit-level=moderate
+
+      - name: Run Composer audit
+        run: composer audit --locked
+
+      - name: Create dependency refresh PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/dependency-refresh
+          delete-branch: true
+          title: "chore: refresh dependency lockfiles"
+          commit-message: "chore: refresh dependency lockfiles"
+          labels: dependencies, security
+          body: |
+            Refreshes npm and Composer lockfiles within the existing package constraints, then runs npm and Composer security audits.
+
+            This is intended to clear lockfile-based Dependabot alerts without broad manual dependency edits.
