@@ -1,0 +1,72 @@
+name: Dependency refresh
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh-lockfiles:
+    name: Refresh npm and Composer lockfiles
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Refresh npm lockfile within allowed ranges
+        run: npm update --package-lock-only
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: Refresh Composer lockfile within allowed ranges
+        run: composer update --with-all-dependencies --no-interaction --no-progress
+
+      - name: Run npm audit
+        continue-on-error: true
+        run: |
+          set +e
+          npm audit --audit-level=moderate
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::npm audit still reports vulnerabilities after lockfile refresh. Dependabot may need explicit manifest upgrades."
+          fi
+          exit 0
+
+      - name: Run Composer audit
+        continue-on-error: true
+        run: |
+          set +e
+          composer audit --locked
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Composer audit still reports vulnerabilities after lockfile refresh. Dependabot may need explicit manifest upgrades."
+          fi
+          exit 0
+
+      - name: Create dependency refresh PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/dependency-refresh
+          delete-branch: true
+          title: "chore: refresh dependency lockfiles"
+          commit-message: "chore: refresh dependency lockfiles"
+          labels: dependencies, security
+          body: |
+            Refreshes npm and Composer lockfiles within the existing package constraints, then runs npm and Composer security audits.
+
+            If audits still report vulnerabilities after the refresh, the remaining fixes likely require explicit `package.json` or `composer.json` version constraint upgrades.
