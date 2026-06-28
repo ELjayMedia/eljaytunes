@@ -123,7 +123,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "fs-extra": "^11.3.1",
     "laravel-vite-plugin": "^1.2.0",
-    "postcss": "^8.5.3",
+    "postcss": "^8.5.15",
     "postcss-nesting": "^13.0.1",
     "prettier": "^3.5.3",
     "prettier-plugin-blade": "^2.1.21",
