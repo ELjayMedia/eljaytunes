@@ -2,6 +2,11 @@ name: Dependency refresh
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - security/dependabot-audit-hardening
+    paths:
+      - '.github/workflows/dependency-refresh.yml'
   schedule:
     - cron: '0 4 * * 1'
 
@@ -61,6 +66,7 @@ jobs:
       - name: Create dependency refresh PR
         uses: peter-evans/create-pull-request@v7
         with:
+          base: security/dependabot-audit-hardening
           branch: chore/dependency-refresh
           delete-branch: true
           title: "chore: refresh dependency lockfiles"
