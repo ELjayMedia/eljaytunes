@@ -54,7 +54,7 @@
     "pda/pheanstalk": "^5.0",
     "predis/predis": "^2.3",
     "pusher/pusher-php-server": "^7.2",
-    "react/promise": "^2.3",
+    "react/promise": "^3.3",
     "sentry/sentry-laravel": "^4.1",
     "smalot/pdfparser": "^2.11",
     "spatie/color": "^1.5",
