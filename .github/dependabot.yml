@@ -9,7 +9,6 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
-      - "security"
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -47,7 +46,6 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
-      - "security"
     commit-message:
       prefix: "chore"
       include: "scope"
