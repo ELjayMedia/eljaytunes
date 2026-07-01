@@ -30,15 +30,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Audit npm dependencies
-        continue-on-error: true
-        run: |
-          set +e
-          npm audit --audit-level=moderate
-          status=$?
-          if [ "$status" -ne 0 ]; then
-            echo "::warning::npm audit found vulnerabilities. Dependabot/dependency-refresh PRs will remediate these separately."
-          fi
-          exit 0
+        run: npm audit --audit-level=moderate
 
   composer-audit:
     name: Composer audit
@@ -58,12 +50,4 @@ jobs:
         run: composer validate --strict --no-check-publish
 
       - name: Audit Composer dependencies
-        continue-on-error: true
-        run: |
-          set +e
-          composer audit --locked
-          status=$?
-          if [ "$status" -ne 0 ]; then
-            echo "::warning::Composer audit found vulnerabilities. Dependabot/dependency-refresh PRs will remediate these separately."
-          fi
-          exit 0
+        run: composer audit --locked
