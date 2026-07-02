@@ -124,7 +124,7 @@
     "laravel-vite-plugin": "^3.1.0",
     "postcss": "^8.5.15",
     "postcss-nesting": "^13.0.1",
-    "prettier": "^3.9.1",
+    "prettier": "^3.9.4",
     "prettier-plugin-blade": "^2.1.21",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "simple-git": "^3.28.0",
