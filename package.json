@@ -98,7 +98,7 @@
   "devDependencies": {
     "@prettier/plugin-php": "^0.25.0",
     "@rollup/plugin-replace": "^6.0.2",
-    "@tailwindcss/typography": "^0.5.16",
+    "@tailwindcss/typography": "^0.5.20",
     "@tanstack/react-query-devtools": "^5.80.7",
     "@types/cloudflare-turnstile": "^0.2.2",
     "@types/dot-object": "^2.1.6",
