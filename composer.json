@@ -70,7 +70,7 @@
     "symfony/stopwatch": "^7.2",
     "teamtnt/laravel-scout-tntsearch-driver": "^15.0",
     "torann/geoip": "^3.0",
-    "webd/language": "^0.3.0",
+    "webd/language": "^0.4",
     "webklex/php-imap": "^6.1",
     "willdurand/email-reply-parser": "^2.10",
     "willdurand/negotiation": "^3.1",

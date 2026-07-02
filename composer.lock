@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f83966bcf4b5e3bf422f57ebff8a4f22",
+    "content-hash": "40995bb81078c34e9708b31f91732c55",
     "packages": [
         {
             "name": "ably/ably-php",
@@ -15837,31 +15837,40 @@
         },
         {
             "name": "webd/language",
-            "version": "v0.3",
+            "version": "0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tdebatty/php-language-processing.git",
-                "reference": "dce4897dfe80eb0fa5683af71ac8aa30ac1ba409"
+                "reference": "aedd3edca961dcaf96ec73dda388a00d530b425c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tdebatty/php-language-processing/zipball/dce4897dfe80eb0fa5683af71ac8aa30ac1ba409",
-                "reference": "dce4897dfe80eb0fa5683af71ac8aa30ac1ba409",
+                "url": "https://api.github.com/repos/tdebatty/php-language-processing/zipball/aedd3edca961dcaf96ec73dda388a00d530b425c",
+                "reference": "aedd3edca961dcaf96ec73dda388a00d530b425c",
                 "shasum": ""
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^12.0",
+                "slevomat/coding-standard": "^8.28",
+                "squizlabs/php_codesniffer": "^4.0"
             },
             "type": "library",
             "autoload": {
-                "psr-0": {
-                    "": "src/"
+                "psr-4": {
+                    "webd\\language\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
             "description": "A library for language processing. Includes string distance function (Levenshtein, Jaro-Winkler,...), stemming, etc.",
             "support": {
                 "issues": "https://github.com/tdebatty/php-language-processing/issues",
-                "source": "https://github.com/tdebatty/php-language-processing/tree/master"
+                "source": "https://github.com/tdebatty/php-language-processing/tree/0.4"
             },
-            "time": "2017-01-24T08:34:43+00:00"
+            "time": "2026-03-26T14:31:51+00:00"
         },
         {
             "name": "webklex/php-imap",
