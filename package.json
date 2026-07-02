@@ -96,7 +96,7 @@
     "zustand": "^5.0.4"
   },
   "devDependencies": {
-    "@prettier/plugin-php": "^0.22.4",
+    "@prettier/plugin-php": "^0.25.0",
     "@rollup/plugin-replace": "^6.0.2",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/react-query-devtools": "^5.80.7",
