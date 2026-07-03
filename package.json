@@ -114,7 +114,7 @@
     "autoprefixer": "^10.4.21",
     "babel-loader": "^10.1.1",
     "cli-progress": "^3.12.0",
-    "eslint": "^9.25.1",
+    "eslint": "^10.6.0",
     "eslint-config-prettier": "^10.1.2",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
