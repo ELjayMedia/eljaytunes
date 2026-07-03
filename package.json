@@ -14,7 +14,7 @@
     "@floating-ui/react-dom": "^2.1.2",
     "@internationalized/date": "^3.8.0",
     "@internationalized/number": "^3.6.1",
-    "@paypal/paypal-js": "^8.2.0",
+    "@paypal/paypal-js": "^10.0.2",
     "@react-aria/focus": "^3.22.1",
     "@react-aria/interactions": "^3.28.1",
     "@react-aria/overlays": "^3.32.1",
