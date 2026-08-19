@@ -58,7 +58,7 @@
     "eventsource-parser": "^3.0.2",
     "framer-motion": "^12.9.4",
     "fscreen": "^1.2.0",
-    "get-video-id": "^4.1.7",
+    "get-video-id": "^4.2.0",
     "highlight.js": "^11.11.1",
     "hls.js": "^1.6.2",
     "immer": "^10.1.1",
