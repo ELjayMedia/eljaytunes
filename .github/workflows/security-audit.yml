@@ -27,7 +27,7 @@ jobs:
           cache: npm
 
       - name: Validate npm lockfile
-        run: npm ci --ignore-scripts --legacy-peer-deps
+        run: npm ci --ignore-scripts
 
       - name: Audit npm dependencies
         continue-on-error: true
@@ -55,7 +55,7 @@ jobs:
           coverage: none
 
       - name: Validate Composer manifest
-        run: composer validate --strict --no-check-publish --no-check-all
+        run: composer validate --strict --no-check-publish
 
       - name: Audit Composer dependencies
         continue-on-error: true
