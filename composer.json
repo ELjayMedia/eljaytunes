@@ -68,7 +68,7 @@
     "symfony/mailgun-mailer": "^7.2",
     "symfony/postmark-mailer": "^7.2",
     "symfony/stopwatch": "^7.2",
-    "teamtnt/laravel-scout-tntsearch-driver": "^15.0",
+    "teamtnt/laravel-scout-tntsearch-driver": "^16.1",
     "torann/geoip": "^3.0",
     "webd/language": "^0.4",
     "webklex/php-imap": "^6.1",
