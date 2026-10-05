@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "types": ["*"],
     "baseUrl": "",
     "paths": {
       "@ui/*": ["common/foundation/resources/client/ui/library/*"],
