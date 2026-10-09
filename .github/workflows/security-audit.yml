@@ -30,15 +30,17 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Audit npm dependencies
-        continue-on-error: true
         run: |
-          set +e
-          npm audit --audit-level=moderate
-          status=$?
+          npm audit --audit-level=moderate 2>&1 | tee npm-audit-output.txt
+          status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            echo "::warning::npm audit found vulnerabilities. Dependabot/dependency-refresh PRs will remediate these separately."
+            echo ""
+            echo "::error::npm audit found vulnerabilities at or above moderate severity."
+            echo "::error::See the full audit output above for affected packages and advisories."
+            echo "::error::Remediation: update the affected dependencies and open a PR."
+            exit 1
           fi
-          exit 0
+          echo "npm audit passed: no vulnerabilities at or above moderate severity."
 
   composer-audit:
     name: Composer audit
@@ -58,12 +60,14 @@ jobs:
         run: composer validate --strict --no-check-publish
 
       - name: Audit Composer dependencies
-        continue-on-error: true
         run: |
-          set +e
-          composer audit --locked
-          status=$?
+          composer audit --locked 2>&1 | tee composer-audit-output.txt
+          status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            echo "::warning::Composer audit found vulnerabilities. Dependabot/dependency-refresh PRs will remediate these separately."
+            echo ""
+            echo "::error::Composer audit found vulnerabilities."
+            echo "::error::See the full audit output above for affected packages and advisories."
+            echo "::error::Remediation: update the affected dependencies and open a PR."
+            exit 1
           fi
-          exit 0
+          echo "Composer audit passed: no vulnerabilities found."
