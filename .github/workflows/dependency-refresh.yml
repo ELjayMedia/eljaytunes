@@ -44,22 +44,20 @@ jobs:
       - name: Run npm audit
         continue-on-error: true
         run: |
-          set +e
-          npm audit --audit-level=moderate
-          status=$?
+          npm audit --audit-level=moderate 2>&1 | tee npm-audit-output.txt
+          status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            echo "::warning::npm audit still reports vulnerabilities after lockfile refresh. Dependabot may need explicit manifest upgrades."
+            echo "::warning::npm audit still reports vulnerabilities after lockfile refresh. The Security audit workflow will flag this on the refresh PR."
           fi
           exit 0
 
       - name: Run Composer audit
         continue-on-error: true
         run: |
-          set +e
-          composer audit --locked
-          status=$?
+          composer audit --locked 2>&1 | tee composer-audit-output.txt
+          status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            echo "::warning::Composer audit still reports vulnerabilities after lockfile refresh. Dependabot may need explicit manifest upgrades."
+            echo "::warning::Composer audit still reports vulnerabilities after lockfile refresh. The Security audit workflow will flag this on the refresh PR."
           fi
           exit 0
 
@@ -75,4 +73,4 @@ jobs:
           body: |
             Refreshes npm and Composer lockfiles within the existing package constraints, then runs npm and Composer security audits.
 
-            If audits still report vulnerabilities after the refresh, the remaining fixes likely require explicit `package.json` or `composer.json` version constraint upgrades.
+            If audits still report vulnerabilities after the refresh, the remaining fixes likely require explicit `package.json` or `composer.json` version constraint upgrades. The Security audit workflow will flag any unresolved blocking findings on this PR.
