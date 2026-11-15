@@ -76,7 +76,7 @@ jobs:
                   unexpected.push(name + ': unknown transitive dependency ' + via);
                 }
               } else {
-                const match = String(via.url || '').match(/\\/advisories\\/(GHSA-[a-z0-9-]+)$/i);
+                const match = String(via.url || '').match(/\/advisories\/(GHSA-[a-z0-9-]+)$/i);
                 if (!match || !allowedAdvisories.has(match[1])) {
                   unexpected.push(name + ': unknown advisory ' + (via.url || 'missing URL'));
                 }
@@ -97,7 +97,7 @@ jobs:
               ' moderate). No new advisories allowed.';
           console.log(summary);
           if (active.length) console.log('::warning::' + summary);
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Full npm audit\\n\\n' + summary + '\\n\\nSee retained audit artifact and docs/security-audit-policy.md.\\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Full npm audit\n\n' + summary + '\n\nSee retained audit artifact and docs/security-audit-policy.md.\n');
           NODE
 
       - name: Retain full dependency audit report
