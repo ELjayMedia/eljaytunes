@@ -44,6 +44,9 @@ class AppServiceProvider extends ServiceProvider
         // generate https URLs and secure cookies regardless.
         if (str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
+            // TrustProxies trusts '*', so the forwarded proto decides
+            // isSecure(); Traefik sets it to http, override it.
+            request()->headers->set('X-Forwarded-Proto', 'https');
             request()->server->set('HTTPS', 'on');
         }
 
