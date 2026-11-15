@@ -24,5 +24,9 @@ COPY --chown=www-data:www-data --from=vendor /var/www/html/vendor ./vendor
 COPY --chown=www-data:www-data . .
 COPY --chmod=755 docker/entrypoint.d/ /etc/entrypoint.d/
 USER www-data
+# Admin-generated favicons live on a volume at public/favicon; favicon.ico is
+# written to the web root, so point it into that volume.
 RUN composer dump-autoload --optimize --no-dev --no-interaction \
-    && rm -f .env
+    && rm -f .env \
+    && mkdir -p public/favicon \
+    && ln -sfn favicon/favicon.ico public/favicon.ico
