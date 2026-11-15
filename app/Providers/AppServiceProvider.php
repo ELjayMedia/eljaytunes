@@ -30,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,6 +38,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Model::preventLazyLoading(!app()->isProduction());
+
+        // Behind Cloudflare Tunnel -> Traefik (plain HTTP inside), the proxy
+        // rewrites X-Forwarded-Proto to http. When the public APP_URL is https,
+        // generate https URLs and secure cookies regardless.
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+            request()->server->set('HTTPS', 'on');
+        }
 
         Relation::enforceMorphMap([
             Artist::MODEL_TYPE => Artist::class,
