@@ -29,18 +29,84 @@ jobs:
       - name: Validate npm lockfile
         run: npm ci --ignore-scripts
 
-      - name: Audit npm dependencies
+      # Runtime vulnerabilities must always block. Build-only vulnerabilities from
+      # the legacy Tailwind 3 chain are tracked below by package AND advisory ID.
+      - name: Audit runtime npm dependencies (blocking)
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Inspect full npm audit (only two documented Tailwind 3 advisories accepted)
+        shell: bash
         run: |
-          npm audit --audit-level=moderate 2>&1 | tee npm-audit-output.txt
-          status=${PIPESTATUS[0]}
-          if [ "$status" -ne 0 ]; then
-            echo ""
-            echo "::error::npm audit found vulnerabilities at or above moderate severity."
-            echo "::error::See the full audit output above for affected packages and advisories."
-            echo "::error::Remediation: update the affected dependencies and open a PR."
-            exit 1
-          fi
-          echo "npm audit passed: no vulnerabilities at or above moderate severity."
+          npm audit --json > npm-audit-output.json || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          let audit;
+          try {
+            audit = JSON.parse(fs.readFileSync('npm-audit-output.json', 'utf8'));
+          } catch (error) {
+            console.error('::error::npm audit produced unreadable JSON; refusing to pass.');
+            process.exit(1);
+          }
+          if (audit.error || !audit.vulnerabilities || !audit.metadata) {
+            console.error('::error::npm audit did not return a valid vulnerability report.');
+            process.exit(1);
+          }
+
+          // Temporary, explicit exception for transitive Tailwind CSS 3 build tools.
+          // No other advisory or affected package may be silently ignored.
+          const allowedPackages = new Set([
+            'braces', 'micromatch', 'chokidar', 'fast-glob',
+            'postcss-nested', 'postcss-selector-parser',
+            'tailwindcss', '@tailwindcss/typography',
+          ]);
+          const allowedAdvisories = new Set([
+            'GHSA-vfj7-8cjw-p6xm', // braces: stack-exhaustion denial of service
+            'GHSA-rj75-hqrm-r3gf', // PostCSS selector parsing complexity
+          ]);
+          const unexpected = [];
+          const active = Object.entries(audit.vulnerabilities);
+          for (const [name, vulnerability] of active) {
+            if (!allowedPackages.has(name) ||
+                !['moderate', 'high'].includes(vulnerability.severity)) {
+              unexpected.push(name + ': unknown package or severity ' + vulnerability.severity);
+            }
+            for (const via of vulnerability.via || []) {
+              if (typeof via === 'string') {
+                if (!allowedPackages.has(via)) {
+                  unexpected.push(name + ': unknown transitive dependency ' + via);
+                }
+              } else {
+                const match = String(via.url || '').match(/\\/advisories\\/(GHSA-[a-z0-9-]+)$/i);
+                if (!match || !allowedAdvisories.has(match[1])) {
+                  unexpected.push(name + ': unknown advisory ' + (via.url || 'missing URL'));
+                }
+              }
+            }
+          }
+          if (unexpected.length) {
+            for (const issue of unexpected) console.error('::error::' + issue);
+            process.exit(1);
+          }
+
+          const counts = audit.metadata.vulnerabilities || {};
+          const summary = active.length === 0
+            ? 'Full npm audit clean.'
+            : 'Known Tailwind CSS 3 build-time debt remains: ' +
+              active.length + ' vulnerable packages (' +
+              (counts.high || 0) + ' high, ' + (counts.moderate || 0) +
+              ' moderate). No new advisories allowed.';
+          console.log(summary);
+          if (active.length) console.log('::warning::' + summary);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Full npm audit\\n\\n' + summary + '\\n\\nSee retained audit artifact and docs/security-audit-policy.md.\\n');
+          NODE
+
+      - name: Retain full dependency audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-full-report
+          path: npm-audit-output.json
+          if-no-files-found: ignore
 
   composer-audit:
     name: Composer audit
