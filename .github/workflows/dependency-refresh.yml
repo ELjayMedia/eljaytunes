@@ -44,7 +44,7 @@ jobs:
       - name: Run npm audit
         continue-on-error: true
         run: |
-          npm audit --audit-level=moderate 2>&1 | tee npm-audit-output.txt
+          npm audit --audit-level=moderate 2>&1 | tee "$RUNNER_TEMP/npm-audit-output.txt"
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             echo "::warning::npm audit still reports vulnerabilities after lockfile refresh. The Security audit workflow will flag this on the refresh PR."
@@ -54,18 +54,33 @@ jobs:
       - name: Run Composer audit
         continue-on-error: true
         run: |
-          composer audit --locked 2>&1 | tee composer-audit-output.txt
+          composer audit --locked 2>&1 | tee "$RUNNER_TEMP/composer-audit-output.txt"
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             echo "::warning::Composer audit still reports vulnerabilities after lockfile refresh. The Security audit workflow will flag this on the refresh PR."
           fi
           exit 0
 
+      - name: Retain audit reports as workflow artifacts (not commit files)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-refresh-audits
+          path: |
+            ${{ runner.temp }}/npm-audit-output.txt
+            ${{ runner.temp }}/composer-audit-output.txt
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Create dependency refresh PR
         uses: peter-evans/create-pull-request@v7
         with:
           base: main
           branch: chore/dependency-refresh
+          # Don't commit incidental audit reports or generated runtime files.
+          add-paths: |
+            package-lock.json
+            composer.lock
           delete-branch: true
           title: "chore: refresh dependency lockfiles"
           commit-message: "chore: refresh dependency lockfiles"
