@@ -1,0 +1,311 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EljayTunes Mockups</title>
+<style>
+  :root{
+    --accent:#FF7A1A; --accent-2:#FFB347;
+    --bg:#0D0B10; --bg-2:#16131B; --card:#1D1924; --line:rgba(255,255,255,.08);
+    --fg:#fff; --muted:rgba(255,255,255,.62);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#050407;font-family:Inter,system-ui,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+  .stage{display:flex;gap:40px;padding:40px;align-items:flex-start}
+  .phone{width:412px;height:915px;background:var(--bg);position:relative;overflow:hidden;flex:none}
+  body.single .stage{padding:0}
+  body.single .phone{display:none}
+  body.single .phone.show{display:block}
+
+  /* status bar */
+  .status{height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:14px;font-weight:600;position:relative;z-index:3}
+  .status span:last-child{letter-spacing:2px;font-size:12px}
+
+  /* header */
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 6px;position:relative;z-index:3}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Inter Display",Inter;font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#FF3D6E);display:grid;place-items:center;font-style:normal}
+  .logo b{color:var(--accent)}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5B4BFF,#FF3D6E);border:2px solid rgba(255,255,255,.15);display:grid;place-items:center;font-size:14px;font-weight:700}
+  .glow{position:absolute;top:-120px;left:-80px;width:520px;height:420px;background:radial-gradient(closest-side,rgba(255,122,26,.35),transparent);filter:blur(10px);z-index:0}
+  .glow.b{left:180px;top:-60px;background:radial-gradient(closest-side,rgba(255,61,110,.22),transparent)}
+
+  .scroll{position:absolute;inset:36px 0 0 0;padding-top:46px;overflow:hidden;z-index:2}
+  .greet{padding:8px 20px 14px;font-size:14px;color:var(--muted)}
+  .greet h1{font-family:"Inter Display",Inter;font-size:28px;color:#fff;font-weight:800;letter-spacing:-.6px;margin-top:2px}
+
+  .chips{display:flex;gap:8px;padding:0 20px 16px}
+  .chip{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);font-size:13px;font-weight:600;border:1px solid var(--line)}
+  .chip.on{background:var(--accent);color:#120800;border-color:transparent}
+
+  /* hero */
+  .hero{margin:0 20px;height:200px;border-radius:22px;position:relative;overflow:hidden;
+    background:radial-gradient(120% 90% at 85% 20%,#FF3D6E 0%,transparent 55%),radial-gradient(90% 90% at 10% 100%,#FF7A1A 0%,transparent 60%),linear-gradient(135deg,#2A1236,#120C1A);
+    box-shadow:0 20px 40px -18px rgba(255,90,40,.55)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 60%)}
+  .hero .rings{position:absolute;right:-30px;top:-30px;width:220px;height:220px;border-radius:50%;border:24px solid rgba(255,255,255,.08);box-shadow:0 0 0 30px rgba(255,255,255,.04)}
+  .hero .txt{position:absolute;left:18px;bottom:16px;right:18px;z-index:2}
+  .tag{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-2)}
+  .hero h2{font-family:"Inter Display",Inter;font-size:26px;font-weight:800;letter-spacing:-.5px;margin:4px 0 2px}
+  .hero p{font-size:13px;color:rgba(255,255,255,.8)}
+  .play{position:absolute;right:16px;bottom:16px;z-index:3;width:52px;height:52px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,122,26,.5)}
+  .play svg{width:22px;height:22px;fill:#120800;margin-left:3px}
+  .dots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+  .dots i.on{width:18px;background:var(--accent)}
+
+  /* section */
+  .sec{margin-top:18px}
+  .sec-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px 12px}
+  .sec-h h3{font-family:"Inter Display",Inter;font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .sec-h a{font-size:13px;color:var(--accent);font-weight:600}
+  .row{display:flex;gap:14px;padding:0 20px}
+  .card{width:144px;flex:none}
+  .art{width:144px;height:144px;border-radius:14px;position:relative;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.8)}
+  .card h4{font-size:14px;font-weight:600;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card p{font-size:12px;color:var(--muted);margin-top:2px}
+  .a1{background:radial-gradient(circle at 30% 30%,#FFB347,transparent 50%),linear-gradient(160deg,#FF3D6E,#5B1A6B)}
+  .a2{background:radial-gradient(circle at 70% 70%,#33E1C1,transparent 55%),linear-gradient(200deg,#1B3B6F,#0B1020)}
+  .a3{background:conic-gradient(from 210deg at 50% 60%,#FF7A1A,#FFD166,#FF3D6E,#FF7A1A)}
+  .a4{background:radial-gradient(circle at 50% 120%,#8A5CFF,transparent 60%),linear-gradient(#1A1030,#0B0812)}
+  .a5{background:linear-gradient(135deg,#0F2E25,#1E7A5A 60%,#B8F2A0)}
+  .a6{background:radial-gradient(circle at 20% 80%,#FF3D6E,transparent 50%),radial-gradient(circle at 80% 20%,#FFD166,transparent 45%),#1B0E14}
+  .art .disc{position:absolute;width:70%;height:70%;left:15%;top:15%;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+  .art .bars{position:absolute;left:12px;bottom:12px;display:flex;gap:3px;align-items:flex-end}
+  .art .bars i{width:4px;background:rgba(255,255,255,.75);border-radius:2px}
+
+  /* track list */
+  .tl{padding:0 20px}
+  .tr{display:flex;align-items:center;gap:12px;padding:8px 0}
+  .tr .n{width:18px;font-size:14px;color:var(--muted);font-weight:600;text-align:center}
+  .tr .th{width:48px;height:48px;border-radius:10px;flex:none}
+  .tr .meta{flex:1;min-width:0}
+  .tr .meta b{display:block;font-size:15px;font-weight:600}
+  .tr .meta span{font-size:12.5px;color:var(--muted)}
+  .tr .more{color:var(--muted);font-size:20px;letter-spacing:1px}
+  .tr.playing b{color:var(--accent)}
+
+  /* genres */
+  .genres{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px}
+  .g{height:72px;border-radius:14px;padding:12px;font-weight:800;font-size:16px;position:relative;overflow:hidden}
+  .g::after{content:"";position:absolute;right:-14px;bottom:-14px;width:60px;height:60px;border-radius:12px;transform:rotate(25deg);background:rgba(255,255,255,.18)}
+
+  /* mini player + nav */
+  .dock{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:0 10px 10px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+  .mini{display:flex;align-items:center;gap:12px;padding:10px 12px 12px;border-radius:16px;position:relative;overflow:hidden;
+    background:linear-gradient(90deg,rgba(255,61,110,.35),rgba(255,122,26,.18)),rgba(30,22,34,.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+  .mini .th{width:44px;height:44px;border-radius:10px;flex:none}
+  .mini .meta{flex:1}
+  .mini b{font-size:14.5px;font-weight:700;display:block}
+  .mini span{font-size:12.5px;color:rgba(255,255,255,.75)}
+  .mini .ic{display:flex;gap:16px;align-items:center}
+  .mini .ic svg{width:22px;height:22px;fill:#fff}
+  .mini .pp{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .mini .pp svg{fill:#120800;width:18px;height:18px;margin-left:2px}
+  .mini .prog{position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:2px;background:rgba(255,255,255,.15)}
+  .mini .prog i{display:block;height:100%;width:38%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .nav{display:flex;justify-content:space-around;padding:6px 0 4px}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nav .on{color:#fff}
+  .nav .on svg{stroke:var(--accent)}
+  .nav .on::after{content:"";width:4px;height:4px;border-radius:2px;background:var(--accent)}
+
+  /* now playing */
+  .np{position:absolute;inset:0;background:
+      radial-gradient(90% 60% at 50% 25%,rgba(255,61,110,.55),transparent 70%),
+      radial-gradient(70% 50% at 20% 50%,rgba(255,122,26,.45),transparent 70%),
+      linear-gradient(#1C0F1D,var(--bg) 75%)}
+  .np-top{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;position:relative;z-index:2}
+  .np-top small{display:block;text-align:center;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+  .np-top b{font-size:14px}
+  .np-top svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+  .np-art{margin:26px auto 0;width:340px;height:340px;border-radius:24px;position:relative;z-index:2;
+    box-shadow:0 40px 70px -20px rgba(255,61,110,.6),0 0 0 1px rgba(255,255,255,.08)}
+  .np-info{display:flex;justify-content:space-between;align-items:center;padding:34px 36px 0;position:relative;z-index:2}
+  .np-info h2{font-family:"Inter Display",Inter;font-size:28px;font-weight:800;letter-spacing:-.5px}
+  .np-info p{font-size:15px;color:rgba(255,255,255,.72);margin-top:4px}
+  .heart{width:28px;height:28px;fill:var(--accent)}
+  .wave{display:flex;gap:3px;align-items:center;height:44px;padding:0 36px;margin-top:26px;position:relative;z-index:2}
+  .wave i{flex:1;border-radius:2px;background:rgba(255,255,255,.25)}
+  .wave i.p{background:linear-gradient(var(--accent-2),var(--accent))}
+  .times{display:flex;justify-content:space-between;padding:8px 36px 0;font-size:12px;color:rgba(255,255,255,.65);position:relative;z-index:2}
+  .ctrls{display:flex;justify-content:space-between;align-items:center;padding:22px 36px 0;position:relative;z-index:2}
+  .ctrls svg{width:28px;height:28px;fill:#fff}
+  .ctrls .sm svg{width:22px;height:22px;fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ctrls .sm.on svg{stroke:var(--accent)}
+  .bigplay{width:76px;height:76px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 14px 34px rgba(255,122,26,.55)}
+  .bigplay svg{fill:#120800;width:30px;height:30px}
+  .np-bottom{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:space-between;padding:0 36px;z-index:2}
+  .np-bottom div{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.75);font-weight:600}
+  .np-bottom svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .lyr{position:absolute;left:20px;right:20px;bottom:70px;border-radius:18px;padding:16px;background:rgba(255,255,255,.07);border:1px solid var(--line);z-index:2}
+  .lyr small{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-2);font-weight:700}
+  .lyr p{font-size:18px;font-weight:700;margin-top:6px;line-height:1.35}
+  .lyr p span{color:rgba(255,255,255,.4)}
+
+  /* artist */
+  .ah{height:360px;position:relative;background:
+     radial-gradient(60% 70% at 70% 30%,#FF3D6E,transparent 70%),radial-gradient(70% 70% at 20% 60%,#FF7A1A,transparent 70%),#2A1236}
+  .ah::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,11,16,.1),rgba(13,11,16,.2) 40%,var(--bg))}
+  .ah .silo{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:200px;height:260px;border-radius:100px 100px 0 0;background:radial-gradient(circle at 50% 28%,rgba(0,0,0,.55) 0 48px,transparent 49px),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.55) 0 98px,transparent 99px)}
+  .ah .top{position:absolute;top:44px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px;z-index:3}
+  .ah .top div{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center}
+  .ah .top svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+  .ah .name{position:absolute;left:20px;bottom:18px;z-index:3}
+  .ver{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.85)}
+  .ver i{width:16px;height:16px;border-radius:50%;background:#3EA6FF;display:grid;place-items:center;font-size:10px;font-style:normal}
+  .ah h1{font-family:"Inter Display",Inter;font-size:44px;font-weight:900;letter-spacing:-1.2px;line-height:1;margin-top:6px}
+  .ah p{font-size:13px;color:var(--muted);margin-top:6px}
+  .acts{display:flex;align-items:center;gap:12px;padding:16px 20px 6px}
+  .btn{padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.35)}
+  .acts .sp{flex:1}
+  .acts .play{position:static;width:56px;height:56px}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- ========== 1. DISCOVER ========== -->
+<div class="phone" id="discover">
+  <div class="glow"></div><div class="glow b"></div>
+  <div class="status"><span>4:03</span><span>▂▄▆ 75%</span></div>
+  <div class="hdr" style="position:absolute;top:36px;left:0;right:0">
+    <div class="logo"><i>♪</i><span>Eljay<b>Tunes</b></span></div>
+    <div class="avatar">E</div>
+  </div>
+  <div class="scroll">
+    <div class="greet">Good afternoon<h1>What's the vibe today?</h1></div>
+    <div class="chips"><span class="chip on">For you</span><span class="chip">Amapiano</span><span class="chip">Gospel</span><span class="chip">Afro House</span></div>
+    <div class="hero">
+      <div class="rings"></div>
+      <div class="txt"><div class="tag">● New release</div><h2>More Life</h2><p>Frans Mkhaliphi · Album · 12 tracks</p></div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+
+    <div class="sec">
+      <div class="sec-h"><h3>Popular albums</h3><a>See all</a></div>
+      <div class="row">
+        <div class="card"><div class="art a1"><div class="disc"></div></div><h4>Midnight Kasi</h4><p>Album · 2026</p></div>
+        <div class="card"><div class="art a2"><div class="bars"><i style="height:14px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:32px"></i></div></div><h4>Ocean Drive Sessions</h4><p>Album · 2026</p></div>
+        <div class="card"><div class="art a3"></div><h4>Golden Hour</h4><p>EP · 2025</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h3>Popular tracks</h3><a>See all</a></div>
+      <div class="tl">
+        <div class="tr playing"><span class="n">1</span><div class="th a1"></div><div class="meta"><b>More Life</b><span>Frans Mkhaliphi</span></div><span class="more">⋯</span></div>
+        <div class="tr"><span class="n">2</span><div class="th a4"></div><div class="meta"><b>Sunday Light</b><span>Featured Artist</span></div><span class="more">⋯</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="mini">
+      <div class="th a1"></div>
+      <div class="meta"><b>More Life</b><span>Frans Mkhaliphi</span></div>
+      <div class="ic">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z" fill="#FF7A1A"/></svg>
+        <div class="pp"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></div>
+      </div>
+      <div class="prog"><i></i></div>
+    </div>
+    <div class="nav">
+      <div class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Discover</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</div>
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 15.5V8l5-1v7.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="13.5" cy="14.5" r="1.5"/></svg>Library</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 2. NOW PLAYING ========== -->
+<div class="phone" id="nowplaying">
+  <div class="np"></div>
+  <div class="status" style="z-index:3"><span>4:03</span><span>▂▄▆ 75%</span></div>
+  <div class="np-top">
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    <div><small>Playing from album</small><b>More Life</b></div>
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+  </div>
+  <div class="np-art a1"><div class="art a1" style="width:100%;height:100%;border-radius:24px"><div class="disc"></div></div></div>
+  <div class="np-info">
+    <div><h2>More Life</h2><p>Frans Mkhaliphi</p></div>
+    <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z"/></svg>
+  </div>
+  <div class="wave" id="wave"></div>
+  <div class="times"><span>1:24</span><span>3:52</span></div>
+  <div class="ctrls">
+    <div class="sm on"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></div>
+    <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+    <div class="bigplay"><svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg></div>
+    <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+    <div class="sm"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></div>
+  </div>
+  <div class="lyr"><small>Lyrics</small><p>Ngiphe impilo enye, more life…<br><span>Siyabonga ngalokho onakho</span></p></div>
+  <div class="np-bottom">
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>This phone</div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h10"/></svg>Up next</div>
+  </div>
+</div>
+
+<!-- ========== 3. ARTIST ========== -->
+<div class="phone" id="artist">
+  <div class="status" style="position:absolute;top:0;left:0;right:0;z-index:4"><span>4:03</span><span>▂▄▆ 75%</span></div>
+  <div class="ah">
+    <div class="silo"></div>
+    <div class="top"><div><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div><div><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></div></div>
+    <div class="name"><span class="ver"><i>✓</i>Verified artist</span><h1>Frans<br>Mkhaliphi</h1><p>48.2K monthly listeners</p></div>
+  </div>
+  <div class="acts">
+    <span class="btn">Follow</span>
+    <span style="font-size:22px;color:var(--muted)">⋯</span>
+    <span class="sp"></span>
+    <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></div>
+  </div>
+  <div class="sec" style="margin-top:8px">
+    <div class="sec-h"><h3>Popular</h3></div>
+    <div class="tl">
+      <div class="tr playing"><span class="n">1</span><div class="th a1"></div><div class="meta"><b>More Life</b><span>1.2M plays</span></div><span class="more">⋯</span></div>
+      <div class="tr"><span class="n">2</span><div class="th a6"></div><div class="meta"><b>Track Two</b><span>840K plays</span></div><span class="more">⋯</span></div>
+      <div class="tr"><span class="n">3</span><div class="th a3"></div><div class="meta"><b>Track Three</b><span>512K plays</span></div><span class="more">⋯</span></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-h"><h3>Browse genres</h3></div>
+    <div class="genres">
+      <div class="g" style="background:linear-gradient(135deg,#FF7A1A,#FF3D6E)">Amapiano</div>
+      <div class="g" style="background:linear-gradient(135deg,#5B4BFF,#2A1236)">Gospel</div>
+    </div>
+  </div>
+  <div class="dock">
+    <div class="mini">
+      <div class="th a1"></div>
+      <div class="meta"><b>More Life</b><span>Frans Mkhaliphi</span></div>
+      <div class="ic">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z" fill="#FF7A1A"/></svg>
+        <div class="pp"><svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg></div>
+      </div>
+      <div class="prog"><i></i></div>
+    </div>
+    <div class="nav">
+      <div class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Discover</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</div>
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 15.5V8l5-1v7.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="13.5" cy="14.5" r="1.5"/></svg>Library</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+  const w=document.getElementById('wave');
+  for(let i=0;i<54;i++){const h=8+Math.abs(Math.sin(i*.55)*26+Math.sin(i*1.7)*8);const b=document.createElement('i');b.style.height=h+'px';if(i<20)b.className='p';w.appendChild(b)}
+  const s=new URLSearchParams(location.search).get('screen');
+  if(s){document.body.classList.add('single');document.getElementById(s).classList.add('show')}
+</script>
+</body>
+</html>
