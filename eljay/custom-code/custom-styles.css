@@ -1,0 +1,318 @@
+/* ==========================================================================
+   EljayTunes — minimal theme (custom CSS layer)
+   --------------------------------------------------------------------------
+   Paste into: Admin → Settings → Custom code → Custom CSS.
+   BeMusic stores it in public/storage/custom-code/custom-styles.css (a
+   persistent volume) and inlines it on every page, so it survives code
+   updates and re-deploys. Keep this file in git as the source of truth.
+
+   Rules of thumb used below:
+   - Prefer BeMusic's stable hook classes (dashboard-grid-*, player-section,
+     web-player-container, content-grid, …) over Tailwind utility chains.
+   - Every block is independent: if an update breaks one, delete that block.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   Theme values are written inline on <html>, so !important is required to
+   override them. Colors are "R G B" triplets, as BeMusic expects.
+   -------------------------------------------------------------------------- */
+html:not(.dark) {
+  --be-fg-base: 10 10 10 !important;
+  --be-bg: 255 255 255 !important;
+  --be-bg-alt: 255 255 255 !important;
+  --be-bg-elevated: 255 255 255 !important;
+  --be-paper: 255 255 255 !important;
+  --be-bg-chip: 244 244 243 !important;
+  --be-text-main-opacity: 100% !important;
+  --be-text-muted-opacity: 54% !important;
+  --be-divider-opacity: 8% !important;
+  --be-hover-opacity: 4% !important;
+  --be-selected-opacity: 5% !important;
+}
+
+html.dark {
+  --be-fg-base: 245 245 245 !important;
+  --be-bg: 10 10 10 !important;
+  --be-bg-alt: 10 10 10 !important;
+  --be-bg-elevated: 10 10 10 !important;
+  --be-paper: 20 20 20 !important;
+  --be-bg-chip: 30 30 30 !important;
+  --be-text-main-opacity: 100% !important;
+  --be-text-muted-opacity: 50% !important;
+  --be-divider-opacity: 10% !important;
+  --be-hover-opacity: 5% !important;
+  --be-selected-opacity: 8% !important;
+}
+
+html {
+  /* One accent: EljayTunes orange. Used only for "now playing" states. */
+  --be-primary-light: 255 184 153 !important;
+  --be-primary: 255 77 0 !important;
+  --be-primary-dark: 204 61 0 !important;
+  --be-on-primary: 255 255 255 !important;
+
+  /* Shape */
+  --be-button-radius: 9999px !important;
+  --be-input-radius: 10px !important;
+  --be-panel-radius: 8px !important;
+
+  /* Local tokens */
+  --et-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --et-line: rgb(var(--be-fg-base) / var(--be-divider-opacity));
+}
+
+/* --------------------------------------------------------------------------
+   2. Typography
+   -------------------------------------------------------------------------- */
+body,
+#root {
+  font-family: var(--et-font);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Channel / section titles ("Popular albums", "New releases" …) */
+.web-player-container .text-xl {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.web-player-container .text-xl svg {
+  opacity: 0.35;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Big page headers (album, artist, playlist titles) */
+.web-player-container h1 {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+/* Small uppercase labels ("Library", "Playlists") */
+.dashboard-grid-sidenav-left .uppercase {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Flat surfaces: no shadows, hairline borders only
+   -------------------------------------------------------------------------- */
+.web-player-container .shadow-md,
+.web-player-container .shadow,
+.web-player-container .shadow-lg,
+.dashboard-grid-footer .shadow,
+.dashboard-grid-footer img {
+  box-shadow: none !important;
+}
+
+/* Desktop: drop the boxed "cards" look of each panel; use dividers instead */
+.dashboard-grid:not(.dashboard-mobile-mode) .player-section {
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  background: rgb(var(--be-bg)) !important;
+}
+.dashboard-grid:not(.dashboard-mobile-mode) .dashboard-grid-sidenav-left {
+  border-right: 1px solid var(--et-line) !important;
+}
+.dashboard-grid:not(.dashboard-mobile-mode) .dashboard-grid-sidenav-right {
+  border-left: 1px solid var(--et-line) !important;
+}
+.dashboard-grid:not(.dashboard-mobile-mode) .dashboard-grid-footer {
+  border-top: 1px solid var(--et-line) !important;
+  height: 84px;
+}
+.dashboard-grid-navbar {
+  margin: 0 !important;
+  border-bottom: 1px solid var(--et-line) !important;
+}
+
+/* Hide the blurred artwork glow behind pages in dark mode */
+.web-player-container > .pointer-events-none.isolate {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation
+   -------------------------------------------------------------------------- */
+/* Desktop sidebar links: quieter, smaller, grey until active */
+.dashboard-grid-sidenav-left a.rounded-panel {
+  height: 38px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(var(--be-fg-base) / var(--be-text-muted-opacity));
+}
+.dashboard-grid-sidenav-left a.rounded-panel.bg-selected,
+.dashboard-grid-sidenav-left a.rounded-panel[aria-current='page'] {
+  color: rgb(var(--be-fg-base));
+  font-weight: 500;
+}
+.dashboard-grid-sidenav-left a.rounded-panel svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Search field: hairline outline, no fill */
+.dashboard-grid-navbar input {
+  background: transparent !important;
+  border-color: var(--et-line) !important;
+  box-shadow: none !important;
+}
+
+/* Primary buttons (Login, Play, Save …): solid ink instead of orange */
+.web-player-container .bg-primary:not([role='progressbar'] *),
+.dashboard-grid-navbar a.bg-primary,
+#root > .flex.h-screen > .bg-elevated a.bg-primary {
+  background-color: rgb(var(--be-fg-base)) !important;
+  border-color: rgb(var(--be-fg-base)) !important;
+  color: rgb(var(--be-bg)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Content: grids, cards, track rows
+   -------------------------------------------------------------------------- */
+.web-player-container .mb-50 {
+  margin-bottom: 2.5rem;
+}
+
+/* Card titles + subtitles */
+.content-grid .mt-12.text-sm {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+}
+.content-grid .mt-12.text-sm > div:first-child a {
+  font-weight: 500;
+}
+.content-grid .mt-12.text-sm .mt-4 {
+  margin-top: 1px;
+}
+
+/* Track rows: thin dividers, tighter rhythm */
+.content-grid .border-t {
+  border-color: var(--et-line) !important;
+}
+.web-player-container .rounded-md > img {
+  border-radius: 6px;
+}
+
+/* Hover overlay on cards: subtler */
+.content-grid .group .to-black\/75 {
+  --tw-gradient-to: rgb(0 0 0 / 0.35) var(--tw-gradient-to-position) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Mobile (≤ 1023px): app chrome
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  /* Carousel arrows are clutter on touch screens — people swipe */
+  .web-player-container .mb-14.justify-between > div:last-child:has(> button) {
+    display: none;
+  }
+
+  /* Top bar: clean, hairline bottom border */
+  #root > .flex.h-screen > .bg-elevated:first-child {
+    border-color: var(--et-line) !important;
+  }
+
+  /* Bottom dock (mini player + tab bar): flatten the floating card */
+  #root > .flex.h-screen > div:last-child {
+    margin: 0 !important;
+    border: none !important;
+    border-top: 1px solid var(--et-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: rgb(var(--be-bg)) !important;
+  }
+
+  /* Mini player: solid ink card */
+  #root > .flex.h-screen > div:last-child > .relative.flex {
+    margin: 10px 12px 0;
+    padding: 8px 10px 10px 8px;
+    border-radius: 14px;
+    background: rgb(var(--be-fg-base));
+    color: rgb(var(--be-bg));
+    overflow: hidden;
+  }
+  #root > .flex.h-screen > div:last-child > .relative.flex .text-muted {
+    color: rgb(var(--be-bg) / 0.6);
+  }
+  #root > .flex.h-screen > div:last-child > .relative.flex img {
+    border-radius: 7px;
+    width: 40px;
+    height: 40px;
+  }
+  #root > .flex.h-screen > div:last-child > .relative.flex button {
+    color: rgb(var(--be-bg));
+  }
+  /* Progress line inside the mini player */
+  #root > .flex.h-screen > div:last-child > .relative.flex [role='progressbar'] {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 3px !important;
+    width: auto !important;
+  }
+
+  /* Tab bar: muted until active */
+  #root > .flex.h-screen > div:last-child > .my-12 {
+    margin: 10px 0 14px;
+  }
+  #root > .flex.h-screen > div:last-child > .my-12 a,
+  #root > .flex.h-screen > div:last-child > .my-12 button {
+    color: rgb(var(--be-fg-base) / var(--be-text-muted-opacity));
+    font-weight: 500;
+    font-size: 0.6875rem;
+  }
+  #root > .flex.h-screen > div:last-child > .my-12 a.font-bold,
+  #root > .flex.h-screen > div:last-child > .my-12 a[aria-current='page'] {
+    color: rgb(var(--be-fg-base));
+    font-weight: 500;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Queue (desktop right panel)
+   Active track: quiet grey row + orange title instead of a solid orange bar.
+   -------------------------------------------------------------------------- */
+.dashboard-grid-sidenav-right .bg-primary\/80 {
+  background-color: rgb(var(--be-fg-base) / var(--be-selected-opacity)) !important;
+  color: rgb(var(--be-fg-base)) !important;
+}
+.dashboard-grid-sidenav-right .bg-primary\/80 > div:nth-child(2) > div:first-child {
+  color: rgb(var(--be-primary));
+  font-weight: 500;
+}
+.dashboard-grid-sidenav-right .bg-primary\/80 .text-white,
+.dashboard-grid-sidenav-right .bg-primary\/80 [class*='text-white'] {
+  color: rgb(var(--be-fg-base) / var(--be-text-muted-opacity)) !important;
+}
+.dashboard-grid-sidenav-right .border-divider-lighter {
+  border-color: var(--et-line) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Progress bars: thin, orange fill on a faint track
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  #root > .flex.h-screen > div:last-child > .relative.flex [role='progressbar'] .bg-divider {
+    background-color: rgb(var(--be-bg) / 0.18) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Logo size (wordmark uploaded in Admin → Settings → Branding)
+   -------------------------------------------------------------------------- */
+.dashboard-grid-navbar a:has(> picture),
+#root > .flex.h-screen > .bg-elevated:first-child a:has(> picture) {
+  display: flex;
+  align-items: center;
+}
+.dashboard-grid-navbar a > picture img,
+#root > .flex.h-screen > .bg-elevated:first-child a > picture img {
+  max-height: 22px;
+  height: 22px;
+  margin-left: 6px;
+}
