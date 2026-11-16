@@ -7,7 +7,7 @@ use Common\Admin\Analytics\Actions\BuildNullAnalyticsReport;
 use Common\Admin\Analytics\Actions\GetAnalyticsHeaderDataAction;
 use Common\Core\BaseController;
 use Common\Database\Metrics\MetricDateRange;
-use Exception;
+use Throwable;
 use Illuminate\Support\Facades\Cache;
 
 class AnalyticsController extends BaseController
@@ -48,7 +48,9 @@ class AnalyticsController extends BaseController
                     CarbonImmutable::now()->addDay(),
                     fn() => (new $builder(request()->all()))->execute(),
                 );
-            } catch (Exception $e) {
+            } catch (Throwable $e) {
+                // Missing/invalid GA credentials or SDK class errors (e.g. google/analytics-data
+                // moving BetaAnalyticsDataClient) must not 500 the admin dashboard.
                 $response['visitorsReport'] = (new BuildNullAnalyticsReport(
                     request()->all(),
                 ))->execute();
