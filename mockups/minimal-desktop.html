@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EljayTunes Desktop</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.app{--bg:#FFFFFF;--fg:#0A0A0A;--mut:#8A8A8A;--line:#EDEDED;--soft:#F6F6F5;--acc:#FF4D00;
+  width:1440px;height:900px;background:var(--bg);color:var(--fg);display:grid;
+  grid-template-columns:240px 1fr 320px;grid-template-rows:1fr 84px;overflow:hidden}
+.app.dark{--bg:#0A0A0A;--fg:#F5F5F5;--mut:#7A7A7A;--line:#1E1E1E;--soft:#141414}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* sidebar */
+.side{border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column}
+.wm{font-size:19px;font-weight:600;letter-spacing:-.03em;padding:0 10px 32px}
+.wm i{font-style:normal;color:var(--acc)}
+.nav a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;font-size:14px;font-weight:500;color:var(--mut)}
+.nav a.on{color:var(--fg);background:var(--soft)}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:500;padding:28px 10px 10px;display:flex;justify-content:space-between}
+.pl a{display:flex;align-items:center;gap:12px;padding:7px 10px;font-size:13.5px}
+.pl .cv{width:32px;height:32px;border-radius:5px;flex:none}
+.pl span{display:block;font-size:12px;color:var(--mut)}
+.side .foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:600;border:1px solid var(--line)}
+
+/* main */
+.main{overflow:hidden;padding:24px 44px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.srch{display:flex;align-items:center;gap:10px;width:380px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:var(--mut)}
+.srch kbd{margin-left:auto;font:500 11px Inter;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.top .r{display:flex;gap:18px;align-items:center;color:var(--mut)}
+h1{font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1.02;margin-top:40px}
+h1 span{color:var(--mut)}
+.seg{display:flex;gap:26px;margin-top:24px;font-size:14px;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line)}
+.seg span{padding-bottom:12px}
+.seg .on{color:var(--fg);box-shadow:inset 0 -1.5px 0 var(--fg)}
+
+.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:28px}
+.hero{display:flex;gap:24px;align-items:flex-end;padding:20px;border:1px solid var(--line);border-radius:14px}
+.hero .cv{width:180px;height:180px;border-radius:10px}
+.hero small,.side2 small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.hero h2{font-size:32px;font-weight:600;letter-spacing:-.045em;margin:8px 0 4px}
+.hero p{font-size:13.5px;color:var(--mut)}
+.btns{display:flex;gap:8px;margin-top:18px}
+.pill{font-size:13px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px}
+.pill.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pill svg{width:10px;height:10px;fill:currentColor}
+.side2{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.side2 .it{border-top:none;padding:9px 0}
+.side2 .it+.it{border-top:1px solid var(--line)}
+
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 14px}
+.sh h3{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.sh a{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card .cv{width:100%;aspect-ratio:1;border-radius:8px}
+.card b{display:block;font-size:13.5px;font-weight:500;margin-top:10px}
+.card span{font-size:12.5px;color:var(--mut)}
+
+.it{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.it .n{font-size:12px;color:var(--mut);width:18px;font-variant-numeric:tabular-nums}
+.it .cv{width:38px;height:38px;border-radius:6px;flex:none}
+.it .m{flex:1;min-width:0}
+.it b{display:block;font-size:14px;font-weight:500}
+.it span{font-size:12px;color:var(--mut)}
+.it .d{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.it.on b{color:var(--acc)}
+
+/* right panel */
+.rp{border-left:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column}
+.rp .hd{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.rp .hd span{color:var(--mut);font-weight:500}
+.rp .big{width:100%;aspect-ratio:1;border-radius:12px;margin-top:20px;font-size:12px;padding:14px}
+.rp h2{font-size:22px;font-weight:600;letter-spacing:-.04em;margin-top:20px}
+.rp p{font-size:13.5px;color:var(--mut);margin-top:3px}
+.rp .meta{display:flex;justify-content:space-between;align-items:flex-start}
+.rp .q{margin-top:22px}
+.rp .q .lbl{padding:0 0 6px}
+
+/* player bar */
+.bar{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:320px 1fr 320px;align-items:center;padding:0 24px}
+.np{display:flex;align-items:center;gap:12px}
+.np .cv{width:48px;height:48px;border-radius:7px}
+.np b{display:block;font-size:14px;font-weight:600}
+.np span{font-size:12.5px;color:var(--mut)}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ctl .b{display:flex;gap:26px;align-items:center;color:var(--mut)}
+.ctl .f{width:20px;height:20px;fill:var(--fg)}
+.pp{width:38px;height:38px;border-radius:50%;background:var(--fg);display:grid;place-items:center}
+.pp svg{width:14px;height:14px;fill:var(--bg)}
+.prog{display:flex;align-items:center;gap:12px;width:520px;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog .t{flex:1;height:2px;background:var(--line);position:relative}
+.prog .t i{position:absolute;left:0;top:0;bottom:0;width:36%;background:var(--acc)}
+.vol{display:flex;justify-content:flex-end;align-items:center;gap:16px;color:var(--mut)}
+.vol .t{width:100px;height:2px;background:var(--line);position:relative}
+.vol .t i{position:absolute;left:0;top:0;bottom:0;width:65%;background:var(--fg)}
+
+/* covers */
+.cv{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px;font-size:10px;font-weight:600}
+.k1{background:#FF4D00;color:#fff}.k2{background:#E7E3DC;color:#0A0A0A}.k3{background:#1F1F1F;color:#fff}
+.k4{background:#C9D3CC;color:#0A0A0A}.k5{background:#D9D4F0;color:#0A0A0A}.k6{background:#F2E6C9;color:#0A0A0A}
+.dark .k2{background:#2A2825;color:#eee}.dark .k4{background:#22302A;color:#eee}.dark .k5{background:#26233A;color:#eee}.dark .k3{background:#EDEDED;color:#0A0A0A}.dark .k6{background:#332B1C;color:#eee}
+.cv.ring::before{content:"";position:absolute;height:62%;aspect-ratio:1;left:50%;transform:translateX(-50%);top:12%;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const I={
+ home:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg>',
+ search:'<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>',
+ lib:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg>',
+ chart:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+ radio:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>',
+ heart:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.6-8.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.6 4.3C19 15.6 12 20 12 20z"/></svg>',
+ bell:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>',
+ plus:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+ shuf:'<svg class="ico" viewBox="0 0 24 24"><path d="M16 4h4v4M4 20L20 4M20 16v4h-4M14 14l6 6M4 4l5 5"/></svg>',
+ rep:'<svg class="ico" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg>',
+ vol:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7"/></svg>',
+ queue:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+ lyr:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/></svg>',
+ dots:'<svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></svg>',
+};
+const prev='<svg class="f" viewBox="0 0 24 24"><path d="M19 4L8 12l11 8zM4.5 4H7v16H4.5z"/></svg>';
+const next='<svg class="f" viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM17 4h2.5v16H17z"/></svg>';
+const pause='<svg viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg>';
+const albums=[['k2','Midnight Kasi','2026',''],['k3','Ocean Drive','2026','ring'],['k4','Golden Hour','EP',''],['k5','Sunday Light','Single',''],['k6','Amapiano Daily','Playlist','ring'],['k1','Gospel Essentials','Playlist','']];
+
+const app=dark=>`<div class="app ${dark?'dark':''}">
+<aside class="side">
+ <div class="wm">eljay<i>.</i>tunes</div>
+ <nav class="nav"><a class="on">${I.home}Home</a><a>${I.search}Search</a><a>${I.chart}Charts</a><a>${I.radio}Radio</a><a>${I.lib}Library</a></nav>
+ <div class="lbl"><span>Playlists</span>${I.plus}</div>
+ <div class="pl">
+  <a><div class="cv k1"></div><div>Liked songs<span>128 tracks</span></div></a>
+  <a><div class="cv k6 ring"></div><div>Amapiano Daily<span>Eljay</span></div></a>
+  <a><div class="cv k4"></div><div>Sunday Worship<span>Eljay</span></div></a>
+  <a><div class="cv k3"></div><div>Late Drive<span>Eljay</span></div></a>
+ </div>
+ <div class="foot"><div class="av">E</div>Eljay Media</div>
+</aside>
+
+<main class="main">
+ <div class="top"><div class="srch">${I.search}Search artists, songs, albums<kbd>/</kbd></div><div class="r">${I.bell}<div class="av">E</div></div></div>
+ <h1>Good afternoon.<br><span>What are we playing?</span></h1>
+ <div class="seg"><span class="on">For you</span><span>New releases</span><span>Charts</span><span>Genres</span><span>Podcasts</span></div>
+ <div class="feat">
+  <div class="hero"><div class="cv k1 ring">MORE LIFE</div><div><small>New release</small><h2>More Life</h2><p>Frans Mkhaliphi · 12 tracks · 46 min</p><div class="btns"><span class="pill solid">${P}Play</span><span class="pill">Save</span></div></div></div>
+  <div class="side2"><small>Popular tracks</small>
+   <div class="it on" style="margin-top:6px"><span class="n">01</span><div class="cv k1"></div><div class="m"><b>More Life</b><span>Frans Mkhaliphi</span></div><span class="d">3:52</span></div>
+   <div class="it"><span class="n">02</span><div class="cv k5"></div><div class="m"><b>Sunday Light</b><span>Featured Artist</span></div><span class="d">4:10</span></div>
+   <div class="it"><span class="n">03</span><div class="cv k2"></div><div class="m"><b>Midnight Kasi</b><span>Featured Artist</span></div><span class="d">5:21</span></div>
+  </div>
+ </div>
+ <div class="sh"><h3>Popular albums</h3><a>See all</a></div>
+ <div class="grid">${albums.map(a=>`<div class="card"><div class="cv ${a[0]} ${a[3]}">${a[3]?'':a[1]}</div><b>${a[1]}</b><span>${a[2]}</span></div>`).join('')}</div>
+</main>
+
+<aside class="rp">
+ <div class="hd">Now playing<span>${I.dots}</span></div>
+ <div class="big cv k1 ring">MORE LIFE</div>
+ <div class="meta"><div><h2>More Life</h2><p>Frans Mkhaliphi</p></div><span style="margin-top:24px">${I.heart}</span></div>
+ <div class="q"><div class="lbl"><span>Up next</span><span>Queue</span></div>
+  <div class="it"><div class="cv k5"></div><div class="m"><b>Sunday Light</b><span>Featured Artist</span></div><span class="d">4:10</span></div>
+  <div class="it"><div class="cv k4"></div><div class="m"><b>Golden Hour</b><span>Featured Artist</span></div><span class="d">3:33</span></div>
+ </div>
+</aside>
+
+<footer class="bar">
+ <div class="np"><div class="cv k1"></div><div><b>More Life</b><span>Frans Mkhaliphi</span></div><span style="margin-left:14px;color:var(--acc)">${I.heart.replace('fill:none','')}</span></div>
+ <div class="ctl"><div class="b">${I.shuf}${prev}<div class="pp">${pause}</div>${next}${I.rep}</div>
+  <div class="prog"><span>1:24</span><div class="t"><i></i></div><span>3:52</span></div></div>
+ <div class="vol">${I.lyr}${I.queue}${I.vol}<div class="t"><i></i></div></div>
+</footer>
+</div>`;
+const dark=new URLSearchParams(location.search).get('dark');
+document.getElementById('root').innerHTML=app(!!dark);
+</script>
+</body>
+</html>
