@@ -1,0 +1,236 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EljayTunes Style Options</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a1a;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{display:flex;gap:36px;padding:36px;flex-wrap:wrap;width:1872px}
+body.single .stage{padding:0;width:auto}
+body.single .wrap{display:none}
+body.single .wrap.show{display:block}
+body.single .label{display:none}
+.label{color:#fff;font:700 18px Inter;margin-bottom:12px}
+.label span{display:block;font:500 13px Inter;color:#aaa;margin-top:3px}
+.phone{width:412px;height:915px;position:relative;overflow:hidden;background:var(--bg);color:var(--fg)}
+.status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
+.logo{font-weight:800;font-size:22px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.title{padding:8px 20px 14px}
+.hero{margin:0 20px;height:190px;position:relative;overflow:hidden}
+.hero .t{position:absolute;left:18px;bottom:16px}
+.hero .tag{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.hero h2{font-size:26px;font-weight:800;margin:4px 0 2px}
+.hero p{font-size:13px}
+.pbtn{position:absolute;right:16px;bottom:16px;width:52px;height:52px;display:grid;place-items:center}
+.pbtn svg{width:20px;height:20px;margin-left:3px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 12px}
+.sh h3{font-size:20px;font-weight:800}
+.sh a{font-size:13px;font-weight:600}
+.row{display:flex;gap:14px;padding:0 20px}
+.card{width:140px;flex:none}
+.art{width:140px;height:140px;position:relative;overflow:hidden}
+.card h4{font-size:14px;font-weight:600;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{font-size:12px;opacity:.65;margin-top:2px}
+.tl{padding:0 20px}
+.tr{display:flex;align-items:center;gap:12px;padding:7px 0}
+.tr .n{width:18px;font-size:14px;font-weight:700;text-align:center;opacity:.6}
+.tr .th{width:46px;height:46px;flex:none;position:relative;overflow:hidden}
+.tr .m{flex:1}
+.tr b{display:block;font-size:15px;font-weight:600}
+.tr span{font-size:12.5px;opacity:.65}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:0 10px 8px}
+.mini{display:flex;align-items:center;gap:12px;padding:10px 12px 13px;position:relative;margin-bottom:6px}
+.mini .th{width:44px;height:44px;flex:none;position:relative;overflow:hidden}
+.mini .m{flex:1}
+.mini b{display:block;font-size:14.5px;font-weight:700}
+.mini span{font-size:12.5px;opacity:.75}
+.mini .pp{width:40px;height:40px;display:grid;place-items:center}
+.mini .pp svg{width:16px;height:16px;margin-left:2px}
+.prog{position:absolute;left:12px;right:12px;bottom:5px;height:3px}
+.prog i{display:block;height:100%;width:38%}
+.nav{display:flex;justify-content:space-around;padding:6px 0 4px}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== A. EDITORIAL LIGHT (Swiss / magazine) ===== */
+.ed{--bg:#F4F1EA;--fg:#111;font-family:Inter}
+.ed .logo{font-family:"DejaVu Serif",serif;font-weight:700;font-style:italic;letter-spacing:-.5px;font-size:24px}
+.ed .logo b{font-style:normal;font-family:Inter;font-weight:900;color:#E2401C}
+.ed .av{background:#111;color:#F4F1EA}
+.ed .title{border-top:2px solid #111;margin:4px 20px 0;padding:10px 0 14px;display:flex;justify-content:space-between;align-items:flex-end}
+.ed .title h1{font-family:"DejaVu Serif",serif;font-size:40px;line-height:.95;letter-spacing:-1.5px;font-weight:700}
+.ed .title small{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-align:right;line-height:1.5}
+.ed .hero{background:#E2401C;color:#F4F1EA}
+.ed .hero .big{position:absolute;right:-12px;top:-30px;font:900 170px/1 Inter;color:#111;opacity:.9;letter-spacing:-8px}
+.ed .hero .tag{color:#111}
+.ed .hero h2{font-family:"DejaVu Serif",serif;font-size:30px;letter-spacing:-1px}
+.ed .pbtn{background:#111;border-radius:50%} .ed .pbtn svg{fill:#F4F1EA}
+.ed .sh{border-bottom:1px solid #111;margin:0 20px;padding:22px 0 8px;margin-bottom:12px}
+.ed .sh h3{font-family:"DejaVu Serif",serif;font-weight:700;font-size:22px;letter-spacing:-.5px}
+.ed .sh a{color:#E2401C;text-transform:uppercase;font-size:11px;letter-spacing:1.4px;font-weight:800}
+.ed .art,.ed .th{filter:grayscale(1) contrast(1.15)}
+.ed .card:first-child .art{filter:none}
+.ed .tr{border-bottom:1px solid rgba(0,0,0,.12)}
+.ed .tr .n{font-family:"DejaVu Serif",serif;font-style:italic;font-size:18px;opacity:1;color:#E2401C}
+.ed .mini{background:#111;color:#F4F1EA}
+.ed .mini .pp{background:#E2401C;border-radius:50%} .ed .mini .pp svg{fill:#fff}
+.ed .prog{background:rgba(255,255,255,.2)} .ed .prog i{background:#E2401C}
+.ed .dock{background:#F4F1EA;border-top:1px solid rgba(0,0,0,.1);padding-top:8px}
+.ed .nav div{color:#888} .ed .nav .on{color:#111}
+
+/* ===== B. NEO-BRUTALIST ===== */
+.nb{--bg:#FFE94D;--fg:#000;font-family:Inter}
+.nb .logo{background:#000;color:#FFE94D;padding:4px 10px;transform:rotate(-2deg);font-weight:900;letter-spacing:-.5px;text-transform:uppercase}
+.nb .av{background:#FF5CA8;border:3px solid #000;border-radius:10px;box-shadow:3px 3px 0 #000}
+.nb .title h1{font-size:38px;font-weight:900;line-height:.95;letter-spacing:-1.5px;text-transform:uppercase}
+.nb .title h1 em{font-style:normal;background:#fff;border:3px solid #000;padding:0 6px;display:inline-block;transform:rotate(1.5deg)}
+.nb .hero{background:#5B6CFF;border:3px solid #000;box-shadow:6px 6px 0 #000;color:#fff;border-radius:14px}
+.nb .hero .tag{background:#FFE94D;color:#000;padding:3px 8px;border:2px solid #000;display:inline-block}
+.nb .hero h2{font-size:34px;font-weight:900;text-transform:uppercase;letter-spacing:-1px}
+.nb .hero .star{position:absolute;right:20px;top:14px;font-size:90px;color:#FF5CA8;-webkit-text-stroke:3px #000;transform:rotate(15deg)}
+.nb .pbtn{background:#FFE94D;border:3px solid #000;box-shadow:3px 3px 0 #000;border-radius:12px} .nb .pbtn svg{fill:#000}
+.nb .sh h3{text-transform:uppercase;font-weight:900;font-size:22px;letter-spacing:-.5px}
+.nb .sh a{background:#000;color:#fff;padding:4px 10px;border-radius:999px}
+.nb .art{border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:12px}
+.nb .tr .th{border:3px solid #000;border-radius:8px}
+.nb .tr .n{opacity:1;font-weight:900}
+.nb .tl{margin:0 20px;padding:4px 12px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:12px}
+.nb .mini{background:#FF5CA8;border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:14px}
+.nb .mini .th{border:2px solid #000;border-radius:8px}
+.nb .mini .pp{background:#000;border-radius:10px} .nb .mini .pp svg{fill:#FFE94D}
+.nb .prog{background:rgba(0,0,0,.2)} .nb .prog i{background:#000}
+.nb .dock{background:#FFE94D;border-top:3px solid #000;padding-top:10px}
+.nb .nav .on{background:#000;color:#FFE94D;padding:6px 14px;border-radius:12px}
+
+/* ===== C. NEON GLASS (cyber / club) ===== */
+.ng{--bg:#05060F;--fg:#E8F7FF}
+.ng::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(50% 30% at 15% 10%,rgba(0,229,255,.35),transparent),
+  radial-gradient(50% 35% at 95% 35%,rgba(170,60,255,.4),transparent),
+  radial-gradient(60% 30% at 30% 95%,rgba(0,255,170,.15),transparent)}
+.ng>*{position:relative}
+.ng .dock{position:absolute}
+.ng .logo{font-weight:300;letter-spacing:6px;text-transform:uppercase;font-size:18px}
+.ng .logo b{font-weight:800;background:linear-gradient(90deg,#00E5FF,#B44CFF);-webkit-background-clip:text;color:transparent}
+.ng .av{border:1.5px solid #00E5FF;box-shadow:0 0 14px rgba(0,229,255,.6);color:#00E5FF}
+.ng .title h1{font-size:30px;font-weight:300;letter-spacing:-.5px} .ng .title h1 b{font-weight:800}
+.ng .hero{border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px)}
+.ng .hero .orb{position:absolute;right:-20px;top:-40px;width:220px;height:220px;border-radius:50%;background:conic-gradient(from 0deg,#00E5FF,#B44CFF,#FF2EA6,#00E5FF);filter:blur(4px);opacity:.85}
+.ng .hero .orb::after{content:"";position:absolute;inset:40px;border-radius:50%;background:#0A0B1A}
+.ng .hero .tag{color:#00E5FF;text-shadow:0 0 10px #00E5FF}
+.ng .pbtn{border-radius:50%;background:linear-gradient(135deg,#00E5FF,#B44CFF);box-shadow:0 0 24px rgba(0,229,255,.6)} .ng .pbtn svg{fill:#05060F}
+.ng .sh h3{font-weight:300;letter-spacing:3px;text-transform:uppercase;font-size:15px} .ng .sh a{color:#00E5FF}
+.ng .art{border-radius:20px;border:1px solid rgba(255,255,255,.15)}
+.ng .card:first-child .art{box-shadow:0 0 0 2px #00E5FF,0 0 24px rgba(0,229,255,.5)}
+.ng .tr .th{border-radius:12px}
+.ng .tr:first-child b{color:#00E5FF;text-shadow:0 0 10px rgba(0,229,255,.6)}
+.ng .mini{border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(20px)}
+.ng .mini .th{border-radius:12px}
+.ng .mini .pp{border-radius:50%;background:linear-gradient(135deg,#00E5FF,#B44CFF)} .ng .mini .pp svg{fill:#05060F}
+.ng .prog{background:rgba(255,255,255,.1);border-radius:2px} .ng .prog i{background:linear-gradient(90deg,#00E5FF,#B44CFF);box-shadow:0 0 10px #00E5FF;border-radius:2px}
+.ng .dock{background:linear-gradient(to top,#05060F 70%,transparent)}
+.ng .nav div{color:rgba(232,247,255,.45)} .ng .nav .on{color:#00E5FF;filter:drop-shadow(0 0 6px #00E5FF)}
+
+/* ===== D. AFRO-HERITAGE (earthy, geometric) ===== */
+.ah{--bg:#1F1410;--fg:#F6E7D2}
+.pat{background-color:#C2491D;background-image:
+  linear-gradient(135deg,#1F1410 25%,transparent 25%),linear-gradient(225deg,#1F1410 25%,transparent 25%),
+  linear-gradient(45deg,#1F1410 25%,transparent 25%),linear-gradient(315deg,#1F1410 25%,#E9A23B 25%);
+  background-size:24px 24px;background-position:12px 0,12px 0,0 0,0 0}
+.ah .band{height:10px;margin:0 0 4px}
+.ah .logo{font-family:"DejaVu Serif",serif;font-weight:700;letter-spacing:.5px}
+.ah .logo b{color:#E9A23B}
+.ah .av{background:#E9A23B;color:#1F1410;border-radius:12px;transform:rotate(45deg)} .ah .av span{transform:rotate(-45deg)}
+.ah .title{padding-top:12px}
+.ah .title small{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#E9A23B;font-weight:700}
+.ah .title h1{font-family:"DejaVu Serif",serif;font-size:30px;line-height:1.1;margin-top:4px}
+.ah .hero{border-radius:24px 24px 24px 4px;background:#C2491D}
+.ah .hero .p{position:absolute;right:0;top:0;bottom:0;width:150px;opacity:.9;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)}
+.ah .hero .tag{color:#F6E7D2;opacity:.85}
+.ah .hero h2{font-family:"DejaVu Serif",serif;font-size:28px}
+.ah .pbtn{background:#F6E7D2;border-radius:50%} .ah .pbtn svg{fill:#C2491D}
+.ah .sh h3{font-family:"DejaVu Serif",serif;font-weight:700}
+.ah .sh h3::after{content:"";display:block;width:36px;height:4px;margin-top:6px;background:repeating-linear-gradient(90deg,#E9A23B 0 8px,#C2491D 8px 16px,#3C8D7A 16px 24px)}
+.ah .sh a{color:#E9A23B}
+.ah .art{border-radius:70px 70px 12px 12px}
+.ah .tr .th{border-radius:50%}
+.ah .tr .n{color:#E9A23B;opacity:1}
+.ah .mini{background:#3A2519;border-radius:18px;border:1px solid rgba(233,162,59,.3)}
+.ah .mini .th{border-radius:50%}
+.ah .mini .pp{background:#E9A23B;border-radius:50%} .ah .mini .pp svg{fill:#1F1410}
+.ah .prog{background:rgba(246,231,210,.15)} .ah .prog i{background:repeating-linear-gradient(90deg,#E9A23B 0 6px,#C2491D 6px 12px)}
+.ah .dock{background:#1F1410}
+.ah .nav div{color:rgba(246,231,210,.5)} .ah .nav .on{color:#E9A23B}
+
+/* cover art per theme */
+.c{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script>
+const play='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const nav=`<div class="nav">
+ <div class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Discover</div>
+ <div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</div>
+ <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 15.5V8l5-1v7.5"/></svg>Library</div>
+ <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</div></div>`;
+
+const themes={
+ ed:{name:'A · Editorial',desc:'Magazine-style: cream paper, serif headlines, one red accent',
+   logo:'Eljay<b>Tunes</b>',av:'E',
+   title:'<h1>Fresh<br>this week.</h1><small>Issue 46<br>Nov 2026</small>',
+   heroX:'<div class="big">46</div>',
+   arts:['radial-gradient(circle at 30% 30%,#FFD166,transparent 55%),#E2401C','linear-gradient(160deg,#888,#222)','radial-gradient(circle at 70% 30%,#ddd,#333)','linear-gradient(#bbb,#444)']},
+ nb:{name:'B · Neo-Brutalist',desc:'Loud and playful: flat colors, thick outlines, hard shadows',
+   logo:'EljayTunes',av:'E',
+   title:'<h1>Turn it <em>UP</em><br>today</h1>',
+   heroX:'<div class="star">✸</div>',
+   arts:['#FF5CA8','#5B6CFF','#00C389','#FF8A00']},
+ ng:{name:'C · Neon Glass',desc:'Club / late-night: frosted glass, cyan-violet glow, light type',
+   logo:'Eljay<b>Tunes</b>',av:'E',
+   title:'<h1>Tonight\'s <b>frequency</b></h1>',
+   heroX:'<div class="orb"></div>',
+   arts:['conic-gradient(from 200deg,#00E5FF,#B44CFF,#00E5FF)','radial-gradient(circle at 30% 70%,#FF2EA6,#1A0B2E 70%)','linear-gradient(135deg,#00FFAA,#004D66)','radial-gradient(circle,#B44CFF,#05060F 70%)']},
+ ah:{name:'D · Afro-Heritage',desc:'Rooted and warm: earth tones, geometric patterns, arch shapes',
+   logo:'Eljay<b>Tunes</b>',av:'<span>E</span>',
+   title:'<small>Sawubona, Eljay</small><h1>Sounds from home</h1>',
+   heroX:'<div class="p pat"></div>',
+   arts:['radial-gradient(circle at 50% 35%,#E9A23B 0 22%,transparent 23%),#C2491D','radial-gradient(circle at 50% 110%,#3C8D7A 0 45%,transparent 46%),#E9A23B','repeating-linear-gradient(45deg,#3A2519 0 10px,#C2491D 10px 20px)','radial-gradient(circle,#F6E7D2 0 18%,#3C8D7A 19%)']},
+};
+const st=document.getElementById('stage');
+for(const [k,t] of Object.entries(themes)){
+ const a=t.arts, art=i=>`<div class="c" style="background:${a[i]}"></div>`;
+ st.insertAdjacentHTML('beforeend',`<div class="wrap" id="${k}"><div class="label">${t.name}<span>${t.desc}</span></div>
+ <div class="phone ${k}">
+  <div class="status"><span>4:03</span><span>▂▄▆ 75%</span></div>
+  ${k==='ah'?'<div class="band pat"></div>':''}
+  <div class="hdr"><div class="logo">${t.logo}</div><div class="av">${t.av}</div></div>
+  <div class="title">${t.title}</div>
+  <div class="hero">${t.heroX}<div class="t"><div class="tag">New release</div><h2>More Life</h2><p>Frans Mkhaliphi · Album</p></div><div class="pbtn">${play}</div></div>
+  <div class="sh"><h3>Popular albums</h3><a>See all</a></div>
+  <div class="row">
+   <div class="card"><div class="art">${art(0)}</div><h4>More Life</h4><p>Album · 2026</p></div>
+   <div class="card"><div class="art">${art(1)}</div><h4>Midnight Kasi</h4><p>Album · 2026</p></div>
+   <div class="card"><div class="art">${art(2)}</div><h4>Golden Hour</h4><p>EP · 2025</p></div>
+  </div>
+  <div class="sh"><h3>Popular tracks</h3><a>See all</a></div>
+  <div class="tl">
+   <div class="tr"><span class="n">1</span><div class="th">${art(0)}</div><div class="m"><b>More Life</b><span>Frans Mkhaliphi</span></div></div>
+   <div class="tr"><span class="n">2</span><div class="th">${art(3)}</div><div class="m"><b>Sunday Light</b><span>Featured Artist</span></div></div>
+  </div>
+  <div class="dock">
+   <div class="mini"><div class="th">${art(0)}</div><div class="m"><b>More Life</b><span>Frans Mkhaliphi</span></div><div class="pp">${play}</div><div class="prog"><i></i></div></div>
+   ${nav}
+  </div>
+ </div></div>`);
+}
+const s=new URLSearchParams(location.search).get('screen');
+if(s){document.body.classList.add('single');document.getElementById(s).classList.add('show')}
+</script>
+</body>
+</html>
