@@ -34,7 +34,7 @@
     "laravel/pulse": "^1.4",
     "laravel/reverb": "^1.4",
     "laravel/sanctum": "^4.0",
-    "laravel/scout": "^10.6",
+    "laravel/scout": "^11.10",
     "laravel/slack-notification-channel": "^3.5",
     "laravel/socialite": "^5.18",
     "league/color-extractor": "0.4",
