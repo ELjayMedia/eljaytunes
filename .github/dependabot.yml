@@ -19,6 +19,10 @@ updates:
       # ESLint 10 drops .eslintrc.json and eslint-plugin-import (<=2.32) supports ESLint <=9.
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
+      # Tailwind 4 replaces the PostCSS plugin and JS config and changes default
+      # utility styles across the UI; it needs a planned migration, not a bump.
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
     groups:
       vite-tooling:
         patterns:
@@ -43,6 +47,10 @@ updates:
         patterns:
           - "workbox-*"
           - "vite-plugin-pwa"
+      # @stripe/react-stripe-js majors require a matching @stripe/stripe-js peer.
+      stripe-js:
+        patterns:
+          - "@stripe/*"
 
   - package-ecosystem: "composer"
     directory: "/"
@@ -56,6 +64,11 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
+    ignore:
+      # ably-php 2 renames Ably\AblyRest, which Laravel 12's Ably broadcaster
+      # still requires (illuminate/broadcasting wants ably/ably-php ^1.0).
+      - dependency-name: "ably/ably-php"
+        update-types: ["version-update:semver-major"]
     groups:
       laravel-core:
         patterns:

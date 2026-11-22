@@ -7,7 +7,7 @@ use Carbon\Carbon;
 
 class SpotifyNormalizer
 {
-    public function track(array $spotifyTrack, string $albumName = null): array
+    public function track(array $spotifyTrack, ?string $albumName = null): array
     {
         $track = [
             'duration' => $spotifyTrack['duration_ms'],

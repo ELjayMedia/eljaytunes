@@ -9,8 +9,8 @@ class LrclibLyricsProvider implements LyricsProvider
     public function getLyrics(
         string $artistName,
         string $trackName,
-        string $albumName = null,
-        int $durationInMs = null,
+        ?string $albumName = null,
+        ?int $durationInMs = null,
     ): ?array {
         $durationInSeconds = $durationInMs ? $durationInMs / 1000 : null;
 

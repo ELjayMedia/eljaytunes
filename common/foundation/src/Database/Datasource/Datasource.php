@@ -40,7 +40,7 @@ class Datasource
     public function __construct(
         $model,
         array $params = [],
-        DatasourceFilters $filters = null,
+        ?DatasourceFilters $filters = null,
         protected string|null $filtererName = 'mysql',
         protected bool $qualifySortColumns = true,
     ) {

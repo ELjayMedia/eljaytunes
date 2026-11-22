@@ -25,7 +25,7 @@ class UserPolicy extends BasePolicy
         return $this->hasPermission($user, 'users.update');
     }
 
-    public function update(User $current, User $toUpdate = null)
+    public function update(User $current, ?User $toUpdate = null)
     {
         // user has proper permissions
         if ($this->hasPermission($current, 'users.update')) {

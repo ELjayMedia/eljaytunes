@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\File;
 
 class MigrateAndSeed
 {
-    public function execute(callable $afterMigrateCallback = null): void
+    public function execute(?callable $afterMigrateCallback = null): void
     {
         // Migrate
         if (!app('migrator')->repositoryExists()) {

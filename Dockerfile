@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1.10
-# EljayTunes (BeMusic 3.1.4) production image for Coolify on linux/arm64.
+# EljayTunes (BeMusic 3.1.4) production image for Coolify on linux/arm64 (PHP 8.4).
 # Front-end assets ship prebuilt in public/build, so only Composer runs here.
 # Audio is stored in Cloudflare R2 (s3_compatible backend, presigned URLs);
 # only small public images (public/storage) and Laravel's storage/ live on volumes.
-FROM serversideup/php:8.3-fpm-nginx-bookworm-v5.1.0 AS base
+FROM serversideup/php:8.4-fpm-nginx-bookworm-v5.1.0 AS base
 USER root
 RUN install-php-extensions gd intl bcmath exif ftp
 # Security: pull Debian security fixes on every build (e.g. libpq5 used by pdo_pgsql,

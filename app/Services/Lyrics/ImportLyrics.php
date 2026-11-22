@@ -7,7 +7,7 @@ use App\Models\Track;
 
 class ImportLyrics
 {
-    public function execute(int $trackId, int $duration = null): ?Lyric
+    public function execute(int $trackId, ?int $duration = null): ?Lyric
     {
         $track = Track::with('album.artists')->findOrFail($trackId);
         $trackName = $track->name;

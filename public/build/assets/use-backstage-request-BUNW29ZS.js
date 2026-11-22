@@ -1,1 +1,0 @@
-import{t as e}from"./useQuery-DDblpaZS.js";import{t}from"./query-client-DwYRnAP1.js";import{y as n}from"./chunk-6KYCQHYJ-Bg7P8GHc.js";function r(){let{requestId:t}=n();return e({queryKey:[`backstage-request`,+t],queryFn:()=>i(t)})}function i(e){return t.get(`backstage-request/${e}`).then(e=>e.data)}export{r as t};

@@ -40,7 +40,7 @@ class Tag extends BaseModel
         return $this->morphedByMany(FileEntry::class, 'taggable');
     }
 
-    public function attachEntries(array $ids, int $userId = null): void
+    public function attachEntries(array $ids, ?int $userId = null): void
     {
         if ($userId) {
             $ids = collect($ids)->mapWithKeys(function ($id) use ($userId) {
@@ -51,7 +51,7 @@ class Tag extends BaseModel
         $this->files()->syncWithoutDetaching($ids);
     }
 
-    public function detachEntries(array $ids, int $userId = null): void
+    public function detachEntries(array $ids, ?int $userId = null): void
     {
         $query = $this->files();
 
@@ -123,8 +123,8 @@ class Tag extends BaseModel
 
     public function getByNames(
         Collection $names,
-        string $type = null,
-        int $userId = null,
+        ?string $type = null,
+        ?int $userId = null,
     ): Collection {
         $query = $this->whereIn('name', $names);
         if ($type) {

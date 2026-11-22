@@ -16,7 +16,7 @@ abstract class WorkspacedResourcePolicy extends BasePolicy
     const NO_PERMISSION = 1;
     const NO_WORKSPACE_PERMISSION = 2;
 
-    public function index(User $currentUser, int $userId = null)
+    public function index(User $currentUser, ?int $userId = null)
     {
         $userId = $userId ?? (int) $this->request->get('userId');
 

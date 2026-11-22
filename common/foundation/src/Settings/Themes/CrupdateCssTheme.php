@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class CrupdateCssTheme
 {
-    public function execute(array $data, CssTheme $cssTheme = null): ?CssTheme
+    public function execute(array $data, ?CssTheme $cssTheme = null): ?CssTheme
     {
         if (!$cssTheme) {
             $cssTheme = CssTheme::newInstance([
