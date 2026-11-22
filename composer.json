@@ -24,7 +24,7 @@
     "guzzlehttp/guzzle": "^7.8",
     "htmlawed/htmlawed": "^1.2",
     "http-interop/http-factory-guzzle": "^1.2",
-    "intervention/image": "^3.0",
+    "intervention/image": "^4.4",
     "itsgoingd/clockwork": "^5.1",
     "james-heinrich/getid3": "^1.9",
     "jenssegers/agent": "^2.6",
