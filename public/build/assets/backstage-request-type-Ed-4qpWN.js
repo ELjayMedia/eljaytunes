@@ -1,0 +1,1 @@
+import"./rolldown-runtime-XKyaHtl9.js";import{t as e}from"./trans-DCFBT14s.js";import{n as t,t as n}from"./jsx-runtime-C3cWAN_r.js";t();var r=n();function i({type:t}){return(0,r.jsx)(`span`,{className:`capitalize`,children:(0,r.jsx)(e,{message:t.replace(`-`,` `)})})}export{i as t};

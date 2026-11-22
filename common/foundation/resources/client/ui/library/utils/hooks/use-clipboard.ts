@@ -31,8 +31,10 @@ export default function useClipboard(
   return [
     isCopied,
     () => {
-      const didCopy = copy(text);
-      setIsCopied(didCopy);
+      // copy-to-clipboard v4 resolves asynchronously.
+      copy(text)
+        .then(didCopy => setIsCopied(didCopy))
+        .catch(() => setIsCopied(false));
     },
   ];
 }

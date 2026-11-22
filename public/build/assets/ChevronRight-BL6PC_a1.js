@@ -1,1 +1,0 @@
-import{t as e}from"./create-svg-icon-CifxwJ5J.js";import{t}from"./jsx-runtime-DApVmHJR.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6-6-6z`}),`ChevronRightOutlined`);export{r as t};

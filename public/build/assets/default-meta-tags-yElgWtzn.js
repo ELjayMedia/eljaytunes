@@ -1,1 +1,0 @@
-import{b as e}from"./main-BMGRo2Ox.js";import{u as t}from"./trans-CbazsaKy.js";import{t as n}from"./jsx-runtime-DApVmHJR.js";var r=n();function i(){let{default_meta_tags:n}=t(e=>e.data);return(0,r.jsx)(e,{tags:n})}export{i as t};

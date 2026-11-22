@@ -1,0 +1,1 @@
+import{t as e}from"./create-svg-icon-DPHouQxF.js";import{t}from"./jsx-runtime-C3cWAN_r.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M8 19V5l11 7Z`}),`PlayArrowFilled`);export{r as t};

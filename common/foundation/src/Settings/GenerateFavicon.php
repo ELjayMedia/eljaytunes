@@ -5,6 +5,7 @@ namespace Common\Settings;
 use Common\Files\FileEntry;
 use Illuminate\Support\Facades\File;
 use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Encoders\PngEncoder;
 use Intervention\Image\ImageManager;
 
 class GenerateFavicon
@@ -84,12 +85,12 @@ class GenerateFavicon
     ): void {
         $manager = new ImageManager(new Driver());
 
-        $img = $manager->read($this->initialFilePath);
+        $img = $manager->decode($this->initialFilePath);
         $img->coverDown($size[0], $size[1]);
 
         $dir = $dir ?? $this->absoluteFaviconDir;
         $name = $name ?? "icon-$size[0]x$size[1].png";
 
-        $img->toPng()->save("$dir/$name");
+        $img->encode(new PngEncoder())->save("$dir/$name");
     }
 }

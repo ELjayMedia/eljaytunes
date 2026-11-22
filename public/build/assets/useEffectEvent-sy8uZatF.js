@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{c as t}from"./FocusScope-CWeuyg2c.js";import{n}from"./jsx-runtime-C3cWAN_r.js";var r=e(n(),1),i=r.useInsertionEffect??t;function a(e){let t=(0,r.useRef)(null);return i(()=>{t.current=e},[e]),(0,r.useCallback)((...e)=>{let n=t.current;return n?.(...e)},[])}export{a as t};
