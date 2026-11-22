@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class CrupdateChannel
 {
-    public function execute($params, Channel $initialChannel = null): Channel
+    public function execute($params, ?Channel $initialChannel = null): Channel
     {
         // can either specify channel model or namespace from which to instantiate
         if (!$initialChannel) {

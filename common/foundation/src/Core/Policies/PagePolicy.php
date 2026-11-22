@@ -5,7 +5,7 @@ use Common\Pages\CustomPage;
 
 class PagePolicy extends BasePolicy
 {
-    public function index(?User $user, int $userId = null)
+    public function index(?User $user, ?int $userId = null)
     {
         return $user->hasPermission('custom_pages.update') ||
             $user->id === $userId;

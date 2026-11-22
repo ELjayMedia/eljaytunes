@@ -18,7 +18,7 @@ class LoadChannelContent
     public function execute(
         Channel $channel,
         array $params = [],
-        Channel $parent = null,
+        ?Channel $parent = null,
     ): ?AbstractPaginator {
         $params['perPage'] = $params['perPage'] ?? 50;
         $params['paginate'] = $this->resolvePaginateType($channel, $params);
@@ -69,7 +69,7 @@ class LoadChannelContent
     private function paginateAllContentFromDatabase(
         Channel $channel,
         array $params,
-        Channel $parent = null,
+        ?Channel $parent = null,
     ): AbstractPaginator {
         $contentModel = Arr::get($channel->config, 'contentModel');
         $methodName = sprintf('all%s', ucfirst(Str::plural($contentModel)));
@@ -151,7 +151,7 @@ class LoadChannelContent
     private function applyRestriction(
         Channel $channel,
         array $params = [],
-        Channel $parent = null,
+        ?Channel $parent = null,
     ): void {
         $urlParam = Arr::get($params, 'restriction');
         $restriction =

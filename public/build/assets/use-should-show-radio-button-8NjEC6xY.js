@@ -1,1 +1,0 @@
-import{aq as a,aF as s,u as e}from"./main-nvh-pAub.js";function r(t,{absolute:o}={}){let i=`/radio/${t.model_type}/${t.id}/${a(t.name)}`;return o&&(i=`${s().settings.base_url}${i}`),i}function u(){const{player:t,artist_provider:o,spotify_use_deprecated_api:i}=e();return!(t!=null&&t.hide_radio_button)&&o==="spotify"&&!!i}export{r as g,u};

@@ -60,7 +60,7 @@ class WorkspaceMemberPolicy extends BasePolicy
     public function destroy(
         User $currentUser,
         Workspace $workspace,
-        int $userId = null
+        ?int $userId = null
     ) {
         if ($workspace->isOwner($currentUser)) {
             return true;

@@ -46,7 +46,7 @@ trait Taggable
 
     public function detachTag(
         string|int $tagId,
-        array $taggableIds = null,
+        ?array $taggableIds = null,
     ): void {
         $taggableIds = $taggableIds ?? [$this->id];
         DB::table('taggables')

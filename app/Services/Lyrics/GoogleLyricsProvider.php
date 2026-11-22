@@ -11,8 +11,8 @@ class GoogleLyricsProvider implements LyricsProvider
     public function getLyrics(
         string $artistName,
         string $trackName,
-        string $albumName = null,
-        int $durationInMs = null,
+        ?string $albumName = null,
+        ?int $durationInMs = null,
     ): ?array {
         try {
             $response = Http::withCookies(['CONSENT' => 'YES+'], '.google.com')

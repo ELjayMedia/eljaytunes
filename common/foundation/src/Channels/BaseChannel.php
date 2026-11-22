@@ -139,7 +139,7 @@ abstract class BaseChannel extends BaseModel
         return static::MODEL_TYPE;
     }
 
-    public function loadRestrictionModel(string $urlParam = null)
+    public function loadRestrictionModel(?string $urlParam = null)
     {
         $restriction = null;
         $modelName = $this->config['restriction'];

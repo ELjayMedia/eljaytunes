@@ -29,7 +29,7 @@ class SpotifyGenreArtists implements ContentProvider
         $this->spotifyNormalizer = $spotifyNormalizer;
     }
 
-    public function getContent(Genre $genre = null)
+    public function getContent(?Genre $genre = null)
     {
         $genreName = slugify($genre->name);
         $response = $this->client->get(

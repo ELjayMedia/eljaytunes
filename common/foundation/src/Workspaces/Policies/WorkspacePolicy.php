@@ -8,7 +8,7 @@ use Common\Workspaces\Workspace;
 
 class WorkspacePolicy extends BasePolicy
 {
-    public function index(BaseUser $user, int $userId = null)
+    public function index(BaseUser $user, ?int $userId = null)
     {
         return $user->hasPermission('workspaces.view') || $user->id === $userId;
     }

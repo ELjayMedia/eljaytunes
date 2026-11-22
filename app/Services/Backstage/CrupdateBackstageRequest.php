@@ -13,7 +13,7 @@ class CrupdateBackstageRequest
 
     public function execute(
         array $data,
-        BackstageRequest $backstageRequest = null,
+        ?BackstageRequest $backstageRequest = null,
     ): ?BackstageRequest {
         if (!$backstageRequest) {
             $backstageRequest = $this->backstageRequest->newInstance([

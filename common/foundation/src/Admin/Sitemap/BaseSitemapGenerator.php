@@ -213,7 +213,7 @@ class BaseSitemapGenerator
         return app(AppUrlGenerator::class)->$resourceName($model);
     }
 
-    protected function formatDate(string $date = null): string
+    protected function formatDate(?string $date = null): string
     {
         if (!$date) {
             $date = $this->currentDateTimeString;

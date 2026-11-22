@@ -89,7 +89,7 @@ class MetricDateRange
         );
     }
 
-    protected function setGranularity(string $granularity = null): void
+    protected function setGranularity(?string $granularity = null): void
     {
         // set unit specified by user
         if ($granularity) {

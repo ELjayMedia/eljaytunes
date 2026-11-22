@@ -1,0 +1,1 @@
+import{t as e}from"./localization-panel-BtRjyNBt.js";import{v as t}from"./chunk-YDNE64FV-CBO1Ooj8.js";import{t as n}from"./jsx-runtime-DApVmHJR.js";var r=n();function i(){let n=t();return(0,r.jsx)(e,{user:n})}export{i as Component};

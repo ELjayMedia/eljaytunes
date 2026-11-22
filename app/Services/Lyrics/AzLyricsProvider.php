@@ -13,8 +13,8 @@ class AzLyricsProvider implements LyricsProvider
     public function getLyrics(
         string $artistName,
         string $trackName,
-        string $albumName = null,
-        int $durationInMs = null,
+        ?string $albumName = null,
+        ?int $durationInMs = null,
     ): ?array {
         $artistName = Str::slug($artistName, '');
         $trackName = Str::slug($trackName, '');

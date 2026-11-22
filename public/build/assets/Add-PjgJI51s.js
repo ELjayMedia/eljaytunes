@@ -1,0 +1,1 @@
+import{t as e}from"./create-svg-icon-CifxwJ5J.js";import{t}from"./jsx-runtime-DApVmHJR.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z`}),`AddOutlined`);export{r as t};

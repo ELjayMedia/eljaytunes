@@ -7,7 +7,7 @@ import {getScrollParent} from '@react-aria/utils';
 import {
   UseInfiniteQueryResult,
   UseSuspenseInfiniteQueryResult,
-} from '@tanstack/react-query/src/types';
+} from '@tanstack/react-query';
 import {observeElementOffset, useVirtualizer} from '@tanstack/react-virtual';
 import React, {Fragment, useContext, useEffect, useRef} from 'react';
 
