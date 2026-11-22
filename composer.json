@@ -52,7 +52,7 @@
     "opcodesio/log-viewer": "^3.10",
     "openai-php/client": "^0.20.0",
     "pda/pheanstalk": "^5.0",
-    "predis/predis": "^2.3",
+    "predis/predis": "^3.7",
     "pusher/pusher-php-server": "^7.2",
     "react/promise": "^3.3",
     "sentry/sentry-laravel": "^4.1",
