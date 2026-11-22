@@ -1,0 +1,1 @@
+import{t as e}from"./create-svg-icon-DPHouQxF.js";import{t}from"./jsx-runtime-C3cWAN_r.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z`}),`KeyboardArrowDownOutlined`);export{r as t};

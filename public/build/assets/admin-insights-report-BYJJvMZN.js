@@ -1,0 +1,1 @@
+import{t as e}from"./insights-report-charts-CaFHGG6E.js";import{v as t}from"./chunk-YDNE64FV--Igmft1-.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i(){let{dateRange:n}=t();return(0,r.jsx)(e,{dateRange:n,model:`track_play=0`,showTracks:!0,showArtistsAndAlbums:!0})}export{i as Component};

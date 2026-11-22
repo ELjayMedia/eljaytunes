@@ -1,1 +1,0 @@
-import{t as e}from"./admin-config-CUYH_--6.js";import{t}from"./settings-links-C4O0izut.js";import{t as n}from"./jsx-runtime-DApVmHJR.js";var r=n();function i({className:n,hash:i,variant:a}){if(!e.pages.channels)return null;let o=i?`${e.pages.channels}#${i}`:e.pages.channels;return(0,r.jsx)(t,{link:o,className:n,variant:a})}export{i as t};

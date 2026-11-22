@@ -1,0 +1,1 @@
+import{n as e}from"./is-mobile-media-query-ClU8Y0rq.js";function t(){return e(`(max-width: 1024px)`)}export{t};

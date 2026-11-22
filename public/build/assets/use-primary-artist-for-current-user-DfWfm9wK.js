@@ -1,1 +1,0 @@
-import{n as e}from"./use-auth-BS2toEKe.js";function t(){let{user:t}=e();return t?.artists?.find(e=>e.role===`artist`)}export{t};

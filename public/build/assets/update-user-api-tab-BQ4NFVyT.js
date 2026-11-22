@@ -1,0 +1,1 @@
+import{t as e}from"./access-token-panel-DQIdin7H.js";import{v as t}from"./chunk-YDNE64FV--Igmft1-.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i(){let n=t();return(0,r.jsx)(e,{user:n})}export{i as Component};

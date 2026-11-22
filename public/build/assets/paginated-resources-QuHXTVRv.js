@@ -1,0 +1,1 @@
+import"./rolldown-runtime-XKyaHtl9.js";import{n as e}from"./jsx-runtime-C3cWAN_r.js";import"./query-client-DxJKBFkt.js";e();var t=(e,t,n)=>{let r=n?[...n]:e.split(`/`);return t&&r.push(t),r};export{t};

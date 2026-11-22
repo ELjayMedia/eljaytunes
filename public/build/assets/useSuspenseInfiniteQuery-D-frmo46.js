@@ -1,1 +1,0 @@
-import{n as e,t}from"./useBaseQuery-CBnw7D1_.js";import{t as n}from"./infiniteQueryObserver-BfShpH76.js";function r(r,i){return t({...r,enabled:!0,suspense:!0,throwOnError:e,placeholderData:void 0},n,i)}export{r as t};

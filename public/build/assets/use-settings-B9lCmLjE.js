@@ -1,1 +1,0 @@
-import{u as e}from"./trans-CbazsaKy.js";function t(){return e(e=>e.data.settings)}export{t};

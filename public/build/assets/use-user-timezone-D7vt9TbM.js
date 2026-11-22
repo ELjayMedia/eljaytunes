@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{_ as t}from"./CalendarDate-CQ53xlg5.js";import{u as n}from"./trans-DCFBT14s.js";import{n as r}from"./jsx-runtime-C3cWAN_r.js";var i=e(r());function a(){let{user:e,settings:r}=n(e=>e.data),a=r.dates?.default_timezone,o=e?.timezone||a||`auto`;return(0,i.useMemo)(()=>!o||o===`auto`?t():o,[o])}export{a as t};

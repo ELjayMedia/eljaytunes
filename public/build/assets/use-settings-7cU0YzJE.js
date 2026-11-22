@@ -1,0 +1,1 @@
+import{u as e}from"./trans-DCFBT14s.js";function t(){return e(e=>e.data.settings)}export{t};

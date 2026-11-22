@@ -7,6 +7,8 @@ use Common\Files\FileEntry;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Encoders\JpegEncoder;
+use Intervention\Image\Encoders\PngEncoder;
 use Intervention\Image\ImageManager;
 
 class CreateThumbnailForUploadedFile implements ShouldQueue
@@ -34,12 +36,13 @@ class CreateThumbnailForUploadedFile implements ShouldQueue
         $file = $entry->getDisk()->readStream($entry->getStoragePath());
 
         $manager = new ImageManager(new Driver());
-        $img = $manager->read($file);
+        $img = $manager->decode($file);
 
         $img->cover(350, 250);
 
         $encodedImg =
-            $entry->extension === 'png' ? $img->toPng() : $img->toJpeg(60);
+            $entry->extension === 'png' ? $img->encode(new PngEncoder())
+                : $img->encode(new JpegEncoder(quality: 60));
         $extension = $entry->extension === 'png' ? 'png' : 'jpg';
 
         $entry
