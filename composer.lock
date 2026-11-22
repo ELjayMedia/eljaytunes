@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d59d9c2b833299d29170f595cf6721b1",
+    "content-hash": "c1f14bd9b0d6aba4902b85d9f4121bdd",
     "packages": [
         {
             "name": "ably/ably-php",
@@ -7500,32 +7500,31 @@
         },
         {
             "name": "pda/pheanstalk",
-            "version": "v5.1.0",
+            "version": "v8.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pheanstalk/pheanstalk.git",
-                "reference": "e257a4a62ae7972a1ecb0b0e81cb6109efd6535a"
+                "reference": "e915a4cad2f4d8fc9a7c9165c80785985d2571ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pheanstalk/pheanstalk/zipball/e257a4a62ae7972a1ecb0b0e81cb6109efd6535a",
-                "reference": "e257a4a62ae7972a1ecb0b0e81cb6109efd6535a",
+                "url": "https://api.github.com/repos/pheanstalk/pheanstalk/zipball/e915a4cad2f4d8fc9a7c9165c80785985d2571ad",
+                "reference": "e915a4cad2f4d8fc9a7c9165c80785985d2571ad",
                 "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
-                "php": ">=8.1.0"
+                "php": ">=8.3.0"
             },
             "require-dev": {
                 "captainhook/plugin-composer": "^5.3",
                 "phpstan/extension-installer": "^1.1",
-                "phpstan/phpstan": "^1",
-                "phpstan/phpstan-phpunit": "^1.0",
-                "phpstan/phpstan-strict-rules": "^1.1",
-                "phpunit/phpunit": "^10",
+                "phpstan/phpstan": "^2",
+                "phpstan/phpstan-strict-rules": "^2",
+                "phpunit/phpunit": "^12",
                 "ramsey/conventional-commits": "^1.2",
-                "symplify/easy-coding-standard": "^12",
-                "vimeo/psalm": "^5"
+                "rector/rector": "^2.0",
+                "symplify/easy-coding-standard": "^12"
             },
             "suggest": {
                 "ext-sockets": "Socket implementation works best for long running processes"
@@ -7560,9 +7559,9 @@
             ],
             "support": {
                 "issues": "https://github.com/pheanstalk/pheanstalk/issues",
-                "source": "https://github.com/pheanstalk/pheanstalk/tree/v5.1.0"
+                "source": "https://github.com/pheanstalk/pheanstalk/tree/v8.0.2"
             },
-            "time": "2025-03-17T19:28:20+00:00"
+            "time": "2025-11-11T13:49:01+00:00"
         },
         {
             "name": "php-di/invoker",

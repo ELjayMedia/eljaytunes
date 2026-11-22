@@ -51,7 +51,7 @@
     "muxinc/mux-php": "^5.1",
     "opcodesio/log-viewer": "^3.10",
     "openai-php/client": "^0.22.0",
-    "pda/pheanstalk": "^5.0",
+    "pda/pheanstalk": "^8.0",
     "predis/predis": "^3.7",
     "pusher/pusher-php-server": "^7.2",
     "react/promise": "^3.3",
