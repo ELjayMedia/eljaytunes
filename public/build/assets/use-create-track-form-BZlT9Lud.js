@@ -1,0 +1,1 @@
+import{d as e}from"./text-field-4PyItGGW.js";import{l as t}from"./track-form-Bg9n3vfH.js";function n({onTrackCreated:n,defaultValues:r}={}){let i=e({defaultValues:r});return{form:i,createTrack:t(i,{onSuccess:n})}}export{n as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./access-token-panel-CUdmsv7z.js";import{v as t}from"./chunk-6KYCQHYJ-Bg7P8GHc.js";import{t as n}from"./jsx-runtime-DApVmHJR.js";var r=n();function i(){let n=t();return(0,r.jsx)(e,{user:n})}export{i as Component};

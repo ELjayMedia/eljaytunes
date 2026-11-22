@@ -1,1 +1,0 @@
-import{aG as n,j as t}from"./main-nvh-pAub.js";const o=n(t.jsx("path",{d:"m16 18 2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6h-6z"}),"TrendingDownOutlined"),e=n(t.jsx("path",{d:"m22 12-4-4v3H3v2h15v3l4-4z"}),"TrendingFlatOutlined");export{e as T,o as a};

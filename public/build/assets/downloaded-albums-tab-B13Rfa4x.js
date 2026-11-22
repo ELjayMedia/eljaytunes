@@ -1,0 +1,1 @@
+import{t as e}from"./downloaded-media-items-tab-CwLQQuYw.js";import{t}from"./message-BCKcasPr.js";import{t as n}from"./jsx-runtime-DApVmHJR.js";var r=n(),i={"lastSyncedAt:desc":t(`Recently added`),"name:asc":t(`A-Z`),"release_date:desc":t(`Release date`)};function a(){return(0,r.jsx)(e,{sortItems:i,type:`album`})}export{a as Component};

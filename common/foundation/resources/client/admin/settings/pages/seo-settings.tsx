@@ -9,7 +9,7 @@ import {Select} from '@ui/forms/select/select';
 import {Trans} from '@ui/i18n/trans';
 import {ProgressCircle} from '@ui/progress/progress-circle';
 import React, {ReactElement, Suspense, useRef} from 'react';
-import type ReactAce from 'react-ace/lib/ace';
+import type ReactAce from 'react-ace';
 import {useForm, useFormContext} from 'react-hook-form';
 import {useSearchParams} from 'react-router';
 
