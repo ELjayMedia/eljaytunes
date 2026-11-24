@@ -31,9 +31,15 @@ change the look; edit the tokens at the top of the CSS file instead.
 
 | Field | File |
 |---|---|
-| Dark logo (shown on light backgrounds) | `branding/logo-dark.svg` |
-| Light logo (shown on dark backgrounds) | `branding/logo-light.svg` |
-| Favicon | `branding/favicon.svg` (if the uploader rejects SVG, use a 512×512 PNG export) |
+| Dark logo (shown on light backgrounds) | `branding/logo-dark.svg` (PNG: `branding/png/logo-dark.png`) |
+| Light logo (shown on dark backgrounds) | `branding/logo-light.svg` (PNG: `branding/png/logo-light.png`) |
+| Favicon | `branding/png/app-icon-512.png` (BeMusic generates the smaller sizes from it) |
+
+The mark is the official EljayTunes logo (`branding/mark-original.svg`). All
+other logo files are built from it; see `branding/brand-board.html` (rendered
+in `screenshots/brand-board.png`) for the usage rules. Other files:
+`mark*.svg` (mark alone, orange / black / white), `logo-mono-*.svg` (one-colour
+lockups), `app-icon*.svg` (ink, orange, light, Android maskable).
 
 Also set **Site name** to `EljayTunes` in Admin → Settings → General, so browser
 tabs and emails stop saying "BeMusic".
@@ -49,9 +55,9 @@ tabs and emails stop saying "BeMusic".
 | Theme | Field | Value |
 |---|---|---|
 | Light | Background alt | `#FFFFFF` |
-| Light | Accent | `#FF4D00` |
+| Light | Accent | `#FFA500` |
 | Dark | Background | `#0A0A0A` |
-| Dark | Accent | `#FF4D00` |
+| Dark | Accent | `#FFA500` |
 
 3. Save.
 

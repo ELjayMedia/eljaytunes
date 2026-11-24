@@ -32,6 +32,7 @@ html:not(.dark) {
 }
 
 html.dark {
+  --et-accent-ink: 255 165 0 !important;
   --be-fg-base: 245 245 245 !important;
   --be-bg: 10 10 10 !important;
   --be-bg-alt: 10 10 10 !important;
@@ -46,11 +47,16 @@ html.dark {
 }
 
 html {
-  /* One accent: EljayTunes orange. Used only for "now playing" states. */
-  --be-primary-light: 255 184 153 !important;
-  --be-primary: 255 77 0 !important;
-  --be-primary-dark: 204 61 0 !important;
-  --be-on-primary: 255 255 255 !important;
+  /* One accent: the EljayTunes logo orange (#FFA500). Used only for the
+     logo, "now playing" states and progress. Text on orange is black. */
+  --be-primary-light: 255 210 128 !important;
+  --be-primary: 255 165 0 !important;
+  --be-primary-dark: 204 132 0 !important;
+  --be-on-primary: 10 10 10 !important;
+  /* Orange for TEXT. #FFA500 is too light to read on white (2:1), so light
+     mode uses a deeper amber (#A86800, 4.5:1); dark mode keeps the logo
+     orange (10:1). */
+  --et-accent-ink: 168 104 0;
 
   /* Shape */
   --be-button-radius: 9999px !important;
@@ -282,7 +288,7 @@ body,
   color: rgb(var(--be-fg-base)) !important;
 }
 .dashboard-grid-sidenav-right .bg-primary\/80 > div:nth-child(2) > div:first-child {
-  color: rgb(var(--be-primary));
+  color: rgb(var(--et-accent-ink));
   font-weight: 500;
 }
 .dashboard-grid-sidenav-right .bg-primary\/80 .text-white,
@@ -312,7 +318,14 @@ body,
 }
 .dashboard-grid-navbar a > picture img,
 #root > .flex.h-screen > .bg-elevated:first-child a > picture img {
-  max-height: 22px;
-  height: 22px;
-  margin-left: 6px;
+  max-height: 26px;
+  height: 26px;
+  margin-left: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Accent text: readable orange on light backgrounds
+   -------------------------------------------------------------------------- */
+#root .text-primary {
+  color: rgb(var(--et-accent-ink)) !important;
 }

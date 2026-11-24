@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>EljayTunes Logo Board</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#F4F4F2;color:#0A0A0A;letter-spacing:-.01em}
+.page{width:1600px;padding:64px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #0A0A0A;padding-bottom:20px}
+.hd h1{font-size:44px;font-weight:600;letter-spacing:-.045em}
+.hd p{font-size:13px;color:#777;text-align:right;line-height:1.6}
+h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#777;margin:52px 0 16px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.tile{border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;min-height:220px}
+.tile .cap{position:absolute;left:18px;bottom:14px;font-size:12px;color:#888}
+.w{background:#fff}.k{background:#0A0A0A}.k .cap{color:#777}.o{background:#FFA500}.o .cap{color:#5a3a00}
+.lock{height:64px}
+.markbig{height:150px}
+
+/* clearspace */
+.cs{position:relative;padding:36px;border:1px dashed #FFA500}
+.cs img{height:64px;display:block}
+.cs i{position:absolute;width:30px;height:30px;border:1px solid rgba(255,165,0,.6);background:rgba(255,165,0,.12)}
+.note{font-size:13px;color:#555;line-height:1.6}
+.note b{color:#0A0A0A;font-weight:600}
+
+/* icons */
+.icons{display:flex;gap:28px;align-items:flex-end}
+.icons figure{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#777}
+
+/* browser tab */
+.browser{background:#DEE1E6;border-radius:12px 12px 0 0;padding:10px 12px 0;width:100%}
+.tabs{display:flex;gap:4px}
+.tab{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9px 9px 0 0;font-size:12.5px;color:#333;width:220px}
+.tab.on{background:#fff}
+.tab img{width:16px;height:16px}
+.url{background:#fff;padding:10px 14px;font-size:12.5px;color:#555;display:flex;gap:10px;align-items:center}
+.url span{background:#F1F3F4;border-radius:999px;padding:6px 14px;flex:1}
+
+/* phone home screen */
+.phone{width:300px;height:620px;border-radius:44px;background:#111;padding:12px;margin:0 auto}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative}
+.home{background:linear-gradient(160deg,#3B3F4A,#15161A)}
+.home .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px;padding:70px 18px 0}
+.home .app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:#fff}
+.home .app div{width:54px;height:54px;border-radius:13px;background:rgba(255,255,255,.14)}
+.home .app img{width:54px;height:54px;border-radius:13px}
+.home .time{position:absolute;top:14px;left:26px;color:#fff;font-size:13px;font-weight:600}
+.splash{background:#0A0A0A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.splash img.m{height:92px}
+.splash small{position:absolute;bottom:44px;font-size:11px;color:#666;letter-spacing:.08em;text-transform:uppercase}
+.bar{width:90px;height:2px;background:#222;border-radius:1px;overflow:hidden}
+.bar i{display:block;width:40%;height:100%;background:#FFA500}
+
+/* palette */
+.sw{border-radius:12px;height:130px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px}
+.sw b{font-size:14px;font-weight:600;margin-bottom:2px}
+
+/* app screens */
+.shot{border-radius:12px;overflow:hidden;border:1px solid #DDD;background:#fff}
+.shot img{display:block;width:100%}
+.row{display:flex;gap:20px;align-items:flex-start}
+.row .m{width:300px;flex:none}
+.cap2{font-size:12px;color:#777;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hd">
+    <div><img src="logo-dark.svg" style="height:40px;margin-bottom:22px"><h1>Logo in the streaming app</h1></div>
+    <p>Mark: official EljayTunes logo<br>Wordmark: Inter SemiBold, outlined<br>Orange #FFA500 · Ink #0A0A0A</p>
+  </div>
+
+  <h2>Primary lockup</h2>
+  <div class="grid g2">
+    <div class="tile w"><img class="lock" src="logo-dark.svg"><span class="cap">logo-dark.svg · light backgrounds</span></div>
+    <div class="tile k"><img class="lock" src="logo-light.svg"><span class="cap">logo-light.svg · dark backgrounds</span></div>
+  </div>
+
+  <h2>Mark and one-colour versions</h2>
+  <div class="grid g4">
+    <div class="tile w"><img class="markbig" src="mark.svg"><span class="cap">mark.svg</span></div>
+    <div class="tile k"><img class="markbig" src="mark.svg"><span class="cap">mark on ink</span></div>
+    <div class="tile o"><img class="markbig" src="mark-black.svg"><span class="cap">mark-black.svg on orange</span></div>
+    <div class="tile w" style="flex-direction:column;gap:26px"><img style="height:34px" src="logo-mono-black.svg"><div style="background:#0A0A0A;padding:14px 18px;border-radius:8px"><img style="height:34px;display:block" src="logo-mono-white.svg"></div><span class="cap">mono: print, merch, photos</span></div>
+  </div>
+
+  <h2>Spacing and minimum size</h2>
+  <div class="grid g2">
+    <div class="tile w" style="min-height:240px">
+      <div class="cs"><img src="logo-dark.svg"><i style="left:3px;top:3px"></i><i style="right:3px;top:3px"></i><i style="left:3px;bottom:3px"></i><i style="right:3px;bottom:3px"></i></div>
+      <span class="cap">Keep clear space = half the mark's width on every side</span>
+    </div>
+    <div class="tile w" style="justify-content:flex-start;padding:36px 40px;align-items:flex-start;flex-direction:column;gap:14px">
+      <p class="note"><b>Header (app):</b> lockup at 26px tall, left-aligned, 20px from the edge.</p>
+      <p class="note"><b>Below 24px tall</b> (favicons, tiny badges): use the mark alone, never the wordmark.</p>
+      <p class="note"><b>Orange is reserved</b> for the mark, "now playing" and progress. Buttons stay black/white so the logo is the only orange thing on screen at rest.</p>
+      <p class="note"><b>Don't</b> recolour the mark, stretch it, add shadows, or put the orange mark on orange or busy album art.</p>
+    </div>
+  </div>
+
+  <h2>App icon and favicon</h2>
+  <div class="grid g2">
+    <div class="tile w" style="flex-direction:column;gap:24px;padding:30px">
+      <div class="icons">
+        <figure><img src="app-icon.svg" width="120">Primary · ink</figure>
+        <figure><img src="app-icon-orange.svg" width="120">Alt · orange</figure>
+        <figure><img src="app-icon-light.svg" width="120" style="box-shadow:0 0 0 1px #E5E5E5;border-radius:27px">Alt · light</figure>
+        <figure><img src="favicon.svg" width="48">48</figure>
+        <figure><img src="favicon.svg" width="32">32</figure>
+        <figure><img src="favicon.svg" width="16">16</figure>
+      </div>
+    </div>
+    <div class="tile w" style="padding:30px;align-items:flex-start">
+      <div style="width:100%">
+        <div class="browser"><div class="tabs">
+          <div class="tab on"><img src="favicon.svg">EljayTunes — Discover</div>
+          <div class="tab"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23999'/%3E%3C/svg%3E">Inbox</div>
+        </div></div>
+        <div class="url"><span>app.eljaytunes.com</span></div>
+        <div style="background:#fff;border:1px solid #eee;border-top:none;padding:14px 16px"><img src="logo-dark.svg" style="height:22px"></div>
+      </div>
+      <span class="cap">Browser tab: favicon is the mark on ink, readable at 16px</span>
+    </div>
+  </div>
+
+  <h2>On the phone</h2>
+  <div class="grid g3">
+    <div>
+      <div class="phone"><div class="screen home"><span class="time">9:41</span><div class="apps">
+        <div class="app"><div></div>Phone</div><div class="app"><div></div>Photos</div><div class="app"><div></div>Maps</div><div class="app"><div></div>Clock</div>
+        <div class="app"><img src="app-icon.svg">EljayTunes</div><div class="app"><div></div>Mail</div><div class="app"><div></div>Notes</div><div class="app"><div></div>Camera</div>
+      </div></div></div>
+      <p class="cap2" style="text-align:center">Installed web app (Add to Home Screen)</p>
+    </div>
+    <div>
+      <div class="phone"><div class="screen splash"><img class="m" src="mark.svg"><div class="bar"><i></i></div><small>eljaytunes</small></div></div>
+      <p class="cap2" style="text-align:center">Launch / loading screen</p>
+    </div>
+    <div>
+      <div class="phone"><div class="screen" style="background:#0A0A0A"><img src="../screenshots/13-logo-mobile-dark.png" style="width:100%;height:100%;object-fit:cover;object-position:top"></div></div>
+      <p class="cap2" style="text-align:center">App header, dark mode (real app)</p>
+    </div>
+  </div>
+
+  <h2>In the app (real screens, placeholder music)</h2>
+  <div class="row">
+    <div style="flex:1"><div class="shot"><img src="../screenshots/10-logo-desktop-light.png"></div><p class="cap2">Desktop, light</p></div>
+    <div class="m"><div class="shot"><img src="../screenshots/11-logo-mobile-light.png"></div><p class="cap2">Phone, light</p></div>
+  </div>
+  <div class="row" style="margin-top:20px">
+    <div style="flex:1"><div class="shot" style="border-color:#222"><img src="../screenshots/12-logo-desktop-dark.png"></div><p class="cap2">Desktop, dark</p></div>
+    <div class="m"><div class="shot" style="border-color:#222"><img src="../screenshots/14-logo-mobile-dark-album.png"></div><p class="cap2">Phone, dark · album page</p></div>
+  </div>
+
+  <h2>Colour</h2>
+  <div class="grid g5">
+    <div class="sw" style="background:#FFA500"><b>Logo orange</b>#FFA500 · mark, progress, now playing</div>
+    <div class="sw" style="background:#A86800;color:#fff"><b>Amber ink</b>#A86800 · orange text on white</div>
+    <div class="sw" style="background:#0A0A0A;color:#fff"><b>Ink</b>#0A0A0A · text, buttons, dark bg</div>
+    <div class="sw" style="background:#fff;border:1px solid #E5E5E5"><b>Paper</b>#FFFFFF · light bg</div>
+    <div class="sw" style="background:#8A8A8A;color:#fff"><b>Muted</b>~54% ink · secondary text</div>
+  </div>
+</div>
+</body>
+</html>
