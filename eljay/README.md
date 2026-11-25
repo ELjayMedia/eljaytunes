@@ -39,7 +39,11 @@ The mark is the official EljayTunes logo (`branding/mark-original.svg`). All
 other logo files are built from it; see `branding/brand-board.html` (rendered
 in `screenshots/brand-board.png`) for the usage rules. Other files:
 `mark*.svg` (mark alone, orange / black / white), `logo-mono-*.svg` (one-colour
-lockups), `app-icon*.svg` (ink, orange, light, Android maskable).
+lockups), `logo-on-orange.svg`, `app-icon*.svg` (ink, orange, light, Android
+maskable).
+
+Colour rule: the logo is **orange only on white/light backgrounds**. On dark
+or orange backgrounds, use the all-white version (mark and wordmark).
 
 Also set **Site name** to `EljayTunes` in Admin → Settings → General, so browser
 tabs and emails stop saying "BeMusic".
