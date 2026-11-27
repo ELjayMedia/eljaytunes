@@ -37,6 +37,7 @@ FROM base
 COPY --chown=www-data:www-data --from=vendor /var/www/html/vendor ./vendor
 COPY --chown=www-data:www-data . .
 COPY --chmod=755 docker/entrypoint.d/ /etc/entrypoint.d/
+COPY --chmod=644 docker/nginx/eljaytunes-hosts.conf /etc/nginx/server-opts.d/eljaytunes-hosts.conf
 USER www-data
 # Admin-generated favicons live on a volume at public/favicon; favicon.ico is
 # written to the web root, so point it into that volume.
