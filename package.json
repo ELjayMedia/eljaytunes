@@ -44,7 +44,7 @@
     "@tiptap/starter-kit": "^3.31.4",
     "@types/google.visualization": "^0.0.75",
     "@vitejs/plugin-react-swc": "^4.3.3",
-    "@xyflow/react": "^13.0.2",
+    "@xyflow/react": "^13.0.3",
     "ace-builds": "^1.40.1",
     "axios": "^1.9.0",
     "axios-retry": "^4.5.0",
