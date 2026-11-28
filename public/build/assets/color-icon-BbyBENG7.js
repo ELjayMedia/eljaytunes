@@ -1,0 +1,1 @@
+import{_r as e,xi as t}from"./main-B0sk1NRW.js";var n=t(),r=e((0,n.jsx)(`path`,{stroke:`#E0E0E0`,d:`M24,44c-7.168,0-13-5.816-13-12.971C11,24,24,4,24,4s13,20,13,27.029C37,38.184,31.168,44,24,44z`}));export{r as t};

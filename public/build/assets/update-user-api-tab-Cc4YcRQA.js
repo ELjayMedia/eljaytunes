@@ -1,1 +1,0 @@
-import{t as e}from"./access-token-panel-DS-9n0GI.js";import{h as t}from"./lib-CVFIhIvy.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i(){let n=t();return(0,r.jsx)(e,{user:n})}export{i as Component};

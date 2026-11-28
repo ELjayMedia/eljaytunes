@@ -1,0 +1,1 @@
+import{t as e}from"./downloaded-media-items-tab-DGXrblx7.js";import{cr as t,xi as n}from"./main-B0sk1NRW.js";var r=n(),i={"lastSyncedAt:desc":t(`Recently added`),"name:asc":t(`A-Z`)};function a(){return(0,r.jsx)(e,{sortItems:i,type:`playlist`})}export{a as Component};

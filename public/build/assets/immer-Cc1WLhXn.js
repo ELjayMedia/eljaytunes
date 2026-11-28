@@ -1,1 +1,0 @@
-import{n as e}from"./immer-CR1fGoxj.js";var t=t=>(n,r,i)=>(i.setState=(t,r,...i)=>n(typeof t==`function`?e(t):t,r,...i),t(i.setState,r,i));export{t};

@@ -1,0 +1,1 @@
+import{Ar as e}from"./main-B0sk1NRW.js";function t({isUsingInvite:t}={}){let{social:n}=e();return!n?.google?.enable&&!n?.facebook?.enable&&!n?.twitter?.enable&&(!n?.envato?.enable||!!t)}export{t};

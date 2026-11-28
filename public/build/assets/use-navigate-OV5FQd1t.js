@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{b as t,p as n,u as r,x as i}from"./lib-CVFIhIvy.js";import{n as a}from"./jsx-runtime-C3cWAN_r.js";var o=e(a());function s(){let e=n(),a=r();return(0,o.useCallback)((n,r)=>{let o=i(a)===i(t(n,a.pathname));e(n,{...r,replace:r?.replace!==!1&&o})},[e,a])}export{s as t};

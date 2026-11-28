@@ -1,0 +1,1 @@
+import"./rolldown-runtime-BLXQ4ufn.js";import{Bi as e}from"./main-B0sk1NRW.js";e();var t=(e,t,n)=>{let r=n?[...n]:e.split(`/`);return t&&r.push(t),r};export{t};

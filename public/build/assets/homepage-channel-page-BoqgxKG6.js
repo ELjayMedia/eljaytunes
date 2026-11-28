@@ -1,0 +1,1 @@
+import{Component as e}from"./channel-page-mDtShtrO.js";import{Ar as t,xi as n}from"./main-B0sk1NRW.js";var r=n();function i(){let{homepage:n}=t(),i=`discover`;return n.type.startsWith(`channel`)&&n.value&&(i=n.value),(0,r.jsx)(e,{slugOrId:i})}export{i as Component};

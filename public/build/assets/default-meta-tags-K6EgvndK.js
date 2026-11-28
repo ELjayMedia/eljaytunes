@@ -1,0 +1,1 @@
+import{Li as e,b as t,xi as n}from"./main-B0sk1NRW.js";var r=n();function i(){let{default_meta_tags:n}=e(e=>e.data);return(0,r.jsx)(t,{tags:n})}export{i as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Ai as t,Bi as n,Gn as r,hn as i}from"./main-B0sk1NRW.js";var a=e(n());function o(){let e=r(),{isLoggedIn:n}=t(),o=i();return(0,a.useCallback)(t=>{n||(t.preventDefault(),t.stopPropagation(),e&&e.close(),o(`/login`))},[o,n,e])}export{o as t};

@@ -1,0 +1,1 @@
+import{Ai as e}from"./main-B0sk1NRW.js";function t(){let{user:t}=e();return t?.artists?.find(e=>e.role===`artist`)}export{t};

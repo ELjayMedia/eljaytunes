@@ -1,0 +1,1 @@
+import{Ur as e,ii as t,li as n}from"./main-B0sk1NRW.js";function r(){let{requestId:t}=e();return n({queryKey:[`backstage-request`,+t],queryFn:()=>i(t)})}function i(e){return t.get(`backstage-request/${e}`).then(e=>e.data)}export{r as t};

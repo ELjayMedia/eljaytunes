@@ -1,0 +1,1 @@
+import{di as e,fi as t,ui as n}from"./main-B0sk1NRW.js";function r(r,i){return n({...r,enabled:!0,suspense:!0,throwOnError:e,placeholderData:void 0},t,i)}export{r as t};

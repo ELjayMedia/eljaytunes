@@ -1,1 +1,0 @@
-import{t as e}from"./create-svg-icon-DPHouQxF.js";import{t}from"./jsx-runtime-C3cWAN_r.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M6 19h4V5H6v14zm8-14v14h4V5h-4z`}),`PauseOutlined`);export{r as t};

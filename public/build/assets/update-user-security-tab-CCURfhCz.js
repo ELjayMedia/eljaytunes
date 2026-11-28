@@ -1,0 +1,1 @@
+import{a as e,n as t,r as n,t as r}from"./two-factor-panel-CRwKlfu5.js";import{Hr as i,xi as a}from"./main-B0sk1NRW.js";var o=a();function s(){let a=i();return(0,o.jsxs)(`div`,{children:[(0,o.jsx)(e,{}),(0,o.jsx)(r,{user:a}),(0,o.jsx)(t,{user:a}),(0,o.jsx)(n,{})]})}export{s as Component};

@@ -1,1 +1,0 @@
-import{n as e}from"./is-mobile-media-query-ClU8Y0rq.js";function t(){return e(`((pointer: coarse))`)}export{t};

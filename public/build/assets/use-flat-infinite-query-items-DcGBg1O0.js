@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{n as t}from"./jsx-runtime-C3cWAN_r.js";var n=e(t()),r=[];function i(e){return(0,n.useMemo)(()=>e.data?.pages.flatMap(e=>e.pagination.data)||r,[e.data?.pages])}export{i as t};

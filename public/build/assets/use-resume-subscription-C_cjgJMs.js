@@ -1,0 +1,1 @@
+import{Wn as e,ci as t,cr as n,gn as r,ii as i,yn as a}from"./main-B0sk1NRW.js";function o(){let{trans:i}=e();return t({mutationFn:e=>s(e),onSuccess:()=>{a(i(n(`Subscription renewed.`)))},onError:e=>r(e)})}function s({subscriptionId:e}){return i.post(`billing/subscriptions/${e}/resume`).then(e=>e.data)}export{o as t};

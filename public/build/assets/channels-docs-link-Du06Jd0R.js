@@ -1,0 +1,1 @@
+import{t as e}from"./admin-config-Batcw7Tb.js";import{t}from"./settings-links-DvOV-nZ2.js";import{xi as n}from"./main-B0sk1NRW.js";var r=n();function i({className:n,hash:i,variant:a}){if(!e.pages.channels)return null;let o=i?`${e.pages.channels}#${i}`:e.pages.channels;return(0,r.jsx)(t,{link:o,className:n,variant:a})}export{i as t};

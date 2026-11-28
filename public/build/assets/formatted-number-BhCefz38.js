@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{n as t,t as n}from"./jsx-runtime-C3cWAN_r.js";import{t as r}from"./use-number-formatter-ddx4khrv.js";import{n as i}from"./trans-DCFBT14s.js";var a=e(t()),o=n(),s=(0,a.memo)(({value:e,...t})=>{let n=r(t);return isNaN(e)&&(e=0),(0,o.jsx)(a.Fragment,{children:n.format(e)})},i);export{s as t};

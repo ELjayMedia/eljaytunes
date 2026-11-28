@@ -1,0 +1,1 @@
+import{Ar as e,Fi as t,dr as n}from"./main-B0sk1NRW.js";function r(e,{absolute:r}={}){let i=`/radio/${e.model_type}/${e.id}/${n(e.name)}`;return r&&(i=`${t().settings.base_url}${i}`),i}function i(){let{player:t,artist_provider:n,spotify_use_deprecated_api:r}=e();return!t?.hide_radio_button&&n===`spotify`&&!!r}export{r as n,i as t};

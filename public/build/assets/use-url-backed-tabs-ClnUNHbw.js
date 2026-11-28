@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Bi as t,Br as n}from"./main-B0sk1NRW.js";var r=e(t());function i(e){let t=n();return(0,r.useState)(()=>{let n=e.findIndex(e=>t.some(t=>t.pathname.endsWith(e.uri)));return n===-1?0:n})}export{i as t};

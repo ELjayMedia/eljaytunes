@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Bi as t}from"./main-B0sk1NRW.js";var n=e(t()),r=[];function i(e){return(0,n.useMemo)(()=>e.data?.pages.flatMap(e=>e.pagination.data)||r,[e.data?.pages])}export{i as t};

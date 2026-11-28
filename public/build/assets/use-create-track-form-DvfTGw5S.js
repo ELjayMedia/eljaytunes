@@ -1,0 +1,1 @@
+import{cn as e}from"./main-B0sk1NRW.js";import{l as t}from"./track-form-C19xf8UN.js";function n({onTrackCreated:n,defaultValues:r}={}){let i=e({defaultValues:r});return{form:i,createTrack:t(i,{onSuccess:n})}}export{n as t};

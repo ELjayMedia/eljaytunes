@@ -1,1 +1,0 @@
-import{Component as e}from"./channel-page-DMiqTLtq.js";import{t}from"./use-settings-7cU0YzJE.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i(){let{homepage:n}=t(),i=`discover`;return n.type.startsWith(`channel`)&&n.value&&(i=n.value),(0,r.jsx)(e,{slugOrId:i})}export{i as Component};
