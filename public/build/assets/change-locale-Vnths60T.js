@@ -1,1 +1,0 @@
-import{t as e}from"./query-client-DxJKBFkt.js";import{l as t,t as n}from"./show-http-error-toast-BS7lEyvs.js";import{c as r,s as i}from"./trans-DCFBT14s.js";function a(){return t({mutationFn:t=>e.post(`users/me/locale`,t).then(e=>e.data),onSuccess:e=>{r({i18n:{locales:i().i18n.locales,active:e.locale.language}})},onError:e=>n(e)})}export{a as t};

@@ -1,1 +1,0 @@
-import{t as e}from"./default-meta-tags-DTzCuEyB.js";import{b as t}from"./main-BnIA05Y7.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i({query:n,data:i}){return i||=n?.data,i?.set_seo?null:i?.seo?(0,r.jsx)(t,{tags:i.seo}):(0,r.jsx)(e,{})}export{i as t};

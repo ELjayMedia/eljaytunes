@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{n as t}from"./jsx-runtime-C3cWAN_r.js";import{f as n}from"./lib-CVFIhIvy.js";var r=e(t());function i(e){let t=n();return(0,r.useState)(()=>{let n=e.findIndex(e=>t.some(t=>t.pathname.endsWith(e.uri)));return n===-1?0:n})}export{i as t};

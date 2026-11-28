@@ -1,1 +1,0 @@
-import{b as e}from"./main-BnIA05Y7.js";import{u as t}from"./trans-DCFBT14s.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i(){let{default_meta_tags:n}=t(e=>e.data);return(0,r.jsx)(e,{tags:n})}export{i as t};
