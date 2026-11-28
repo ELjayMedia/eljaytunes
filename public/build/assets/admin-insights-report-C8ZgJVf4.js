@@ -1,0 +1,1 @@
+import{t as e}from"./insights-report-charts-B1s1SJyc.js";import{h as t}from"./lib-CVFIhIvy.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i(){let{dateRange:n}=t();return(0,r.jsx)(e,{dateRange:n,model:`track_play=0`,showTracks:!0,showArtistsAndAlbums:!0})}export{i as Component};

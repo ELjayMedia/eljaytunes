@@ -1,1 +1,0 @@
-import{t as e}from"./admin-config-DrJKAlY2.js";import{t}from"./settings-links-RWdCLzMR.js";import{t as n}from"./jsx-runtime-C3cWAN_r.js";var r=n();function i({className:n,hash:i,variant:a}){if(!e.pages.channels)return null;let o=i?`${e.pages.channels}#${i}`:e.pages.channels;return(0,r.jsx)(t,{link:o,className:n,variant:a})}export{i as t};
