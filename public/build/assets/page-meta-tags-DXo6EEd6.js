@@ -1,0 +1,1 @@
+import{t as e}from"./default-meta-tags-K6EgvndK.js";import{b as t,xi as n}from"./main-B0sk1NRW.js";var r=n();function i({query:n,data:i}){return i||=n?.data,i?.set_seo?null:i?.seo?(0,r.jsx)(t,{tags:i.seo}):(0,r.jsx)(e,{})}export{i as t};

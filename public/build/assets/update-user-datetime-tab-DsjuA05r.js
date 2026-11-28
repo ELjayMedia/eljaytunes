@@ -1,0 +1,1 @@
+import{t as e}from"./localization-panel-BDy4x9bP.js";import{Hr as t,xi as n}from"./main-B0sk1NRW.js";var r=n();function i(){let n=t();return(0,r.jsx)(e,{user:n})}export{i as Component};

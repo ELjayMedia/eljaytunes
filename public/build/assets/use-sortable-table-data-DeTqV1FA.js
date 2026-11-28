@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Bi as t}from"./main-B0sk1NRW.js";import{t as n}from"./sort-array-of-objects-CsDB35Q0.js";var r=e(t());function i(e){let[t,i]=(0,r.useState)({});return{data:(0,r.useMemo)(()=>e?t?.orderBy?n([...e],t.orderBy,t.orderDir):e:[],[t,e]),sortDescriptor:t,onSortChange:i}}export{i as t};

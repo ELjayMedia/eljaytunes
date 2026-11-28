@@ -1,0 +1,1 @@
+import{tr as e}from"./main-B0sk1NRW.js";function t(t){return e()?t.metaKey:t.ctrlKey}function n(e){return e.shiftKey||t(e)}export{t as n,n as t};

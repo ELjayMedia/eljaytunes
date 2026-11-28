@@ -1,0 +1,1 @@
+import{_r as e,xi as t}from"./main-B0sk1NRW.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M16.01 11H4v2h12.01v3L20 12l-3.99-4v3z`}),`ArrowRightAltOutlined`);export{r as t};

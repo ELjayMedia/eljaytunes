@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{t}from"./DateFormatter-CvNzgpbm.js";import{Bi as n,Gr as r,Kr as i}from"./main-B0sk1NRW.js";var a=e(n());function o(e){let n=(0,a.useRef)(null);e&&n.current&&r(e,n.current)&&(e=n.current),n.current=e;let{localeCode:o}=i();return(0,a.useMemo)(()=>new t(o,e),[o,e])}export{o as t};

@@ -1,0 +1,1 @@
+import{_r as e,xi as t}from"./main-B0sk1NRW.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`m16 18 2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6h-6z`}),`TrendingDownOutlined`),i=e((0,n.jsx)(`path`,{d:`m22 12-4-4v3H3v2h15v3l4-4z`}),`TrendingFlatOutlined`);export{r as n,i as t};

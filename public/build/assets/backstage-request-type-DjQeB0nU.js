@@ -1,0 +1,1 @@
+import"./rolldown-runtime-BLXQ4ufn.js";import{Bi as e,Wr as t,xi as n}from"./main-B0sk1NRW.js";e();var r=n();function i({type:e}){return(0,r.jsx)(`span`,{className:`capitalize`,children:(0,r.jsx)(t,{message:e.replace(`-`,` `)})})}export{i as t};

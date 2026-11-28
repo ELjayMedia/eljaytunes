@@ -1,0 +1,1 @@
+import{di as e,ui as t}from"./main-B0sk1NRW.js";import{t as n}from"./infiniteQueryObserver-2QcOadaD.js";function r(r,i){return t({...r,enabled:!0,suspense:!0,throwOnError:e,placeholderData:void 0},n,i)}export{r as t};

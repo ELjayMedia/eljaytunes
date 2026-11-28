@@ -1,0 +1,1 @@
+import{_r as e,xi as t}from"./main-B0sk1NRW.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M8 19V5l11 7Z`}),`PlayArrowFilled`);export{r as t};

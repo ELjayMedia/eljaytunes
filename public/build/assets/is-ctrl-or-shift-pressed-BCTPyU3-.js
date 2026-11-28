@@ -1,1 +1,0 @@
-import{i as e}from"./platform-Ckgtd6TQ.js";function t(t){return e()?t.metaKey:t.ctrlKey}function n(e){return e.shiftKey||t(e)}export{t as n,n as t};

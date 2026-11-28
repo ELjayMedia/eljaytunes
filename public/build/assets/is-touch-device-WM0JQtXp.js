@@ -1,0 +1,1 @@
+import{H as e}from"./main-B0sk1NRW.js";function t(){return e(`((pointer: coarse))`)}export{t};

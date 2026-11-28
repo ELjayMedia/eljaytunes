@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Bi as t,Gr as n,qt as r,xi as i}from"./main-B0sk1NRW.js";var a=e(t()),o=i(),s=(0,a.memo)(({value:e,...t})=>{let n=r(t);return isNaN(e)&&(e=0),(0,o.jsx)(a.Fragment,{children:n.format(e)})},n);export{s as t};

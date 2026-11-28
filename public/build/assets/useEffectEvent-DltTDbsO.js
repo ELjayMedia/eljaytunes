@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{$n as t,Bi as n}from"./main-B0sk1NRW.js";var r=e(n(),1),i=r.useInsertionEffect??t;function a(e){let t=(0,r.useRef)(null);return i(()=>{t.current=e},[e]),(0,r.useCallback)((...e)=>(0,t.current)?.(...e),[])}export{a as t};

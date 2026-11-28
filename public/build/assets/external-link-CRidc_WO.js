@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-C3cWAN_r.js";var t=e(),n=`text-link hover:underline hover:text-primary-dark focus-visible:ring focus-visible:ring-2 focus-visible:ring-offset-2 outline-none rounded transition-colors`;function r({children:e,className:r,target:i=`_blank`,...a}){return(0,t.jsx)(`a`,{className:n,target:i,...a,children:e})}export{n,r as t};
