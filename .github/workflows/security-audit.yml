@@ -15,7 +15,7 @@ permissions:
 jobs:
   npm-audit:
     name: npm audit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, eljaytunes]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
 
   composer-audit:
     name: Composer audit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, eljaytunes]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
