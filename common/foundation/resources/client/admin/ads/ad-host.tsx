@@ -3,7 +3,7 @@ import {memo, useEffect, useId, useMemo, useRef} from 'react';
 import lazyLoader from '@ui/utils/loaders/lazy-loader';
 import clsx from 'clsx';
 import {useSettings} from '@ui/settings/use-settings';
-import dot from 'dot-object';
+import {pickOwnPath} from '@ui/utils/objects/pick-own-path';
 import {Settings} from '@ui/settings/settings';
 import {getScrollParent} from '@react-aria/utils';
 
@@ -15,7 +15,8 @@ export function AdHost({slot, className}: AdHostProps) {
   const settings = useSettings();
   const {isSubscribed} = useAuth();
   const adCode = useMemo(() => {
-    return dot.pick(`ads.${slot}`, settings);
+    const value = pickOwnPath(`ads.${slot}`, settings);
+    return typeof value === 'string' ? value : undefined;
   }, [slot, settings]);
 
   if (settings.ads?.disable || isSubscribed || !adCode) return null;
