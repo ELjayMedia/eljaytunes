@@ -44,6 +44,7 @@ class ArtistLoader
         ];
 
         if ($loader === 'artistPage') {
+            $response['ticketivShowsEnabled'] = TicketivShows::enabledFor($artist);
             if ($artist->needsUpdating()) {
                 $newArtist = (new SyncArtistWithSpotify())->execute($artist);
                 $response['artist'] = $newArtist ?? $artist;

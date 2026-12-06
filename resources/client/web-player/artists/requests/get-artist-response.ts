@@ -9,6 +9,7 @@ export const albumViewModeKey = 'artistPage-albumViewMode';
 
 export interface GetArtistResponse extends BackendResponse {
   artist: FullArtist;
+  ticketivShowsEnabled?: boolean;
   albums?: PaginationResponse<FullAlbum>;
   tracks?: PaginationResponse<Track>;
   top_tracks?: Track[];

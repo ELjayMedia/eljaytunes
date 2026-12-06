@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'ticketiv' => [
+        'uat_artist_id' => env('TICKETIV_UAT_ARTIST_ID'),
+    ],
+
     'spotify' => [
         'id' => env('SPOTIFY_ID'),
         'secret' => env('SPOTIFY_SECRET'),

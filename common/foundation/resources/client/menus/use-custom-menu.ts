@@ -1,7 +1,7 @@
 import {MenuConfig, MenuItemConfig} from '@common/menus/menu-config';
 import {useSettings} from '@ui/settings/use-settings';
 import {User} from '@ui/types/user';
-import dot from 'dot-object';
+import {pickOwnPath} from '@ui/utils/objects/pick-own-path';
 import {useMemo} from 'react';
 import {useAuth} from '../auth/use-auth';
 
@@ -32,7 +32,7 @@ export function useCustomMenu(menuOrPosition?: string | MenuConfig) {
         const hasSettings =
           !item.settings ||
           Object.entries(item.settings).every(([key, value]) => {
-            return dot.pick(key, settings) == value;
+            return pickOwnPath(key, settings) == value;
           });
 
         if (
