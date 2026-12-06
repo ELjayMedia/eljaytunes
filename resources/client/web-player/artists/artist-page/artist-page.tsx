@@ -1,5 +1,6 @@
 import {appQueries} from '@app/app-queries';
 import {ArtistPageHeader} from '@app/web-player/artists/artist-page/artist-page-header';
+import {ArtistTicketivShows} from './artist-ticketiv-shows';
 import {ArtistPageTabs} from '@app/web-player/artists/artist-page/artist-page-tabs';
 import {PlayerPageHeaderGradient} from '@app/web-player/layout/player-page-header-gradient';
 import {PlayerPageSuspense} from '@app/web-player/layout/player-page-suspsense';
@@ -32,6 +33,9 @@ function ArtistPage() {
         <AdHost slot="general_top" className="mb-34" />
         <ArtistPageHeader artist={query.data.artist} />
         <AdHost slot="artist_top" className="mt-14" />
+        {query.data.ticketivShowsEnabled && (
+          <ArtistTicketivShows artistId={query.data.artist.id} />
+        )}
         <ArtistPageTabs data={query.data} />
         <AdHost slot="general_bottom" className="mt-34" />
       </div>
