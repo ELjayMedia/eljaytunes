@@ -22,7 +22,7 @@
     "@react-aria/utils": "^3.34.1",
     "@react-stately/color": "^3.10.1",
     "@react-stately/utils": "^3.12.1",
-    "@sentry/react": "^11.17.0",
+    "@sentry/react": "^11.23.0",
     "@sentry/tracing": "^7.120.3",
     "@stripe/react-stripe-js": "^7.1.0",
     "@stripe/stripe-js": "^10.3.0",
