@@ -31,7 +31,10 @@ return [
 
     // TUNES-33: free tier.
     'free_tier' => [
-        'shuffle_only' => true,
+        // TUNES-25: the player only applies these limits while billing is
+        // switched on, so nobody is limited before a plan can be bought.
+        'enabled' => (bool) env('ELJAYTUNES_FREE_TIER_ENABLED', true),
+        'shuffle_only' => (bool) env('ELJAYTUNES_FREE_SHUFFLE_ONLY', true),
         'skips_per_hour' => (int) env('ELJAYTUNES_FREE_SKIPS_PER_HOUR', 6),
         'offline_downloads' => false,
         'audio_quality' => 'standard',

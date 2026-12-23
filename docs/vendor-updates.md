@@ -88,3 +88,6 @@ Keep this list current. Check each one after every vendor merge.
 | File | Why |
 | --- | --- |
 | `common/foundation/resources/client/admin/settings/pages/system-settings/system-settings.tsx` | Hides the Updates tab unless the updater is switched on |
+| `common/foundation/resources/client/player/state/player-store.tsx` | Asks `onBeforeSkip` before a listener skips, and marks the end-of-track advance as automatic (TUNES-25 free tier) |
+| `common/foundation/resources/client/player/state/player-store-options.ts` | Adds the `onBeforeSkip` option (TUNES-25) |
+| `common/foundation/resources/client/player/state/player-state.tsx` | `playNext` takes an optional `{auto}` flag (TUNES-25) |

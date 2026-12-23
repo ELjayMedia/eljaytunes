@@ -25,6 +25,9 @@ export interface PlayerStoreOptions {
   pauseWhileSeeking?: boolean;
   onBeforePlayNext?: (media?: MediaItem) => boolean | undefined;
   onBeforePlayPrevious?: (media?: MediaItem) => boolean | undefined;
+  // EljayTunes patch (TUNES-25): return false to refuse a listener's skip.
+  // Not called when the player moves on by itself at the end of a track.
+  onBeforeSkip?: (direction: 'next' | 'previous') => boolean | undefined;
   onDestroy?: () => void;
   setMediaSessionMetadata?: (mediaItem: MediaItem) => void;
   onBeforePlay?: () => Promise<void> | undefined;

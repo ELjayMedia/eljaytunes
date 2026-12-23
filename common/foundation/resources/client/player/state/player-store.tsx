@@ -115,7 +115,8 @@ export const createPlayerStore = (
               }
             }
 
-            get().playNext();
+            // EljayTunes patch (TUNES-25): an automatic advance is not a skip
+            get().playNext({auto: true});
           },
           posterLoaded: ({url}) => {
             set({posterUrl: url});
@@ -257,7 +258,11 @@ export const createPlayerStore = (
             get().pause();
             get().seek(0);
           },
-          playNext: async () => {
+          playNext: async opts => {
+            // EljayTunes patch (TUNES-25): let the app refuse a listener's skip
+            if (!opts?.auto && options.onBeforeSkip?.('next') === false) {
+              return;
+            }
             get().stop();
             let media = queue.getCurrent();
 
@@ -292,6 +297,10 @@ export const createPlayerStore = (
             }
           },
           playPrevious: async () => {
+            // EljayTunes patch (TUNES-25): let the app refuse a listener's skip
+            if (options.onBeforeSkip?.('previous') === false) {
+              return;
+            }
             get().stop();
             let media = queue.getCurrent();
 
