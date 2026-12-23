@@ -7,7 +7,10 @@
     "build": "tsc --skipLibCheck && vite build",
     "preview": "vite preview",
     "iconIndex": "node ./scripts/create-icon-index.js",
-    "extract": "node ./resources/scripts/extract-translations.js"
+    "extract": "node ./resources/scripts/extract-translations.js",
+    "typecheck": "tsc --skipLibCheck --noEmit",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint resources/client --ext .ts,.tsx",
+    "test:js": "node --test tests/js/*.test.mjs"
   },
   "dependencies": {
     "@dagrejs/dagre": "^3.0.0",
