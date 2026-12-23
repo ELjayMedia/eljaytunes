@@ -60,7 +60,7 @@
     "spatie/color": "^2.1",
     "spatie/flysystem-dropbox": "^3.0",
     "spatie/laravel-ignition": "^2.9",
-    "stripe/stripe-php": "^23.0",
+    "stripe/stripe-php": "^24.0",
     "symfony/browser-kit": "^8.1",
     "symfony/dom-crawler": "^8.1",
     "symfony/html-sanitizer": "^8.1",
