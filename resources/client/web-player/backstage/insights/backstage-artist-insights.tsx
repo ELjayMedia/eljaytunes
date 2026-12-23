@@ -1,4 +1,8 @@
-import {InsightsReportCharts} from '@app/admin/reports/insights-report-charts';
+import {
+  InsightsReportCharts,
+  InsightsReportChartsProps,
+} from '@app/admin/reports/insights-report-charts';
+import {FanGrowthPanel} from '@app/web-player/backstage/insights/fan-growth-panel';
 import {appQueries} from '@app/app-queries';
 import {SmallArtistImage} from '@app/web-player/artists/artist-image/small-artist-image';
 import {ArtistLink} from '@app/web-player/artists/artist-link';
@@ -26,11 +30,25 @@ export function BackstageArtistInsights({isNested}: Props) {
         )
       }
     >
-      <InsightsReportCharts showTracks />
+      <ArtistInsightsCharts artistId={artistId} showTracks />
     </BackstageInsightsLayout>
   );
 }
 
 export function NestedBackstageArtistInsights() {
   return <BackstageArtistInsights isNested />;
+}
+
+// TUNES-27: fan growth from the artist's referral link sits above the charts.
+// The layout passes the date range and model through to this element.
+function ArtistInsightsCharts({
+  artistId,
+  ...props
+}: InsightsReportChartsProps & {artistId: string}) {
+  return (
+    <>
+      <FanGrowthPanel artistId={artistId} />
+      <InsightsReportCharts {...props} />
+    </>
+  );
 }
