@@ -37,11 +37,12 @@ jobs:
           tools: composer:v2
           coverage: none
 
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
-
+      # The .env must exist before Composer runs artisan after install.
       - name: Prepare test environment
         run: cp env.example .env
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit
