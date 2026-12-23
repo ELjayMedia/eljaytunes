@@ -79,9 +79,10 @@
   "require-dev": {
     "barryvdh/laravel-ide-helper": "^3.1",
     "laravel/pail": "^1.2",
+    "laravel/wayfinder": "^0.1.12",
     "nunomaduro/collision": "^8.1",
-    "rector/rector": "^2.5.4",
-    "laravel/wayfinder": "^0.1.12"
+    "phpunit/phpunit": "^11.5",
+    "rector/rector": "^2.5.4"
   },
   "config": {
     "optimize-autoloader": true,
@@ -121,6 +122,9 @@
     "classmap": []
   },
   "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    },
     "classmap": [
       "tests/TestCase.php"
     ]
@@ -150,6 +154,7 @@
     "dev": [
       "Composer\\Config::disableProcessTimeout",
       "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"meilisearch\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=reverb,meilisearch,queue,logs,vite"
-    ]
+    ],
+    "test": "phpunit"
   }
 }
