@@ -11,6 +11,10 @@ import {
   YoutubeProviderInternalApi,
 } from '@common/player/providers/youtube/youtube-types';
 import {PlayerStoreOptions} from '@common/player/state/player-store-options';
+import {
+  freeTierRules,
+  tryFreeTierSkip,
+} from '@app/web-player/free-tier/free-tier';
 import {getBootstrapData} from '@ui/bootstrap-data/bootstrap-data-store';
 import {message} from '@ui/i18n/message';
 import {toast} from '@ui/toast/toast';
@@ -72,6 +76,8 @@ export const playerStoreOptions: Partial<PlayerStoreOptions> = {
       }
     },
   },
+  // TUNES-25: free listeners get a set number of skips an hour
+  onBeforeSkip: () => tryFreeTierSkip(),
   onBeforePlay: () => {
     const player = getBootstrapData().settings.player;
     // on mobile, YouTube embed playback needs to be started via user gesture
@@ -111,7 +117,7 @@ export const playerStoreOptions: Partial<PlayerStoreOptions> = {
 
       document.title = title;
     },
-    play: ({state: {cuedMedia, pause}}) => {
+    play: ({state: {cuedMedia, pause, shuffling, toggleShuffling}}) => {
       // prevent playback if user does not have permission to play music
       const hasPermission = userHasPlayPermission();
       if (!hasPermission) {
@@ -120,6 +126,10 @@ export const playerStoreOptions: Partial<PlayerStoreOptions> = {
         );
         pause();
         return;
+      }
+      // TUNES-25: the free plan always plays on shuffle
+      if (!shuffling && freeTierRules().shuffleOnly) {
+        toggleShuffling();
       }
       // log track play
       if (cuedMedia && !trackPlays.has(cuedMedia.meta.id)) {

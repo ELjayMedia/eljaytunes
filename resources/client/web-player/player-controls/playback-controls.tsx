@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import {PlayButton} from '@common/player/ui/controls/play-button';
 import {NextButton} from '@common/player/ui/controls/next-button';
 import {PreviousButton} from '@common/player/ui/controls/previous-button';
-import {ShuffleButton} from '@common/player/ui/controls/shuffle-button';
+import {FreeTierShuffleButton} from '@app/web-player/free-tier/free-tier-shuffle-button';
 import {RepeatButton} from '@common/player/ui/controls/repeat-button';
 import {BufferingIndicator} from '@app/web-player/player-controls/buffering-indicator';
 
@@ -31,7 +31,7 @@ function PlaybackButtons() {
         isMobile && 'mb-20',
       )}
     >
-      <ShuffleButton iconSize={isMobile ? 'md' : 'sm'} />
+      <FreeTierShuffleButton iconSize={isMobile ? 'md' : 'sm'} />
       <PreviousButton size="md" />
       <div className="relative">
         <BufferingIndicator />

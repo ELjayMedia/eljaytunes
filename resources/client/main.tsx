@@ -36,6 +36,11 @@ declare module '@ui/settings/settings' {
     spotify_is_setup?: boolean;
     lastfm_is_setup?: boolean;
     vendor_updater_enabled?: boolean;
+    free_tier?: {
+      enabled: boolean;
+      shuffle_only: boolean;
+      skips_per_hour: number;
+    };
     spotify_use_deprecated_api?: boolean;
     artist_provider?: string | false;
     album_provider?: string | false;
