@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\Admin\GuardedUpdateController;
 use App\Listeners\DeleteModelsRelatedToUser;
 use App\Models\Album;
 use App\Models\Artist;
@@ -23,6 +24,7 @@ use Common\Channels\UpdateAllChannelsContent;
 use Common\Comments\Comment;
 use Common\Core\Bootstrap\BootstrapData;
 use Common\Core\Contracts\AppUrlGenerator;
+use Common\Core\Install\UpdateController;
 use Common\Core\Values\ValueLists;
 use Common\Files\FileEntry;
 use Illuminate\Database\Eloquent\Model;
@@ -93,6 +95,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(AppUrlGenerator::class, UrlGenerator::class);
 
         $this->app->bind(ValueLists::class, AppValueLists::class);
+
+        // The vendor's one-click updater overwrites our code; refuse it
+        // unless switched on in config/vendor-updates.php.
+        $this->app->bind(UpdateController::class, GuardedUpdateController::class);
 
         $this->app->singleton(SpotifyHttpClient::class, function () {
             return new SpotifyHttpClient();

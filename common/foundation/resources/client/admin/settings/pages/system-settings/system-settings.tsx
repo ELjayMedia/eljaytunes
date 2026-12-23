@@ -45,15 +45,19 @@ const allTabs = [
 type TabName = (typeof allTabs)[number]['name'];
 
 export function Component() {
-  const {websockets} = useSettings();
+  const {websockets, vendor_updater_enabled} = useSettings();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  // EljayTunes: the one-click updater is hidden unless switched on in
+  // config/vendor-updates.php (see docs/vendor-updates.md).
   const filteredTabs = useMemo(
     () =>
       allTabs.filter(
-        tab => tab.name !== 'websockets' || websockets?.integrated,
+        tab =>
+          (tab.name !== 'websockets' || websockets?.integrated) &&
+          (tab.name !== 'updates' || vendor_updater_enabled),
       ),
-    [websockets],
+    [websockets, vendor_updater_enabled],
   );
 
   const tabName = (searchParams.get('tab') ?? 'license') as TabName;
