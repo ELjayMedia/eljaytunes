@@ -1,0 +1,46 @@
+<?php
+
+/*
+ * EljayTunes business rules decided by the owner on 22 Dec 2026.
+ * Amounts are in emalangeni (SZL) cents. Shares are basis points (10000 = 100%).
+ * Every value can be overridden from the environment so admin can change
+ * them without a code release.
+ */
+return [
+    // TUNES-31: per-listener (user-centric) payouts.
+    'royalties' => [
+        // EljayTunes keeps 30% of each subscriber's payment first.
+        'platform_share_bps' => (int) env('ELJAYTUNES_PLATFORM_SHARE_BPS', 3000),
+        // TUNES-34: for an artist who referred the subscriber, their slice is
+        // worked out at 80% instead of 70% for 12 months from sign-up.
+        'referral_artist_share_bps' => (int) env('ELJAYTUNES_REFERRAL_SHARE_BPS', 8000),
+        'referral_months' => (int) env('ELJAYTUNES_REFERRAL_MONTHS', 12),
+    ],
+
+    // TUNES-32: subscription plans. A higher tier will be added later.
+    'plans' => [
+        'monthly' => [
+            'price_cents' => (int) env('ELJAYTUNES_MONTHLY_PRICE_CENTS', 2500),
+            'interval_months' => 1,
+        ],
+        'quarterly' => [
+            'price_cents' => (int) env('ELJAYTUNES_QUARTERLY_PRICE_CENTS', 7000),
+            'interval_months' => 3,
+        ],
+    ],
+
+    // TUNES-33: free tier.
+    'free_tier' => [
+        'shuffle_only' => true,
+        'skips_per_hour' => (int) env('ELJAYTUNES_FREE_SKIPS_PER_HOUR', 6),
+        'offline_downloads' => false,
+        'audio_quality' => 'standard',
+        'ads_enabled' => true,
+    ],
+
+    // TUNES-31: plans feel unlimited; above this many plays a month we lower
+    // audio quality or prompt an upgrade, never cut playback off.
+    'fair_use' => [
+        'monthly_play_cap' => (int) env('ELJAYTUNES_FAIR_USE_MONTHLY_PLAYS', 10000),
+    ],
+];
