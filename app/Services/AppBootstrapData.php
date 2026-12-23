@@ -29,6 +29,10 @@ class AppBootstrapData extends BaseBootstrapData
         $this->data['settings']['lastfm_is_setup'] = !!config(
             'services.lastfm.key',
         );
+        $this->data['settings']['vendor_updater_enabled'] = (bool) config(
+            'vendor-updates.updater_enabled',
+            false,
+        );
 
         return $this;
     }
