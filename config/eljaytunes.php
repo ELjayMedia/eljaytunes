@@ -46,4 +46,11 @@ return [
     'fair_use' => [
         'monthly_play_cap' => (int) env('ELJAYTUNES_FAIR_USE_MONTHLY_PLAYS', 10000),
     ],
+
+    // TUNES-40: support panel in Chatwoot (AGENCY-147). ELJAY Connect signs
+    // POST api/v1/eljay/support/lookup with this shared secret (32+ chars).
+    // Unset keeps the endpoint off (404).
+    'support_lookup' => [
+        'secret' => env('ELJAYTUNES_CONNECT_SUPPORT_SECRET'),
+    ],
 ];

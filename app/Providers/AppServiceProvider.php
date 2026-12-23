@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\Controllers\Admin\GuardedUpdateController;
+use App\Http\Controllers\Support\SupportLookupController;
 use App\Listeners\DeleteModelsRelatedToUser;
 use App\Models\Album;
 use App\Models\Artist;
@@ -63,6 +64,11 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::policy(FileEntry::class, MusicUploadPolicy::class);
         Gate::policy(Comment::class, TrackCommentPolicy::class);
+
+        // EljayTunes: TUNES-40 support panel lookup. Server to server from
+        // ELJAY Connect, signed, no session (see SupportLookupController).
+        Route::post('api/v1/eljay/support/lookup', SupportLookupController::class)
+            ->middleware('throttle:60,1');
 
         Route::bind('channel', function (
             $idOrSlug,
