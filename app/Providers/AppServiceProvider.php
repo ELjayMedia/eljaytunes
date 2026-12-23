@@ -29,6 +29,8 @@ use Common\Core\Values\ValueLists;
 use Common\Files\FileEntry;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use App\Listeners\CreditArtistReferral;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -105,5 +107,6 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Event::listen(UsersDeleted::class, DeleteModelsRelatedToUser::class);
+        Event::listen(Registered::class, CreditArtistReferral::class);
     }
 }

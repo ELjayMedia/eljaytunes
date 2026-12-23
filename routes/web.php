@@ -13,6 +13,7 @@
 
 use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\AppHomeController;
+use App\Http\Controllers\Artist\ArtistReferralLinkController;
 use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\FallbackRouteController;
 use App\Http\Controllers\PlaylistController;
@@ -25,6 +26,10 @@ use Illuminate\Support\Facades\Route;
 
 //FRONT-END ROUTES THAT NEED TO BE PRE-RENDERED
 Route::get('/', AppHomeController::class);
+// TUNES-27: artist referral links
+Route::get('r/{artist}', ArtistReferralLinkController::class)
+    ->whereNumber('artist')
+    ->middleware('throttle:60,1');
 Route::get('artist/{artist}', [ArtistController::class, 'show']);
 Route::get('artist/{artist}/{name}', [ArtistController::class, 'show']);
 Route::get('album/{album}/{artistName}/{albumName}', [AlbumController::class, 'show']);
