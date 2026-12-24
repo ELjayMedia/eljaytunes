@@ -53,4 +53,11 @@ return [
     'support_lookup' => [
         'secret' => env('ELJAYTUNES_CONNECT_SUPPORT_SECRET'),
     ],
+
+    // TUNES-41: n8n back office (AGENCY-143). n8n signs its nightly read of
+    // GET api/v1/eljay/backoffice/daily-totals with this secret (32+ chars),
+    // the same value as n8n's EljayTunes signing credential. Unset = 404.
+    'backoffice' => [
+        'secret' => env('N8N_BACKOFFICE_SECRET'),
+    ],
 ];
