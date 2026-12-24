@@ -29,6 +29,16 @@ class AppBootstrapData extends BaseBootstrapData
         $this->data['settings']['lastfm_is_setup'] = !!config(
             'services.lastfm.key',
         );
+        $this->data['settings']['vendor_updater_enabled'] = (bool) config(
+            'vendor-updates.updater_enabled',
+            false,
+        );
+        // TUNES-25: free tier limits for the web player.
+        $this->data['settings']['free_tier'] = [
+            'enabled' => (bool) config('eljaytunes.free_tier.enabled', true),
+            'shuffle_only' => (bool) config('eljaytunes.free_tier.shuffle_only', true),
+            'skips_per_hour' => (int) config('eljaytunes.free_tier.skips_per_hour', 6),
+        ];
 
         return $this;
     }

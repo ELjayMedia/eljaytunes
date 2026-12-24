@@ -15,6 +15,7 @@ use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\Artist\ArtistFollowersController;
 use App\Http\Controllers\Artist\ArtistTracksController;
 use App\Http\Controllers\Artist\ArtistTicketivShowsController;
+use App\Http\Controllers\Artist\ArtistReferralStatsController;
 use App\Http\Controllers\ArtistAlbumsController;
 use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\BackstageRequestController;
@@ -99,6 +100,8 @@ Route::group(['prefix' => 'v1', 'middleware' => ['optionalAuth:sanctum', 'verifi
     Route::delete('artists/{ids}', [ArtistController::class, 'destroy']);
     Route::get('artists/{artist}/ticketiv-shows', ArtistTicketivShowsController::class)
         ->middleware('throttle:20,1');
+    Route::get('artists/{artist}/referrals', ArtistReferralStatsController::class)
+        ->middleware('throttle:30,1');
     Route::get('artists/{artist}/tracks', [ArtistTracksController::class, 'index']);
     Route::get('artists/{artist}/albums', [ArtistAlbumsController::class, 'index']);
     Route::get('artists/{artist}/followers', [ArtistFollowersController::class, 'index']);
