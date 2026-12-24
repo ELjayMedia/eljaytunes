@@ -46,6 +46,9 @@ class DeleteModelsRelatedToUser
         // likes
         DB::table('likes')->whereIn('user_id', $userIds)->delete();
 
+        // TUNES-27: artist referral credit for deleted listeners
+        DB::table('artist_referrals')->whereIn('user_id', $userIds)->delete();
+
         // playlists
         $playlists = $event->users
             ->load([
