@@ -96,7 +96,8 @@ export interface PlayerState {
   pause: () => void;
   stop: () => void;
   playPrevious: () => void;
-  playNext: () => void;
+  // EljayTunes patch (TUNES-25): auto marks an advance at the end of a track
+  playNext: (opts?: {auto?: boolean}) => void;
   seek: (time: number | string) => void;
   overrideQueue: (
     mediaItems: MediaItem[],
