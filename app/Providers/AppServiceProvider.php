@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\Admin\GuardedUpdateController;
+use App\Http\Controllers\Backoffice\DailyTotalsController;
+use App\Http\Controllers\Support\SupportLookupController;
 use App\Listeners\DeleteModelsRelatedToUser;
 use App\Models\Album;
 use App\Models\Artist;
@@ -23,10 +26,13 @@ use Common\Channels\UpdateAllChannelsContent;
 use Common\Comments\Comment;
 use Common\Core\Bootstrap\BootstrapData;
 use Common\Core\Contracts\AppUrlGenerator;
+use Common\Core\Install\UpdateController;
 use Common\Core\Values\ValueLists;
 use Common\Files\FileEntry;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use App\Listeners\CreditArtistReferral;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -62,6 +68,16 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(FileEntry::class, MusicUploadPolicy::class);
         Gate::policy(Comment::class, TrackCommentPolicy::class);
 
+        // EljayTunes: TUNES-40 support panel lookup. Server to server from
+        // ELJAY Connect, signed, no session (see SupportLookupController).
+        Route::post('api/v1/eljay/support/lookup', SupportLookupController::class)
+            ->middleware('throttle:60,1');
+
+        // EljayTunes: TUNES-41 nightly totals for the n8n back office
+        // (AGENCY-152). Server to server, signed, read-only, no session.
+        Route::get('api/v1/eljay/backoffice/daily-totals', DailyTotalsController::class)
+            ->middleware('throttle:30,1');
+
         Route::bind('channel', function (
             $idOrSlug,
             \Illuminate\Routing\Route $route,
@@ -94,10 +110,15 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(ValueLists::class, AppValueLists::class);
 
+        // The vendor's one-click updater overwrites our code; refuse it
+        // unless switched on in config/vendor-updates.php.
+        $this->app->bind(UpdateController::class, GuardedUpdateController::class);
+
         $this->app->singleton(SpotifyHttpClient::class, function () {
             return new SpotifyHttpClient();
         });
 
         Event::listen(UsersDeleted::class, DeleteModelsRelatedToUser::class);
+        Event::listen(Registered::class, CreditArtistReferral::class);
     }
 }
