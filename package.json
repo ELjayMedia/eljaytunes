@@ -7,7 +7,10 @@
     "build": "tsc --skipLibCheck && vite build",
     "preview": "vite preview",
     "iconIndex": "node ./scripts/create-icon-index.js",
-    "extract": "node ./resources/scripts/extract-translations.js"
+    "extract": "node ./resources/scripts/extract-translations.js",
+    "typecheck": "tsc --skipLibCheck --noEmit",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint resources/client --ext .ts,.tsx",
+    "test:js": "node --test tests/js/*.test.mjs"
   },
   "dependencies": {
     "@dagrejs/dagre": "^3.0.0",
@@ -46,7 +49,7 @@
     "@vitejs/plugin-react-swc": "^4.3.3",
     "@xyflow/react": "^13.0.3",
     "ace-builds": "^1.40.1",
-    "axios": "^1.9.0",
+    "axios": "^1.23.0",
     "axios-retry": "^4.5.0",
     "chart.js": "^4.6.2",
     "clsx": "^2.1.1",
