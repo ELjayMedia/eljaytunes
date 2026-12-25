@@ -69,11 +69,7 @@ class RoyaltyStatementController extends Controller
         $invoices = DB::table('invoices')
             ->join('subscriptions', 'subscriptions.id', '=', 'invoices.subscription_id')
             ->leftJoin('prices', 'prices.id', '=', 'subscriptions.price_id')
-            ->where(function ($q) {
-                $q->where('invoices.status', 'paid')->orWhere(function ($q) {
-                    $q->whereNull('invoices.status')->where('invoices.paid', true);
-                });
-            })
+            ->where('invoices.status', 'paid')
             ->where('invoices.created_at', '>=', $lookbackFrom)
             ->where('invoices.created_at', '<', $monthTo)
             ->get([
