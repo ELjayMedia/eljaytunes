@@ -44,15 +44,12 @@ class DailyTotalsController extends Controller
         try {
             [$from, $to] = BackofficeTotals::dayWindowUtc($date);
             // Paid invoices raised that day, with the rail of their subscription.
-            // BeMusic marks a paid invoice with status "paid" (older rows: paid = 1).
+            // BeMusic marks a paid invoice with status "paid"; its old "paid"
+            // column was migrated into status and dropped.
             $rows = DB::table('invoices')
                 ->leftJoin('subscriptions', 'subscriptions.id', '=', 'invoices.subscription_id')
                 ->leftJoin('prices', 'prices.id', '=', 'subscriptions.price_id')
-                ->where(function ($q) {
-                    $q->where('invoices.status', 'paid')->orWhere(function ($q) {
-                        $q->whereNull('invoices.status')->where('invoices.paid', true);
-                    });
-                })
+                ->where('invoices.status', 'paid')
                 ->where('invoices.created_at', '>=', $from)
                 ->where('invoices.created_at', '<', $to)
                 ->get([
