@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Http\Controllers\Admin\GuardedUpdateController;
 use App\Http\Controllers\Backoffice\DailyTotalsController;
+use App\Http\Controllers\Backoffice\RoyaltyStatementController;
 use App\Http\Controllers\Support\SupportLookupController;
 use App\Listeners\DeleteModelsRelatedToUser;
 use App\Models\Album;
@@ -13,6 +14,7 @@ use App\Models\Genre;
 use App\Models\Playlist;
 use App\Models\Track;
 use App\Models\User;
+use App\Observers\ArtistBackofficeObserver;
 use App\Policies\MusicUploadPolicy;
 use App\Policies\TrackCommentPolicy;
 use App\Services\Admin\GetAnalyticsHeaderData;
@@ -77,6 +79,14 @@ class AppServiceProvider extends ServiceProvider
         // (AGENCY-152). Server to server, signed, read-only, no session.
         Route::get('api/v1/eljay/backoffice/daily-totals', DailyTotalsController::class)
             ->middleware('throttle:30,1');
+
+        // EljayTunes: TUNES-41 monthly royalties statement for the n8n back
+        // office (AGENCY-153). Same signing as the nightly totals.
+        Route::get('api/v1/eljay/backoffice/royalty-statement', RoyaltyStatementController::class)
+            ->middleware('throttle:30,1');
+
+        // EljayTunes: TUNES-41 queue artist changes for the n8n back office.
+        Artist::observe(ArtistBackofficeObserver::class);
 
         Route::bind('channel', function (
             $idOrSlug,

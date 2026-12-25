@@ -57,7 +57,11 @@ return [
     // TUNES-41: n8n back office (AGENCY-143). n8n signs its nightly read of
     // GET api/v1/eljay/backoffice/daily-totals with this secret (32+ chars),
     // the same value as n8n's EljayTunes signing credential. Unset = 404.
+    // The same secret signs GET api/v1/eljay/backoffice/royalty-statement
+    // and the artist events EljayTunes pushes to events_url (n8n's
+    // .../webhook/backoffice/eljaytunes). Either unset = no events queued.
     'backoffice' => [
         'secret' => env('N8N_BACKOFFICE_SECRET'),
+        'events_url' => env('N8N_BACKOFFICE_EVENTS_URL'),
     ],
 ];
