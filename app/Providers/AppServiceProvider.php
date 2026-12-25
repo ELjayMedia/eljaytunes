@@ -34,6 +34,7 @@ use Common\Files\FileEntry;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use App\Listeners\CreditArtistReferral;
+use App\Listeners\CreditSocialSignupReferral;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -130,5 +131,7 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen(UsersDeleted::class, DeleteModelsRelatedToUser::class);
         Event::listen(Registered::class, CreditArtistReferral::class);
+        // TUNES-27: Google/Facebook sign-ups fire SocialLogin, not Registered.
+        Event::listen(\Common\Auth\Events\SocialLogin::class, CreditSocialSignupReferral::class);
     }
 }
