@@ -17,6 +17,8 @@ on:
 permissions:
   contents: read
 
+# Runs on GitHub's hosted ARM64 runners (free for this public repository),
+# not on eljay-ops-01, so builds never take processor time from live apps.
 concurrency:
   group: quality-gate-${{ github.ref }}
   cancel-in-progress: true
@@ -24,7 +26,7 @@ concurrency:
 jobs:
   php:
     name: PHP tests
-    runs-on: [self-hosted, eljaytunes]
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,7 +51,7 @@ jobs:
 
   frontend:
     name: Type check, JS tests and build
-    runs-on: [self-hosted, eljaytunes]
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
